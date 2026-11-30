@@ -1,0 +1,901 @@
+\subsection{Regular twists and the lower determinant}
+
+This subsection prepares and proves the bound for the lower
+determinant. We first fix a convention for the height of a family of
+numbers indexed by finite readings. We then select the twists and
+bound the denominators that arise in the projections. The subsection
+ends with the lemma on the inverse determinant ratio of the lower
+chain.
+
+We use $U=faL^3$, $V=faL^4$ and $\beta_D=U/(mk_D)$.
+For a family of numbers $z_\iota$ indexed by finite readings, write
+$h((z_\iota)_\iota)\le C$ if there are a number field $K\subset\mathbb C$,
+a common multiplier $H\in\mathbb C^\times$ and real tables $\alpha,\lambda$ on
+the embeddings and finite places of $K$, respectively, such that
+\[
+ |\sigma H|\le \exp(\alpha_{\sigma|K}),\quad
+ |\iota(H z_\iota)|_\ell\le \exp(\lambda_w),\quad
+ \langle\alpha\rangle_\infty+\sum_{\ell\in T}\langle\lambda\rangle_\ell\le C .
+\]
+The bounds are to hold at every prolongation, with $w$ induced by
+$\iota$,
+and for every finite set $T$ of primes. Here $\lambda_w$ is in logarithmic
+units. Height bounds add under multiplication: one takes products of
+the multipliers and passes to a compositum. A factor which is an
+$\ell$-adic unit at every corresponding reading has cost zero.
+These conventions permit a negative upper bound for a varying family.
+
+For each $\ell$-adic reading $\iota$ choose a tame anticyclotomic
+twist $\vartheta_\iota$ whose first $m$ powers have the same
+ramification set, disjoint from $\ell$. The selection is simultaneous
+for all these powers and for the finite list of main eigensummands
+at the
+original level. The Selmer estimate for the
+denominator of the projection onto lifts uses the odd classes
+with $0\le e<5R$. Proposition~\ref{prop:odd-length} charges at
+most $5R\log X$ for their total contribution. Indeed, the
+lengths per prime are divided by the ramification index of $O$
+before summing against $\log\ell$. In particular
+$q_1d+5R+3\le x^{13}$ on these scales, so $\log X\le x^{O_P(1)}$ for
+all sufficiently large $x$. Together with the integral jet bound,
+this is
+the odd-class allowance in the simultaneous twist estimate.
+
+The remaining denominators arise in projection at the raised level.
+At a fixed reading and
+on a fixed main summand, the integral Hecke algebra of the raised
+level acts on the family of Galois lattices. The first-order
+congruences with the summand are measured by cocycles satisfying
+the trace relations of that family and vanishing at the selected
+tame generators. Imposing the crystalline conditions above $\ell$
+gives a submodule bounded in length by the crystalline Selmer
+group. The quotient has length bounded by the sum of the local
+crystalline defects, by restriction to the local conditions.
+These two bounds apply to the full family of systems at the
+raised level. At the original level one applies the simultaneous twisting
+theorem to the finite list of main summands and character columns.
+At each fixed reading it gives one twist whose first $m$ powers satisfy the stated
+Selmer and inverse critical-value bounds for that list.%
+\footnote{See \nolinkurl{grh/src/New/Congruences/FitTwistsExist.lean},
+lines 705--723 and 1085--1095, at revision \texttt{79dc3cfd5ebb},
+for the finite-list statement and its regular-family application.} In the projection estimate the
+crystalline defect of the main summand and those of its character
+columns occur in one sum, divided by the rank of the main summand.
+
+For the size comparison, write $H$ for the polynomially bounded
+offset in the local Hodge weights. The local defect estimate in the
+projection argument, summed over the coefficient primes with lengths
+normalized by their ramification indices, is
+\[
+ \ll f\,\frac{m}{k_D}
+ \left(b\log M+\log((2b)!)+
+    H^3\!\!\sum_{b-30H^3<u\le b+30H^3}\!\!\log u\right).
+\]
+The factorial costs $O(bL)$, and the short interval contributes
+$O(H^6 L)=o(b)$. Relative to the allowance $faL^3/(mk_D)$ the
+whole expression is $O(m^2/(xL^2))=o(1)$. The other terms,
+including $5R\log X$, the class-number term and the logarithm
+of the level group order, are polynomial in $x$ and $L$ for
+fixed $P$. They too fit in this allowance, since $b$ exceeds every
+fixed power of $x$.
+
+Thus, for each $1\le i\le m$, there are
+logarithmic denominator bounds $\beta_{i,\ell}$ with
+$\sum_{\ell\in T}\beta_{i,\ell}\le\beta_D$ on every finite set of
+primes. On a lift range of dimension $d_T$ the clearing operator
+has $\ell$-adic log determinant at least $-d_T R\beta_{i,\ell}$.
+This operator takes the projections of integral forms orthogonal to
+the
+extraneous Hecke eigenspaces into the integral lattice. On a
+rank-one lift line the pairing of two such projected test forms
+has $\ell$-adic log norm at most $\beta_{i,\ell}$. The selected
+twist also gives height at most $x_1$ for the inverse ratios of
+the ramified critical pairs used below, for either sign of each
+of its first $m$ powers.
+
+Set
+\[
+ s_\infty(h)=\log(h!)+h\log(M/\Omega_j),\qquad
+ D_\kappa=\sum_\tau
+    \bigl(s_\infty(\kappa_\tau)-s_{\rm fin}(\kappa_\tau,\tau)\bigr),
+ \qquad \mathcal A=mk_D D_\kappa .
+\]
+Write $\Theta_\vartheta$ for the lower chain on $V_T$ and
+$Z(\vartheta)=\det(\Theta_\vartheta^*\Theta_\vartheta)$.
+
+The next lemma bounds the height of the inverse determinant ratio
+over the family of selected twists. It is the lower bound for the
+determinant.
+
+\begin{lemma}\label{lem:chain-height}
+On the selected family,
+\[
+ h\bigl((Z(1)/Z(\vartheta_\iota))_\iota\bigr)
+       \le d_T(b+V-\mathcal A).
+\]
+\end{lemma}
+
+\begin{proof}
+We first prove the corresponding bound for each single theta lift.
+For this we express the single-lift determinant through a scalar
+that is a product of critical ratios, and we bound the height of
+the inverse of that scalar pair by pair. The full chain is then
+reduced to the single lifts by a triangular exchange.
+
+For $1\le i\le m$ let $T_i(\xi)$ be the single theta lift on the
+good forms of the rank-$R$ space $W_i$ to the definite space of rank
+$R+t$, at twist $\xi$. Its source has dimension $d_T$. Put
+$Z_i(\xi)=\det(T_i(\xi)^*T_i(\xi))$. The comparison operator
+$U_i(\xi)$ in the exchange calculation for these CM spaces
+is a positive multiple of the gluing map composed with
+its adjoint. Expanding in a frame of integral tuples expresses it as
+a sum of rank-one operators preserving integrality at the admissible
+finite readings. Write
+$B_i(\xi)$ for the determinant of its orthogonal compression to
+the lift range. The three exchanges give
+\[
+ T_i(\xi)^*U_i(\xi)T_i(\xi)=r_i(\xi)P_i,\qquad
+ Z_i(\xi)B_i(\xi)=r_i(\xi)^{d_T}\det P_i .
+\]
+Here $P_i$ is positive definite and independent of $\xi$, and
+$r_i(1)=1$. The second equality follows by inserting the projection
+onto the range between $T_i(\xi)^*$ and $U_i(\xi)$ and using the
+isomorphism from the source to that range. The first two exchanges
+produce one fixed theta lift from $U(m)$ to $U(2m,m)$. Pairing it
+with the remaining kernel accounts for the third critical-value
+product in $r_i(\xi)$.
+
+More explicitly, $r_i(\xi)$ is, up to a power of the norm of the
+auxiliary modulus, the square of a product of ratios
+\[
+       \frac{|L^{T_\xi}(z,(\nu\xi^{\,\pm1})^{-1})|}
+            {|L^{T_1}(z,\nu^{-1})|}.
+\]
+The two products omit the chosen level places and their conjugates.
+The numerator also omits the auxiliary places and their conjugates.
+In the product for the lift character the
+integers $7m/2<z\le 7m/2+k_D/2$ give $k_D/2$ main pairs.
+The remaining $7m/2$ integers and the two lists ending at $m$ and
+$m/2$ give $5m$ further ramified pairs. The inverse ratios of these
+ramified pairs
+cost at most $x_1$ apiece at $\xi=\vartheta_\iota^i$.
+
+We turn to the main pairs.
+For a main pair the rank-one inner product formula expresses the
+ratio, up to an auxiliary norm power, as the quotient of squared
+norms of character lifts to $U(2z)$. Write $u_\xi$ for this line
+generator with the marked scalar at its marginal $l$, and $\Pi_\xi$
+for projection to its line. The same scalar occurs at $\xi$ and at
+$1$. For test forms $\Xi,\Xi'$ one has
+\[
+ \langle\Pi_\xi\Xi,\Pi_\xi\Xi'\rangle
+   =\frac{\langle\Xi,u_\xi\rangle\langle u_\xi,\Xi'\rangle}
+                {\|u_\xi\|^2}.
+\]
+
+To bound the numerator from below at $\iota$, decompose the $2z$
+coordinates into blocks of sizes $12,4,4,2z-20$. The first block
+supplies
+the coefficient of Proposition~\ref{prop:lower-coefficient}. A
+character-weighted average over the finite classes of $U(1)$ retains
+at least its norm at $\iota$, since the sum of the normalized
+Fourier coefficients recovers the value at the identity. The
+second block supplies the critical ratio at $z=2$ of a character
+with zero jet degree. On the last two blocks factor the chosen
+Fourier character as $\psi=\psi_3\psi_1$. The product of the two
+zero-degree factors, taken over all such factorizations, uses every
+character once in each block. Some factorization therefore gives
+at least the local norm of their common geometric mean, independent
+of $\psi$.
+
+Let $L_2$ be the untwisted integral algebraic part of the
+rank-four companion. If there are $h_0$ tame characters, choose
+$L_*$ whose $h_0$th power is the product, over these characters,
+of the integral algebraic parts for the last two blocks.
+At each extended reading the norm of $L_*$ is the geometric mean
+just used. Put $c_0=tL_2L_*$,
+where $t$ is the scalar of Proposition~\ref{prop:lower-coefficient}
+for this marginal. For the chosen reading $\iota$ over $p$ set
+$\xi=\vartheta_\iota^i$, and write $\beta(\xi)$ for the companion
+ratio, the quotient of the twisted and untwisted absolute
+$L$-values. Apply the coefficient bound at $\iota$ and at
+$\iota\circ c$ to this same $\xi$. Its modulus is prime to $p$ at
+both readings. Each application chooses its own coefficient,
+indicator and test vector in the space for $\xi$. With $w,w^c$
+the restrictions of the two readings to the averaging field,
+Hermitian symmetry and $\overline{\beta(\xi)}=\beta(\xi)$ give
+\[
+ \big|\iota(\langle\Xi,u_\xi\rangle\langle u_\xi,\Xi'\rangle)\big|_p
+ \ \ge\
+ \big|\iota(c_0\overline{c_0}\,\beta(\xi)^2)\big|_p
+             p^{-h_w-h_{w^c}} .
+\]
+On the compositum of the averaging field and its conjugate,
+conjugation permutes the places above $p$ preserving their local
+degrees. The two exponents therefore contribute $2\langle h\rangle_p$
+to the mean. The two bounds at infinity for $c_0\overline{c_0}$
+add in the same way.
+
+For clarity, we list the terms in the height of the inverse main
+ratio:
+\begin{align*}
+ &x^{33}+8f-\sum_\tau s_\infty(l_\tau)
+                    &&\text{from the untwisted squared norm},\\
+ &\beta_D+2x_1       &&\text{from the line projection and the two ratios at }2,\\
+ &\sum_\tau s_{\rm fin}(\kappa_\tau,\tau)
+            +2(\beta_D/L+3x^{34}) &&\text{from the two test pairings}.
+\end{align*}
+The first estimate compares the untwisted lift with a zero-degree
+lift of the same rank. The Fock monomial contributes the row factorials.
+In the quotient by the flat norm, the common-target formula of
+Section~\ref{sec:inputs} contributes the product of the two absolute
+scales. Its mean logarithm at each mark, including the level, is
+$\log M-\log\Omega_j$ by \eqref{eq:paired-scales}. The last estimate uses
+\eqref{eq:lower-budget}, with the zero-degree class-sum factors
+costing at most $3x^{34}$ per test in the CM lift estimate. Since
+$l_\tau\ge\kappa_\tau$ and $M>\Omega_j$,
+the sum of the three bounds is at most $6\beta_D-D_\kappa$ for
+large $x$. Squaring the $k_D/2$ main factors therefore gives
+\[
+ h\bigl((r_i(\vartheta_\iota^i)^{-1})_\iota\bigr)
+       \le k_D(6\beta_D-D_\kappa)+10mx_1 .
+\]
+
+It remains to bound the compression determinants.
+At the trivial twist the conjugate norm estimate for the gluing
+operator bounds the mean log modulus of $B_i(1)$ by
+$3d_T fmbL^2$. At a finite reading the operator followed by
+the cleared projection preserves the integral lattice on the
+lift range. Its determinant is integral there, so that
+$\log|\iota B_i(\vartheta_\iota^i)|_\ell\le d_T R\beta_{i,\ell}$.
+Dividing the two compression identities and taking $B_i(1)$ as
+the multiplier for the family $B_i(\vartheta_\iota^i)/B_i(1)$ gives
+\begin{align*}
+ h\bigl((Z_i(1)/Z_i(\vartheta_\iota^i))_\iota\bigr)
+ &\le d_T\{3fmbL^2+R\beta_D+k_D(6\beta_D-D_\kappa)+10mx_1\}\\
+ &\le d_T(V/m-k_DD_\kappa).
+\end{align*}
+Indeed, $V/m=k_DL\beta_D$, $R/k_D\to1$, $m^2/x\le4$ and
+$x_1=\exp(O(L^{1/6}))$.
+
+For the full chain, passing an adjoint across a lift exchanges the
+two end blocks of an interval in the triangular array of lifts.
+Doing so successively leaves the product of the $m$ single-lift
+Rallis operators. Each pair $1\le i<i'\le m$ occurs once and
+contributes a scalar $q_{ii'}(\vartheta)$ from the quotient of
+the corresponding lift characters, twisted by $\vartheta^{i'-i}$.
+Its expression contains $t$ critical ratios. The finite factors
+of the single-lift inner products at the auxiliary places are the
+same for the first $m$ powers. They cancel on taking determinants
+and dividing by the single-lift determinants. Thus, for a fixed
+integer $e$ and auxiliary modulus of norm $N_\vartheta$,
+\begin{equation}\label{eq:chain-exchange}
+ \frac{Z(1)}{Z(\vartheta)}
+   =\left(N_\vartheta^{e/2}\prod_{i<i'}q_{ii'}(\vartheta)\right)^{-d_T}
+       \prod_{i=1}^m\frac{Z_i(1)}{Z_i(\vartheta^i)} .
+\end{equation}
+The triangular exchange also gives injectivity of the chain from
+injectivity of its first lift in each row.
+The norm power has cost zero at $\iota$. The inverse scalar in
+parentheses has height at most $m^2t x_1\le b$. Summing the
+$m$ single-lift bounds now proves the claim.
+\end{proof}
+
+\subsection{The comparison on the selected columns}
+
+The first proposition of this subsection compares the upper and the
+lower bound for the determinant of the selected columns. The second
+deduces from it a one-sided estimate for the smoothed prime sum.
+
+\begin{proposition}\label{prop:det-comparison}
+Let $S_P$ be the profile of primitive marked derivatives fixed in
+Section~\ref{sec:inputs}. For every sufficiently large integer $x$
+there is a datum $D$ at length $x$ with this profile for which
+\begin{equation}\label{eq:star-estimate}
+ m\Delta_D\le faL^5,\qquad
+ L\le 2\exp\!\left(6\sqrt{100Qd+2}\sqrt{\log x\log\log x}\right).
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+The proof has several stages. We first fix the datum and define the
+column maps, which involve a scalar constructed by Minkowski's box
+theorem. We then bound the selected columns at the infinite places
+and clear them at the finite readings. After completing the columns
+to a basis by auxiliary forms, we apply the product formula to the
+Gram determinant of the lifts. Finally we bound the finite index and
+eliminate it together with the archimedean bound.
+
+\emph{Step 1: the datum and the column maps.}
+We take the datum supplied by Lemma~\ref{lem:admissible-choice}.
+If the conjugate estimates start at stage $j_0(P)$, we take $x$ large
+enough that $\log x\ge j_0(P)$. Then \eqref{eq:data-scales} places
+this datum in the range of those estimates, on the same profile $S_P$.
+
+Choose $\mathcal T$ as in \eqref{eq:period-selection}.
+For every permitted twist $\vartheta$
+and every $\phi\in V_{\rm src}$, the seesaw identity has the form
+\[
+    \Theta_{\vartheta}^{\rm low}(\mathcal P\phi)
+       = H_{\rm ss}\,\Theta_{\vartheta}^{\rm comp}(\Psi_\vartheta,\phi).
+\]
+Here $\Psi_\vartheta$ is the finite linear combination of translates
+in the composite lift, and the scalar $H_{\rm ss}$ is independent of
+$\phi,\vartheta$. This scalar is nonzero. Indeed, if it were zero,
+then by equivariance the untwisted lower lift would kill every
+projected translate. But that lift is injective on $V_T$, whereas
+by \eqref{eq:period-selection} the projected translates span a space
+of positive dimension. Hence $H_{\rm ss}\ne0$. For
+$s\in\mathcal T$ we take the column map
+\[
+     N_s\phi=c_{\rm loc}\,|\bar G|\, e_0 s\,
+                           \mathcal P(H_{\rm ss}^{-1}\phi).
+\]
+Here $c_{\rm loc}$ is a scalar that converts the divisibility at the
+finite places into a bound at the infinite places.
+
+\emph{Step 2: construction of the scalar.}
+To construct $c_{\rm loc}$, put
+$K_0=(F^{\rm nor})^+$, the maximal real field of the normal closure
+of $F$. By the Frobenius-coset calculation in
+Section~\ref{sec:inputs}, the predicted gain at a reading descends
+to its place $w$ of $K_0$. We write $g_w$ for this gain, with
+$v_w(p)=1$. The divisibility estimate gives a single error
+$\varepsilon_p$ at $p$, which includes the full loss
+\eqref{eq:fixed-column-error} at the fixed nonsplit primes $p\mid q_1$.
+For each reading $\iota$ above $w$ it also gives a source sublattice
+$S_\iota$ with the colength bound of Lemma~\ref{lem:source-index}
+at the exceptional and terminal primes. On $S_\iota$ the bound
+$g_w-\varepsilon_p$ holds for every supported chain tensor of
+every permitted twist of conductor prime to $p$.
+
+We take $t_w=\lfloor g_w-\varepsilon_p\rfloor$. As support we use
+the primes below $x_1$ that do not split completely in $F$, together
+with $N$. Outside this support both $g_w$ and $\varepsilon_p$ vanish,
+so that $t_w=0$ there. We form the fractional ideal
+$\mathfrak a=\prod_{w\mid p}\mathfrak p_w^{-e_w t_w}$,
+where the product ranges over this support. In the real embeddings
+its covolume is $|\operatorname{disc}K_0|^{1/2}N\mathfrak a$.
+Minkowski's box theorem therefore gives
+$0\ne c_{\rm loc}\in\mathfrak a$ with
+\begin{equation}\label{eq:gain-scalar}
+ v_w(c_{\rm loc})\ge-t_w,\qquad
+ \log|\sigma c_{\rm loc}|\le
+ \tfrac12\log\operatorname{rd}(K_0)
+      -\sum_p\langle t_w\rangle_p\log p
+ \quad(\sigma:K_0\hookrightarrow\mathbb R).
+\end{equation}
+For the boundary case we take boxes of radius $(1+\epsilon)$ times
+the covolume to the power $1/[K_0:\mathbb Q]$. Minkowski's theorem
+gives a nonzero ideal point in such a box for each $\epsilon>0$.
+Finiteness in the first closed box gives one that survives as
+$\epsilon\downarrow0$.
+
+For a tested entry $z$ on $S_\iota$, the valuation at that
+reading restricts to $v_w$ on $K_0$. Thus
+$v_\iota(c_{\rm loc}z)\ge g_w-\varepsilon_p-t_w\ge0$,
+and this holds also when $g_w-\varepsilon_p<0$. The ideal norm gives
+the sum in \eqref{eq:gain-scalar} with the local degrees $e_w f_w$.
+Rounding loses at most $\sum_{p<x_1}\log p+\log N\le b$
+for large $x$. The same $c_{\rm loc}$ acts on all selected
+columns for all permitted translates and twists, including readings
+at which the local gain vanishes.
+
+The field in this construction matters already at $p\mid q_1$.
+If a scalar lies in the normal closure of $k$, its normalized
+valuation is constant above each prime of that field. To belong to
+$\mathfrak a$, such a scalar must therefore satisfy the most
+restrictive inequality on the fiber. Each such fiber contains a
+reading at which the distinguished mark has no exits, as shown after
+\eqref{eq:fixed-mean}. There $g_w=0$, since all the clipped terms
+involve that mark. The contracted ideal thus imposes
+$v_w(c_{\rm loc})\ge-\lfloor-\varepsilon_p\rfloor$ on the whole
+fiber. Working in $K_0$, on the other hand, retains the positive
+contributions at the other readings in the ideal norm.
+
+We now give an example in which the scalar generates the reading
+field. Take \(k=\mathbf Q(\zeta_7)^+\) and fix an admissible parameter.
+The prime \(7\) is totally ramified in \(k\) and splits in the
+quadratic extension \(F/k\) at the unique place above it.
+The four primes of \(K_0\) above \(7\) correspond to the signs of
+the three conjugate radicals, modulo simultaneous reversal.
+The relative sign group acts regularly on these four primes.
+The cyclic group of order three permutes the radical coordinates
+and cycles the three nonidentity relative sign changes. Hence
+\(\operatorname{Gal}(K_0/\mathbf Q)\) acts on the four primes as
+\(A_4\).
+
+At each positive Frobenius step all three base embeddings occur
+with weight \(1/3\). Relative to the distinguished mark, the number
+of opposite signs is \(0,1,1,2\) at the four primes. Write \(C\)
+for the clipped gain per opposite sign and \(A=\#\Phi_a\).
+The long rows at the first step alone give
+\[
+  C\ \ge\ \frac{m A}{3}\left(\frac a7-\frac a{x_1}\right)_+ .
+\]
+Indeed multiplying a unit cyclotomic coordinate by \(-7\) gives
+a nonunit, so the partner test selects the weight \(a/x_1\).
+The four rounded
+exponents are \(t_0,t_1,t_1,t_2\), where
+\(t_j=\lfloor jC-\varepsilon_7\rfloor\). Consecutive levels differ
+by at least \(\lfloor C\rfloor\).
+
+For a subfield \(B\subsetneq K_0\), its fixing subgroup moves
+at least one of the two extreme primes, since the only even
+permutation of four letters fixing both is the identity.
+Contraction replaces each exponent by the minimum on its orbit.
+The four primes have equal local degree. Thus contraction increases
+the logarithm of the absolute ideal norm divided by the field
+degree by at least \(\lfloor C\rfloor\log(7)/4\) at this prime
+alone. At every other prime it can only increase this quantity.
+For any nonzero scalar in the contracted ideal, the logarithm
+of its largest archimedean absolute value is at least that
+normalized logarithmic norm, by the product formula. The Minkowski box bound
+over \(K_0\) exceeds the original normalized logarithmic norm by
+only a constant depending on \(K_0\). Since \(C\) tends to infinity
+along the selected data, every scalar in that box satisfying the
+prescribed finite inequalities generates \(K_0\) for all
+sufficiently large \(x\).
+
+\emph{Step 3: the selected columns at the infinite and finite places.}
+For an $m$-fold twist $\vartheta$, let $\widetilde t_\vartheta$ denote
+the first-block lift of $t\in\bar G$ at the terminal group, and $\rho$
+right translation on its algebraic forms. Expanding the projector
+and commuting translation through the lower chain gives, on $V_{\rm src}$,
+\[
+ \Theta_\vartheta(N_s\phi)
+ =c_{\rm loc}|\bar G|\sum_{t\in\bar G}e_0(t)\,
+   \rho(\widetilde t_\vartheta)\rho(\widetilde s_\vartheta)
+   \Theta^{\rm comp}_\vartheta(\Psi_\vartheta,\phi).
+\]
+Here $H_{\rm ss}$ cancels against the inverse in $N_s$. Right
+translation preserves the integral gauge, and $|\bar G|e_0(t)$ is
+an algebraic integer by the character formula for the projector.
+Since the scalar factors are nonzero, the range of $N_s$ is
+$e_0s\mathcal P(V_{\rm src})$.
+
+The conjugate vacuum and jet estimates
+give a spanning set of globally integral source forms $\phi$, a number
+field $K$, and real numbers $A_\tau$ indexed by its complex embeddings.
+For every such $\phi$, every $s\in\mathcal T$, and every automorphism
+$\sigma$ of $\mathbb C$, the untwisted lifted column satisfies
+\[
+ \|\Theta_1(N_s\phi)\|_\sigma^2\le \exp(A_{\sigma|K}),\qquad
+ [K:\mathbb Q]^{-1}\sum_{\tau:K\hookrightarrow\mathbb C} A_\tau
+          \le \mathcal A-m\Delta_D+V .
+\]
+From these images we choose a basis of the sum of the ranges.
+
+We now clear this basis at the finite places. Fix a
+finite reading $\iota$ above $p$ and group the chosen columns by their
+translate $s$. The translation formula sends $S_\iota$ into the target
+lattice of vectors integral under every lift of conductor prime to $p$.
+In each nonempty group \eqref{eq:list-clearing-index} gives an integral
+matrix taking its list of preimages into $S_\iota$, with determinant
+of valuation at most the source bound. Applying $N_s$ to the row
+combinations clears the columns of that group. The block diagonal
+matrix therefore clears the selected basis at a cost of at most
+$|\mathcal T|$ times the source bound. The same matrix serves for
+every permitted twist at $\iota$.
+
+One can also read the exact infimum of the common clearing cost
+from the lifted columns. Write $h$ for their number. We form a set
+$\mathcal R$ of rows of length $h$ by taking the identity rows
+and, for each permitted twist, the coordinates of its $h$ lifted
+columns at class representatives integral above $p$, one row per
+class and Weyl coordinate. At these representatives the gauge is
+the coordinate maximum, and rational equivariance and the unit-valued
+level character recover the gauge at every point. Thus a matrix
+$C$ clears all the columns precisely when $rC$ is integral for
+every $r\in\mathcal R$; the identity rows impose the integrality of
+$C$ itself. If $H$ ranges over nonsingular matrices of $h$ such
+rows, then
+\[
+ \inf_C v(\det C)=\sup_H\bigl(-v(\det H)\bigr)=:\gamma .
+\]
+Indeed $HC$ is integral, and the block matrix above gives a finite
+upper bound for $\gamma$. For any positive $\epsilon$ in the
+value group, choose $H$ with $v(\det H)<-\gamma+\epsilon$.
+Cramer's rule then gives $v((rH^{-1})_j)>-\epsilon$ for every
+nonzero entry, since each numerator is another row determinant.
+If $v(t)=\epsilon$, the matrix $tH^{-1}$ therefore clears every row
+at cost at most $\gamma+h\epsilon$. The reading admits arbitrarily
+small positive valuations. Consequently any budget strictly
+below $\gamma$ already fails on at most $h$ twists. If
+$-v(\det H)=\gamma$, the matrix $H^{-1}$ attains the infimum.
+
+\emph{Step 4: the upper bound at the infinite places.}
+Write $r'$ for the number of columns selected. The common main term
+$\mathcal A$ is nonnegative on the selected scales. Indeed
+$s_{\rm fin}(y,\tau)\le 2y(\log x_1+1)$ for $y\le a$, by
+summing $\Lambda(u)/u$ up to $x_1$. Moreover the two level primes give
+$\log M\ge20L$, and $\log\Omega_j$ is bounded above in terms of $P$.
+
+Let $C_\infty$ be the archimedean bound for the logarithm of the squared
+covolume of the selected columns, and $I_{\rm fin}$ their finite index
+bound in logarithmic units. On the upper side, the archimedean
+jet of order $h$ contributes $s_\infty(h)$ by
+\eqref{eq:marked-mean} and the norm of the Fock monomial.
+The finite gain on a long row is $s_{\rm fin}(a,\tau)$.
+In subtracting its expected value $s_{\rm main}$, the constant
+$\Re G_0(1)=-1-\gamma+n^{-1}L'_k(1,\eta)/L_k(1,\eta)$ cancels
+the period constant in $s_\infty(a)$, by Stirling's formula.
+The remaining $m$ terms involving the geometric mean of the
+weights, the level $M$ and the root discriminant determine the
+logarithmic window for $N$.
+
+More explicitly, put
+$J=\sum_p\langle g\rangle_p\log p$. Before multiplication by
+$c_{\rm loc}$ and projection, the squared norm of a composite
+lift value has logarithmic majorant
+$\mathcal A-m\Delta_D+2J+2U+E_\tau$ at embedding $\tau$.
+One $U$ bounds the source vector and the other the chain error.
+The marked deviations in $E_\tau$ have mean zero by
+\eqref{eq:marked-mean}, and its vacuum term has nonpositive mean.
+Equation~\eqref{eq:gain-scalar} contributes at most
+$-2J+2U+2b+\log\operatorname{rd}(K_0)$ to the squared norm
+in logarithmic units, since $\sum_p\varepsilon_p\log p\le U$.
+The projector, translates and terminal class sum cost at most
+$x^{99}$. On the selected scales
+$x^{99}+4U+2b+\log\operatorname{rd}(K_0)\le V$.
+Hadamard's inequality at each embedding, followed by averaging,
+now gives $C_\infty\le r'(\mathcal A-m\Delta_D+V)$.
+
+\emph{Step 5: the auxiliary forms.}
+We complete the $r'$ columns to a basis by $n'=d_T-r'$ auxiliary
+forms. The auxiliary spanning forms are obtained by pairing along
+the two boundary paths
+of its array of lifts. Each edge has a single residue indicator.
+Its derivatives can be cleared by Lemma~\ref{lem:marked-clearer}
+on the primitive axes. At an infinite place the bound for its norm
+contains half the sum of the row degrees times the log squared
+marked scales. We add these terms along the path before averaging.
+Their deviations from \eqref{eq:marked-mean} have zero mean at
+each edge. With the vacuum bound of Section~\ref{sec:inputs}, the
+resulting majorant for the log squared norm of each untwisted
+auxiliary lift has mean at most $2x_1^2b^2$.
+
+The twisted auxiliary lifts are integral at every reading prime to
+$N_\vartheta$ after multiplication by a common $\gamma_\vartheta$.
+The modulus of this multiplier is a
+half-integral power of $N_\vartheta$ times the product of the
+critical ratios for the $m^2$ turns of the array, each with $t$
+factors. Hence $h((|\gamma_{\vartheta_\iota}|^{-2})_\iota)
+\le2m^2t x_1\le b$.
+
+\emph{Step 6: the product formula for the Gram determinant.}
+Let $G(\vartheta)$ be the Gram determinant of the lifts of the
+completed basis. The chain is injective, and
+$G(1)/G(\vartheta)=Z(1)/Z(\vartheta)$ since the Gram determinant
+of the basis on the source cancels. At a reading we apply the local
+clearing matrix to the first $r'$ columns and $\gamma_\vartheta$
+to the remaining $n'$, using $\vartheta=\vartheta_\iota$ in both
+slots of the pairing. Write $w$ for the place of the field of index
+bounds induced by $\iota$, enlarging this field by its complex
+conjugate, and $w^c$ for the place induced by $\iota\circ c$.
+If the respective bounds on the determinant valuations are $b_w$
+and $b_{w^c}$, integrality of the paired rows gives
+\[
+ v_\iota\!\left(|\gamma_\vartheta|^{2n'}G(\vartheta)\right)
+             \ge -b_w-b_{w^c}.
+\]
+Conjugation permutes the places over $p$ with their local degrees,
+so the average of the right side is $-2\langle b\rangle_p$. Hence
+$h((|\gamma_{\vartheta_\iota}|^{2n'}G(\vartheta_\iota))_\iota)
+\le2I_{\rm fin}$.
+At infinity the exterior-power Cauchy--Schwarz inequality of
+Section~\ref{sec:inputs} and the auxiliary norm estimate bound the
+mean log modulus of the conjugates of $G(1)$ by $C_\infty+2n'x_1^2b^2$.
+
+The two bounds are combined as follows.
+For a nonzero constant $z$ with such a bound $c'$, the constant
+family $z^{-1}$ has height at most $c'$ by using $z$ as its multiplier.
+If $z$ has height at most $C$, multiplication gives a height bound
+$c'+C$ for $1$. Its multiplier has bounded absolute value under
+all complex automorphisms fixing the field of bounds, so is algebraic:
+a transcendental multiplier could be sent to each of its positive
+integer multiples by extending it to a transcendence basis.
+We adjoin the multiplier and apply the product formula at its infinite
+places and the finite primes in its support. This gives $0\le c'+C$.
+Multiplying the three families
+$|\gamma_\vartheta|^{2n'}G(\vartheta)$,
+$|\gamma_\vartheta|^{-2n'}$ and $Z(1)/Z(\vartheta)$ gives this
+constant $G(1)$. Lemma~\ref{lem:chain-height} now yields
+\[
+ 0\le C_\infty+2I_{\rm fin}+n'(2x_1^2b^2+b)+d_T(b+V-\mathcal A).
+\]
+Since $n'\le4d_T/b^2$ and $8x_1^2+4/b\le b$, the complementary
+forms cost at most $d_T b$. Using $b\le V$, we obtain
+$d_T(\mathcal A-3V)\le C_\infty+2I_{\rm fin}$.
+
+\emph{Step 7: the finite index and the conclusion.}
+At an exceptional reading above $p<x_1$, divide
+\eqref{eq:cycle-colength} by the full dimension $d_X$.
+Since the first return $h$ and the chain length $m$ are at least
+one, its right side is at most $2fa/p+1/m^2\le4fa/p+1/m$.
+At the terminal prime Lemma~\ref{lem:source-index} gives $mfb$
+per full source dimension.
+Their sum, weighted by $\log p$, is at most
+\[
+  4fa(\log x_1+1)+x_1\log(x_1)/m+120faL\ \le\ 126faL .
+\]
+For the terminal term we used $\log N\le30mL$ and $m^2\le4x$.
+The source cut out by the terminal trace conditions retains at
+least half the full source dimension, so that passing to its
+dimension introduces a factor of at most two. Thus
+\[
+ 2I_{\rm fin}\le 4|\mathcal T|\dim V_{\rm src}\,(126faL)
+   \le 1512\,d_T faL^2\le d_T U
+\]
+for large $x$. Eliminating $C_\infty$ and $I_{\rm fin}$ yields
+\begin{equation}\label{eq:same-det}
+ d_T(\mathcal A-3V-U)
+       \le r'(\mathcal A-m\Delta_D+V),
+ \qquad (1-4/b^2)d_T\le r'\le d_T .
+\end{equation}
+Since $d_T/r'\le2$ and $r'\le d_T$, rearranging gives
+\[
+ m\Delta_D
+ \le (1-d_T/r')\mathcal A+V+(d_T/r')(3V+U)
+ \le 7V+2U .
+\]
+The admissible size of $L$ gives $7L^4+2L^3\le L^5$, which proves
+\eqref{eq:star-estimate}.
+\end{proof}
+
+Expressing the comparison through the remainders of the smoothed prime
+sums gives the one-sided bound for $R_Q$, the analogue over $k$ of
+\eqref{eq:overview-rat-onesided}.
+
+\begin{proposition}\label{prop:one-sided}
+For fixed $P$ and every
+$\varepsilon>0$, all sufficiently large real $y$ satisfy
+$R_Q(y)\le y^{-1/2+\varepsilon}$.
+\end{proposition}
+
+\begin{proof}
+We first derive an identity expressing the quantity bounded in the
+preceding proposition through the two smoothed prime sums. We then
+insert that bound and the tail estimates at the second cutoff, which
+gives the claim at integers. Finally we pass from integers to real
+arguments.
+
+For fixed $p^r$ the default weight $a/x_1$ occurs in every row term
+until a partner belongs to $\Phi_b$. Among the $A$ places in $\Phi_a$
+there are exactly $B$ such replacements if $p^r\equiv1\bmod Q$ and
+$f_v\mid r$, and none otherwise. In the former case multiplication
+by $-p^r$ permutes the appropriate cyclotomic labels. Averaging the
+default term $2w_v(r)\log p$ gives $\lambda_0(p^r)$ since
+$\sum_{v\mid p}e_vf_v=n$. With the two restrictions just stated,
+the average for the replacement is $\lambda_Q(p^r)/n$;
+here $p\nmid Q$, so $p$ is unramified in $k$ and $e_v=1$.
+Summing over prime powers, using $b=a/x$, and subtracting
+$A s_{\rm main}$, we now obtain
+\begin{equation}\label{eq:rem-id}
+ \Delta_D=a\left\{\frac Bn(R_Q(x)-R_Q(x_1))+A R_0(x_1)\right\}.
+\end{equation}
+Indeed each positive part $(a/u-a/z)_+$ contributes the kernel
+$a(1/u-1/z)$ up to $u=z$, and
+$\sum_\tau\log\kappa_\tau=f\log(a/x_1)-B\log(x/x_1)$.
+Together with $f=nAh_Q$ this cancels the logarithmic main terms
+in \eqref{eq:prime-rem}.
+
+Taking $c=1/33$ in \eqref{eq:tail} makes each tail at most $x^{-2}$
+at $x_1$. Solving \eqref{eq:rem-id} for $R_Q(x)$ and using
+\eqref{eq:data-scales} and \eqref{eq:star-estimate}, we find
+\[
+ R_Q(x)\le n[k:k^{\rm ab}]\varphi(Q)\frac{L^6}{m}
+                  +(1+nL)x^{-2}.
+\]
+In particular, with $C=\sqrt{100Qd+2}$, at integers one has
+\begin{equation}\label{eq:integer-rem}
+ R_Q(x)\le
+ \bigl(64n[k:k^{\rm ab}]\varphi(Q)+2n+1\bigr)
+ e^{36C\sqrt{\log x\log\log x}}x^{-1/2}.
+\end{equation}
+To pass from a real $y$ to $x=\lfloor y\rfloor$, we use
+$0\le\lambda_Q(u)\le2n\Lambda(u)$
+and $\sum_{u\le x}\Lambda(u)\ll x$. In \eqref{eq:prime-rem} the
+change of the reciprocal weight is $1/x-1/y\le1/(xy)$, while the
+logarithmic term decreases. Thus $R_Q(y)-R_Q(x)\ll n/y$. The
+exponential factor in \eqref{eq:integer-rem} is $x^{o(1)}$, so that
+the constants and the floor error are absorbed in $y^\varepsilon$.
+\end{proof}
+
+\subsection{Poles of the transform}
+
+The following argument explains the sign in
+Proposition~\ref{prop:one-sided}. We compute the transform of the
+remainder as a meromorphic function and record its residues in terms
+of orders of vanishing. For $\Re s>1$, character
+orthogonality on $(\mathbb Z/Q\mathbb Z)^\times$ gives
+\[
+ \sum_{u\ge1}\lambda_Q(u)u^{-s}
+    =G_Q(s)+\frac{s}{h_Q(s-1)}.
+\]
+The $g_Q$ principal norm characters contribute the pole terms. Integrating
+the two terms in the smoothing kernel separately, or integrating
+$(1/u-e^{-v})e^{(1-s)v}$ over $v\ge\log u$, gives
+\begin{equation}\label{eq:transform}
+ \int_0^\infty R_Q(e^v)e^{(1-s)v}\,dv
+       =\frac{G_Q(s)/s-\Re G_Q(1)}{s-1}.
+\end{equation}
+The character sums are invariant under complex conjugation on the
+real axis, so the point at $1$ is removable. The right side of this identity is
+meromorphic with at most simple poles in $\Re s>0$. If $u(s)$ and
+$t_\delta(s)$ are the sums over $\psi\bmod Q$ of the vanishing orders
+of $\mathcal L_{\xi_\psi}$ and $\mathcal L_{\xi_\psi\eta}$, respectively,
+then its residue away from $1$ is
+\begin{equation}\label{eq:orders}
+ \frac{u(s)-t_\delta(s)}{\varphi(Q)s(1-s)}.
+\end{equation}
+
+\subsection{Choosing the quadratic character}
+
+We record the zero-density estimate that permits the sign in
+\eqref{eq:orders} to be controlled on a real interval.
+For this purpose $Q$ is fixed and $\delta$, hence $\eta$, varies.
+We call a prime $\mathfrak d$ of rational prime norm \emph{bad} if it has
+a totally positive generator in the class $Q/2-1\bmod Q$ for which
+some $\mathcal L_{\xi_\psi\eta}$ vanishes in the box
+$\sigma_0\le\Re s\le1$, $|\Im s|\le H$.
+
+\begin{lemma}\label{lem:aux-twist-count}
+For fixed $\sigma_0>1/2$, $H\ge0$ and
+$0<\theta<(\sigma_0-1/2)/2$, the number of bad primes of norm at
+most $X$ is $O_{k,Q,\sigma_0,H,\theta}(X^{1-\theta})$.
+\end{lemma}
+
+\begin{proof}
+The proof has two parts. A zero in the box is first detected by the
+size of an integral of theta functions, and the mean square of that
+integral over the family is then bounded.
+We give the detection and averaging estimates with their conductor
+scales.
+
+Passing to the primitive inducing character preserves the
+zeros in the box, since the missing Euler factors have their zeros
+on $\Re s=0$. For the primitive character with ideal coefficients
+$c(\mathfrak n)$ and real parities $a=(a_v)$, let $W_a$ be the
+multiplicative convolution of the $n$ weights
+$u^{a_v}e^{-\pi u^2}$ on $\mathbb R_{>0}$. Write $\Gamma_a$ for
+its Mellin transform and $\mu_k$ for the ideal Möbius function. Set
+\[
+ \vartheta_c(u)=\sqrt u\sum_{\mathfrak n\ne0}
+         c(\mathfrak n)W_a(N\mathfrak n\,u),\qquad
+ J(c,T)=\int_{1/T}^\infty
+       (|\vartheta_c(u)|+|\vartheta_{\mu_k c}(u)|)\,\frac{du}{u}.
+\]
+Hecke's Poisson formula on ideal lattices gives
+$|\vartheta_c((D u)^{-1})|=|\vartheta_c(u)|$, with
+$D=D_kN\mathfrak f_c\ll_{k,Q}N\mathfrak d$. Here the
+archimedean signs select the Gaussian or its first odd multiple
+at each real place. The finite Fourier transform of the primitive
+character produces its Gauss sum, and the dual lattice contains
+the inverse different; this accounts for both factors of $D$.
+
+Take $T^2=C_{k,Q}X$ large enough that $D\le T^2$. If
+$\theta<\alpha<(\sigma_0-1/2)/2$, then a zero in the box implies
+$J(c,T)>T^\alpha$ for all sufficiently large $T$. To see this, let
+$\mathcal M(s)$ be the integral defining the Mellin transform of
+$\vartheta_{\mu_k c}(u)u^{-1/2}$ truncated at $1/T$.
+On $\Re s=1/2$, the reflection just given bounds
+$|\Gamma_a(s)L(s,c)|$ by $2J(c,T)$ and $|\mathcal M(s)|$
+by $J(c,T)$. On a line $\Re s=B\ge2$, Möbius inversion and
+the power bounds for $W_a$ give
+\[
+ |\Gamma_a(s)L(s,c)\mathcal M(s)-\Gamma_a(s)^2|
+                 \ll_{k,a,B} T^{-(B-7/6)} .
+\]
+Indeed the full Mellin transform with coefficients $\mu_k c$ is
+$\Gamma_a(s)/L(s,c)$, and the omitted integral is bounded using
+$\sum_{\mathfrak n} |c(\mathfrak n)|W_a(N\mathfrak n u)
+\ll u^{-7/6}$. If $J(c,T)\le T^\alpha$, the three-lines
+inequality on this strip bounds the same difference at a zero in the
+box by $O(T^{-(\sigma_0-1/2-2\alpha)/2})$, on choosing $B$
+sufficiently large. At a zero, however, its modulus is
+$|\Gamma_a(s)|^2$, which is bounded below on the fixed box.
+
+For the mean square, quadratic reciprocity writes the coefficients
+in finitely many families as
+$c_{\mathfrak d}(\mathfrak n)=b(\mathfrak n)
+X(\mathfrak n,\mathfrak d)$ with $|b|\le1$ and a quadratic
+residue symbol outside a fixed finite set $S$ of prime ideals.
+The finite choices retain the square classes of units and the
+ray characters at $S$; in particular the estimate counts primes
+admitting any bad generator. In the square of the theta sum the
+character in the family variable associated with
+$\mathfrak n\mathfrak m$ is nonprincipal unless the product is
+a square away from $S$. When the character is nonprincipal, its
+$W_{\boldsymbol0}$-smoothed
+sum over ideals at scale $T^2$ is
+$O_\varepsilon((N\mathfrak n N\mathfrak m)^{1/2+\varepsilon})$
+by the primitive theta reflection, followed by inclusion--exclusion
+at the omitted factors. When the product is a square away from $S$,
+the two ideals have a
+common squarefree part away from $S$. Summing the squares and the
+common part gives an absolutely convergent majorant at pair weight
+$(N\mathfrak n N\mathfrak m)^{-1/2-\varepsilon}$. Consequently
+for $u\ge1/T$ the weighted second moment of $\vartheta_c(u)$ is
+$\ll_\epsilon (T^2)^{1+\epsilon/4}u^{-2\epsilon}$ for any
+sufficiently small $\epsilon>0$. The same bound holds with the
+extra coefficients $\mu_k$, by the identical expansion.
+Cauchy--Schwarz with weight $u^{-\epsilon}du/u$ now gives
+\[
+ \sum_{\mathfrak d} W_{\boldsymbol0}(N\mathfrak d/T^2)
+              J(c_{\mathfrak d},T)^2
+       \ll_\epsilon T^{2+5\epsilon/2}
+\]
+for each finite family under consideration. The weight is bounded
+below by a positive constant for $0<N\mathfrak d\le X$.
+With $5\epsilon/2<2(\alpha-\theta)$ the detected primes number
+$O(T^{2-2\theta})$, as claimed.
+\end{proof}
+
+We can now prove the main theorem: the $L$-function of every norm
+character is nonzero to the right of $1/2$.
+
+\begin{theorem}\label{thm:technical-endpoint}
+Let $k$ be totally real. For every $q\ge1$, every
+Dirichlet character $\chi$ modulo $q$ and every $\rho$ with
+$\Re\rho>1/2$, we have
+$\mathcal L_k(\rho,\chi\circ N_{k/\mathbb Q})\ne0$. In particular,
+every zero of $\zeta_k$ in $0<\Re s<1$ has real part $1/2$.
+\end{theorem}
+
+\begin{proof}
+We first choose the quadratic character by means of the preceding
+lemma. We then fix a real point to the left of the given one, and
+finally apply Landau's theorem to the transform of the remainder.
+
+The imported half-plane theorem covers $\Re\rho\ge1$. Otherwise set
+$Q=18480\,\operatorname{rad}(D_k) f_{\rm ab} q$ and $x_0=\Re\rho$.
+We apply Lemma~\ref{lem:aux-twist-count} at
+$\sigma_0=x_0$, $H=|\Im\rho|$. The degree-one primes with a
+totally positive generator $\delta\equiv Q/2-1\bmod Q\mathcal O_k$
+have positive Dirichlet density by the prime ideal theorem in a
+narrow ray class. Prime ideals of residue degree at least two have
+density zero, as does the exceptional set of the lemma by partial
+summation. We may also omit the finitely many ramified rational
+primes. For any remaining good prime, the generator satisfies
+\[
+ t_\delta(\rho)=0,\qquad
+ t_\delta(x)\le u(x)\quad(x_0\le x<1).
+\]
+The residue class gives
+$2(\delta+1)\in Q\mathcal O_k$. Multiplication by $\delta$ on
+$\mathcal O_k/Q$ has determinant $(Q/2-1)^n\bmod Q$.
+As $16\mid Q$, this is $1$ or $Q/2-1$, and $Q\nmid d+1$.
+Thus this $\delta$ is a parameter of the construction in Section~\ref{sec:inputs}.
+
+The finitely many twisted functions are entire and nonzero at $1$,
+and their zeros are isolated. Consequently one can choose
+$1/2<\beta<x_0$ sufficiently close to $x_0$ that no twist vanishes
+in the real interval $(\beta,x_0)$. By \eqref{eq:orders} all residues
+on the real axis to the right of $\beta$ are nonnegative, taking
+residue zero at $1$ and using the imported half-plane for $x>1$.
+
+By Proposition~\ref{prop:one-sided}, the function
+$e^{(\beta-1)v}-R_Q(e^v)$ is eventually nonnegative. It is continuous
+on each bounded interval by \eqref{eq:prime-rem}, since only finitely
+many terms occur there and each new summand vanishes at its entry
+point. It is therefore bounded and Riemann integrable there. On $\Re s>1$
+its transform equals $1/(s-\beta)$ minus \eqref{eq:transform}.
+Truncating a bounded initial interval changes this transform by an
+entire function, so the displayed meromorphic expression, with that
+entire correction, continues the truncated transform.
+
+Landau's theorem for nonnegative Laplace transforms gives a
+singularity at a finite real abscissa of convergence. If that
+abscissa exceeded $\beta$, the singularity would be a simple pole
+with positive residue, by nonnegativity on the real axis to its
+right. But its residue there is the negative of \eqref{eq:orders}
+(or zero at $1$). Thus the integral is holomorphic in $\Re s>\beta$.
+By the identity theorem, its meromorphic continuation has zero
+residue at $\rho$. Comparing with \eqref{eq:orders} gives
+$u(\rho)=t_\delta(\rho)=0$. Every summand of $u$ is nonnegative,
+so the character induced from $\chi$ to level $Q$ has a nonzero
+value at $\rho$. Undoing the finite Euler-factor change proves the
+first assertion. Taking $q=1$, $\chi=1$ and applying the functional
+equation of $\zeta_k$ in the open strip proves the second.
+\end{proof}

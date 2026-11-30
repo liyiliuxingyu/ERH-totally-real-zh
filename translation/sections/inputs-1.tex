@@ -1,0 +1,284 @@
+\section{theta 截面、带标记导数与奇类}\label{sec:inputs}
+
+本节构造附着于 $k$ 的算术对象与几何对象，并证明第~\ref{sec:reduction}~节的比较所依赖的局部估计。正如第~\ref{sec:overview-passage}~节所解释的，我们固定 CM 扩张 $F=k(\sqrt{-\delta})$ 及其上方的分圆塔 $E_j$，并在以 $E_j$ 的整数环为乘法的 CM 阿贝尔簇上实现 theta 核。我们先构造 theta 线丛以及一个挠点取值均为整的本原截面，并确定其阿基米德大小。接着我们计算带标记导数的高度，它们提供阿基米德主项，并证明伽罗瓦共轭把一个 CM 型的带标记泰勒系数输送到另一个 CM 型。其余各小节处理有限位点：关于 CM 阿贝尔概形的形式群的三个局部事实，一个与阶段无关的射流分母以及射流逐位点的整除性，奇塞尔默群的界，以及一个表明这些有限界可达到的系数。
+
+我们首先固定数据。设 $n=[k:\mathbb Q]$，以 $D_k$ 表示 $k$ 的绝对判别式，并令 $f_{\rm ab}$ 为 $k^{\rm ab}$（即 $k$ 的极大阿贝尔子域）的导子。一个参数 $P$ 由以下数据构成：$k$ 的一个实位点；一个正整数 $q_0>0$，它被 $18480\,\operatorname{rad}(D_k) f_{\rm ab}$ 整除；以及一个全正元素 $\delta\in\mathcal O_k$，使得
+\begin{equation}\label{eq:radicand}
+ d=N((\delta))\text{是素数},\qquad
+ 2(\delta+1)\in q_0\mathcal O_k,\qquad q_0\nmid d+1 .
+\end{equation}
+最后一个条件在 $\mathbb Z$ 中检验。若 $p\mid q_0$，则 $\delta\equiv-1$ 在 $p$ 上方的每个素理想处成立；由于 $16\mid q_0$，这一点在 2 上方也成立。于是 $d$ 与 $q_0D_k$ 互素，并且在 $k$ 的正规闭包中非分歧。
+
+置 $F=k(\sqrt{-\delta})$，并令 $\eta$ 为 $F/k$ 的二次射线类特征。阶段 $j\ge0$ 的域为 $E_j=F(\zeta_{q_1})$，其中
+\[
+ q_1=q_1(j)=q_0\,3^{\lfloor\log_3 j\rfloor+5}\,2^j
+ \quad(j\ge1),\qquad q_1(0)=3^5 q_0 .
+\]
+令 $\Phi_j$ 由嵌入 $\tau$ 组成，在每个 $E_j$ 的复位点处各取一个，其选择由 $\Im\tau(\sqrt{-\delta})>0$ 刻画。一个源剖面（source profile）$S_P$ 给出非零复标量 $s_{j,\tau}$，对应每个 $j$ 与每个 $\tau\in\Phi_j$。在解析坐标 $y_\tau$ 下，带标记微分是 $s_{j,\tau}\partial/\partial y_\tau$。源剖面的单一族 $S=(S_P)_P$ 同时出现在行列式估计的两侧。
+
+对一个系数域 $K\subset\mathbb C$，我们使用平均
+\[
+ \langle a\rangle_\infty=\frac1{[K:\mathbb Q]}
+       \sum_{\sigma:K\hookrightarrow\mathbb C}a_\sigma,\qquad
+ \langle h\rangle_p=\frac1{[K:\mathbb Q]}
+       \sum_{w\mid p}e_w f_w h_w .
+\]
+$p$ 进绝对值取延拓了 $|p|_p=p^{-1}$ 的那一个。当 $K$ 被替换为有限扩张并把位点上的函数拉回时，这两个平均值都不改变。这一约定使我们能够把一个有限射流赋值与所有复共轭的对数大小相比较。
+\subsection{theta 线丛及其整值读数}\label{subsec:theta-integral-readings}
+
+本小节中，我们在每个阶段构造一个以该阶段域的整数环为乘法的主极化阿贝尔簇，连同其上的一个对称刚性化线丛，并把两者延拓为具有好归约的模型。然后我们证明该线丛整体截面的一个合适生成元的挠点取值均为整，计算它在无穷位点处的大小，并证明其未微分的读数在乘以单个标量后成为代数的。
+
+固定一个阶段，并把 $E_j,\Phi_j$ 简记为 $E,\Phi$。置 $g=|\Phi|$、$r=\sqrt{-\delta}$ 与 $u_0=-1/r$。我们显式给出周期理想，因为其局部生成元也进入挠平移。令 $\epsilon=(1+r)/2$，并置
+\[
+ \mathfrak C=\mathfrak D_{E/F}\mathfrak D_{k/\mathbb Q}\mathcal O_E,
+ \qquad
+ I=\prod_{\substack{w\mid\mathfrak C\\ \epsilon\in w}}
+               w^{-\operatorname{ord}_w\mathfrak C}.
+\]
+此乘积中的每个 $w$ 都位于整除 $q_1D_k$ 的素理想上方。在这样的素理想处，元素 $\epsilon\bar\epsilon=(1+\delta)/4$ 在剩余域中变为零；在剩余特征为二的情形，这由 $8\mid1+\delta$ 给出。由于 $\epsilon+\bar\epsilon=1$，每一对 $w,\bar w$ 中恰好有一个含 $\epsilon$。于是 $I\bar I=\mathfrak C^{-1}$。由二次判别式公式与二进分裂，$F/k$ 的相对微分为 $(r)$。微分的传递性进而给出
+\[
+ (u_0)I\bar I=\mathfrak D_{E/\mathbb Q}^{-1}.
+\]
+特别地，配对
+$(x,y)\mapsto\operatorname{Tr}_{E/\mathbb Q}(u_0x\bar y)$
+在 $I$ 上是完美配对。在有限阿代尔坐标下，其格为 $\alpha\widehat{\mathcal O}_E$，其中 $\alpha$ 具有上述理想阶。$\Phi$ 的选取使相应的埃尔米特形式正定。于是 $A=\mathbb C^\Phi/\Phi(I)$ 具有主极化，其 Rosati 对合 $a\mapsto\bar a$ 作用在 $\mathcal O_E$ 上。
+
+在 $A$ 上，我们取带有范数形式半特征的对称刚性化线丛 $\mathscr L$
+\[
+ \lambda\longmapsto
+  (-1)^{\operatorname{Tr}_{E/\mathbb Q}(\lambda\bar\lambda)/2}
+ \qquad(\lambda\in I).
+\]
+为了明确看出符号，把该指数记为 $q(\lambda)$。由于 $\epsilon+\bar\epsilon=1$，该指数等于 $\operatorname{Tr}_{E/\mathbb Q}(\epsilon\lambda\bar\lambda)$；由迹对偶与 $u_0^{-1}$ 的整性，它是一个整数。$q$ 的极形式为 $\operatorname{Tr}_{E/\mathbb Q}(\lambda\bar\mu)$。该极形式模二同余于上面的交错形式，因为 $(u_0^{-1}-1)/2=-\epsilon$ 是整的。特别地，对每个 $a\in\mathcal O_E$（此时 $a\bar a=N\in\mathbb Z_{>0}$），埃尔米特形式与 $q$ 都按 $N$ 缩放，该缩放由乘以 $a$ 给出。Appell--Humbert 乘子给出刚性化恒等式 $[a]^*\mathscr L\simeq\mathscr L^N$，包括它在 2 处的符号。
+
+CM 环面与刚性化线丛下降到一个数域。CM 阿贝尔簇的潜在好归约定理在每个有限位点处适用 \cite[Propositions~7.9 and~7.12]{MilneCM}。一个使处处好归约成立的单一扩张可通过添入 $12$-挠得到。确实，此时 $T_3 A$ 在远离 $3$ 的位点处的有限惯性像，以及 $T_2 A$ 在 $3$ 上方的位点处的有限惯性像，都落在无挠主同余子群中，而好归约由 Néron--Ogg--Shafarevich 判别法 \cite[Theorem~1, p.~493]{SerreTate} 推出。该线丛通过取一个除子的闭包并沿零点刚性化，延拓到该好模型。一个支撑在纤维上的歧义从底空间拉回，并由此刚性化消除。因此乘法恒等式与立方恒等式连同其指定的平凡化一起延拓。
+
+下一个引理给出贯穿全文使用的本原截面 $S_j$，并记录其读数。
+\begin{lemma}\label{lem:primitive-readings}
+在系数域的一个有限扩张之后，存在 $S_j$，它是 $\mathscr L$ 的整体截面线丛的一个生成元，其立方规范化后的挠点取值在每个有限位点处均为整。在每个有限位点处，$A[2]\cup A[3]$ 上至少有一个取值是单位。若秩一 Weil 真空对该截面具有解析标量 $c_j$，则它在 $h$ 个副本上的外积的标量为 $c_j^h$。
+\end{lemma}
+
+\begin{proof}
+我们先作出该生成元，然后证明其挠点取值的整性，再在每个有限位点处找到一个单位取值，最后处理解析标量。
+
+\emph{生成元。}
+主极化的丰沛线丛在每个几何纤维上有一个截面，且高阶上同调为零。因此基变换给出一个可逆的截面模。为使表示该模的理想 $\mathfrak a$ 平凡化，我们写 $\mathfrak a^h=(a)$，并添入一个 $h$ 次根，该根取自 $a$。赋值的相等性表明该根生成扩张后的理想。生成元 $S_j$ 在每个纤维上的归约都非零。
+
+\emph{整性。}
+对于一个点 $T$（阶为 $N$），我们求值刚性化同构 $[N]^*\mathscr L\simeq\mathscr L^{N^2}$ 于 $T$ 处。规范化读数的 $N^2$ 次幂等于 $S_j(T)^{N^2}$ 的整纤维取值，至多相差范数形式的符号。这证明了整性，在 $N$ 上方的位点处亦然。
+
+\emph{一个单位取值。}
+为在剩余特征 $p$ 下找到一个单位取值，取 $n_0=2$（当 $p$ 为奇数时），否则取 $n_0=3$。非零截面 $\overline S_j^{\,n_0}$ 在 theta 群的作用下张成 $H^0(\mathscr L^{n_0})$，这由 Mumford 不可约定理 \cite[\S1, Theorem~2]{MumfordTheta} 给出。该线丛的这个幂是整体生成的，因此 $\overline S_j^{\,n_0}$ 的某个平移在原点处非零。其平移点经由有限 étale $n_0$-挠提升，这就给出一个单位读数。
+
+\emph{解析标量。}
+Appell--Humbert 变换律把 $S_j$ 与标准真空的一个标量倍数等同。环面上的有理平移给出它的有限阿代尔读数，其中包括半特征的相位。再对该截面作张量积，便证明了最后一条断言。
+\end{proof}
+
+接下来我们在无穷位点处确定生成元 $S_j$ 的大小。经过有限扩张后，我们选取立方 Moret--Bailly 模型 \cite[Theorem~3.4(i), (iv)]{Pazuki}。其刚性化把它的线丛与刚刚构造的扩张等同起来。我们给截面线丛配置度量 $\|S\|_2^2=\int_{A(\mathbb C)}\|S(z)\|_{\rm cub}^2\,d\mu(z)$，其中 $\mu$ 是 Haar 概率测度；并采用平方范数为 $(2\pi)^{-g}\int|\omega\wedge\bar\omega|$ 的法尔廷斯度量。生成元 $S_j$ 在截面线丛中的有限指数为一。因此截面线丛的规范化 Arakelov 次数为 $-\langle\log\|S_j^\sigma\|_2\rangle_\infty$。对这一个度量化直接像，Bost 斜率公式（其秩为 $\chi(\mathscr L)=1$）给出
+\begin{equation}\label{eq:section-slope}
+ \big\langle\log\|S_j^\sigma\|_2\big\rangle_\infty
+       =\tfrac12 h_{\mathrm F}(A)+\tfrac g4\log(2\pi)
+ \qquad\text{\cite[Theorem~3.4(v)]{Pazuki}} .
+\end{equation}
+这也是解析标量的规范化，理由如下。阿代尔真空的绝对平方经过紧的有限周期格下降，而在该格上其乘子是酉的。在有理位移的商上，所得的 $\mathbb C^\Phi/\Phi(I)$ 上的测度是 Haar 概率测度。真空与自身的 Weil 内积为一，因此在每个嵌入处，代表该截面的标量的绝对值为 $\|S_j^\sigma\|_2$。
+
+当需要在每个嵌入处同时取得界时，我们可以这样选取生成元，使每个对数范数都与该均值相差不超过一。确实，所需修正的加权和在无穷位点处为零。Dirichlet 单位定理用某个单位的对数逼近 $N$ 乘以它们的向量，误差有界且与 $N$ 无关。在有限扩张之后，将生成元乘以该单位的一个 $N$ 次根，可把误差除以 $N$，并保持每个有限赋值不变。我们在取任何平移、射流或张量幂之前就固定该生成元。
+
+我们现在证明，未微分的读数在乘以单个标量之后是代数的。固定一个阶段，令 \(f\) 为其秩一真空函数。我们证明存在单个 \(a\in\mathbb C^\times\)，使得
+\[
+                  a(T_u f)(0)\in\overline{\mathbb Q}
+       \qquad (u\in\Lambda\otimes_{\mathbb Z}\mathbb Q).
+\]
+这里 \(\Lambda\) 是阶段理想格的实像，\(T_u\) 是它的 Fock 平移。论证分三部分：我们把环面、其线丛与一个截面下降到 \(\overline{\mathbb Q}\)；我们证明每个有理平移在相差一个代数标量的意义下定义在 \(\overline{\mathbb Q}\) 上；然后我们读出零点处的值。
+
+置 \(A=V/\Lambda\)，并令 \(L\) 为由带符号 Appell--Humbert 乘子定义的线丛。正的整黎曼形式使 \(A\) 成为射影的。在分式理想上的乘法给出 \(E\subset\operatorname{End}^0(A)\)，其中 \([E:\mathbb Q]=2\dim A\)。于是 \(A\) 有一个定义在 \(K=\overline{\mathbb Q}\) 上的模型 \cite[Proposition~7.9]{MilneCM}。半特征在 \(\Lambda\) 上取符号值，故 \([-1]^*L\simeq L\)。\([-1]^*\) 在该模型 Picard 概形上的不动轨迹在局部是有限型的，且为零维。确实，同一几何分支上的任意两个不动类相差 \(A^\vee[2]\) 中的一个点，因为 \([-1]^*\) 在 \(A^\vee=\operatorname{Pic}^0(A)\) 上通过取逆作用。因此该不动轨迹的复点来自 \(K\)-有理点，而其中就有 \(L\) 的类。我们用原点把代表元刚性化到 \(K\) 上。由格的幺模性，截面空间是一维的。我们选取生成元 \(s\)，它定义在 \(K\) 上，并选取 \(K\)-基 \(e\)，它是 \(L_0\) 的基。
+
+设 \(Nu\in\Lambda\)，其中 \(N>0\)，并置 \(m=2N\)。按 \(u\) 在 \(L^m\) 上平移有一个解析提升 \(U\)，它由形式乘以 \(m\) 后对应的 Fock 平移给出。\(U\) 与按周期 \(\ell\) 平移的换位子是 \(\exp(2\pi i m E_{\mathrm R}(\ell,u))=1\)，其中 \(E_{\mathrm R}\) 是整黎曼形式。因此该提升下降到 \(A\)。复合律与 \(E_{\mathrm R}(u,u)=0\) 给出 \(U^N=\chi(Nu)^m=1\)，其中 \(\chi\) 是半特征。\(A[N]\) 中由 \(u\) 代表的点是 \(K\)-有理的。GAGA \cite[\S12, Theorem~2]{SerreGAGA} 与整体截面的域扩张表明，定义 \(U\) 的线丛同构是一个 \(U_0\) 同构的标量倍数，且该同构定义在 \(K\) 上。确实，同构空间在 \(\mathbb C\) 上成为一维，并由 \(U\) 生成。写 \(U=bU_0\)，我们有 \(b^NU_0^N=1\)，其中 \(U_0^N\in K^\times\)。于是 \(b\in K\)。
+
+在 \(V\) 上的 Appell--Humbert 标架中，写 \(s=df\)，并在零点处的标架中写 \(e=e_0\)，其中 \(d,e_0\in\mathbb C^\times\)。由 Fock 平移的幂律，\(U(s^m)\) 在零点处、基 \(e^{\otimes m}\) 下的值为 \(((d/e_0)(T_u f)(0))^m\)。该值属于 \(K\)，于是带 \(a=d/e_0\) 的断言对每个 \(u\) 成立。当 \(f(0)=0\) 时，这一选择仍然适用。
+
+把这些代数读数应用于单阶段传播定理，便在每个阶段给出一个缩放，使得所有读数都是整的，且在每个有限位点处至少有一个是单位。
+\footnote{见形式化源文件 \nolinkurl{grh/src/New/Derivatives/Vacuum} 中版本 \texttt{79dc3cfd5ebb} 的 \nolinkurl{VacuumFromOneStage.lean} 第 95 与 169 行。第一个结果传播一个整的阶段，第二个结果则从代数性得到该阶段。}
+缩放后读数的所有共轭都满足共同界 \(\exp(Cq_1^2)\)。比较微分后的读数仍然需要带标记的切尺度。
+\subsection{带标记导数的高度}
+
+本小节中，我们用本原整切向量把每个带标记方向上的导数规范化，并计算其长度对数的共轭平均值（引理~\ref{lem:individual-height}）。引理~\ref{lem:marked-isogeny} 表明该平均值在同源下不变，引理~\ref{lem:algebraic-germ} 则描述沿这些向量取的泰勒系数的共轭。本小节最后一部分把这些结果应用于各列的共轭。
+
+我们在一个包含 $E$ 的所有嵌入的定义域上工作，并令 $\omega_A$ 为沿零点的余切模。对 $\tau\in\Phi$，置
+\[
+ W_\tau=
+ \left(\omega_A/\sum_{a\in\mathcal O_E}(a-\tau(a))\omega_A
+ \right)_{\rm torsion\text{-}free}.
+\]
+在定义域的一个有限位点处，以 $R$ 表示其完备化赋值环。在具有完全 $\mathcal O_E$-作用的好模型上，模 $H^1_{\rm dR}$ 是 $R\otimes_{\mathbb Z}\mathcal O_E$ 上的秩一自由模 \cite[Lemma~II.1.2]{Colmez}。我们按位点 $v$（属于 $E$）及其极大非分歧子域的嵌入来分解这个代数。在一个因子上，取 $a$ 为 $E_v$ 的素化元，并令 $B$ 为该因子中带标记嵌入的集合。Hodge 滤过给出余切模
+$R[T]/\prod_{\phi\in B}(T-\phi(a))$
+\cite[Lemma~2.4 and Corollary~2.5]{YuanZhang}。对 $\tau\in B$，在 $T=\tau(a)$ 处求值给出 $W_\tau\otimes R=R$，这一点在野分歧素理想处也成立。该模的对偶恰好由整切向量 $D$ 组成，它们满足 $aD=\tau(a)D$。与上面一样，我们过渡到一个有限扩张，使得这有限多条线成为主模。对偶的一个生成元 $D_\tau$ 在完全切模中本原，因为它配对得到 $1$（配对的另一方是 $W_\tau$ 的一个生成元的提升）。
+
+对于极化埃尔米特度量，我们在正交 Fock 坐标中写 $D_\tau=s_\tau\partial_{y_\tau}$。在一个共轭嵌入 $\sigma$ 处，我们以 $s_{\sigma,\tau}$ 表示搬运到共轭环面上的代数向量的坐标。我们对每个参数、每个阶段固定这些本原生成元。它们的坐标给出下文所用的剖面 $S_P=(s_{j,\tau})$。特别地，上下射流在插入任一水平元素之前使用的是同一批切向量。
+
+在指定的坐标卡上，有一个检验该规范化的有限指数判据。写 $\Lambda=\operatorname{Lie}(A)(\mathcal O_L)$，它定义在一个分裂的定义域 $L$ 上，并令 $\Lambda_{\rm eig}$ 为其与各条一般特征线之交的和。设该坐标卡把其缩放后的坐标轴送到这些线上 $L$-有理的非零向量 $w_\tau\in\Lambda$。在一个有限位点 $v$ 处，写 $w_\tau=a_{v,\tau}D_{v,\tau}$，其中 $D_{v,\tau}$ 是局部交的一个生成元。指数的乘性给出
+\[
+ \log[\Lambda:\textstyle\sum_\tau\mathcal O_L w_\tau]
+ -\log[\Lambda:\Lambda_{\rm eig}]
+ =\sum_{v,\tau}\operatorname{ord}_v(a_{v,\tau})\log N v .
+\]
+确实，中间商在局部是模 $\mathcal O_{L,v}/(a_{v,\tau})$ 的直和。右端每一项都非负。因此，指定的坐标卡恰有本原指数，当且仅当这些局部标量每一个都是单位。
+
+\begin{lemma}\label{lem:marked-isogeny}
+设 $f:A_1\to A_2$ 是同类型的、主极化的 CM 阿贝尔簇之间的 $\mathcal O_E$-线性同源，它们在数域 $L$ 的整数环上有好模型。设两极化在 $E$ 上诱导复共轭。对一个标记 $\tau:E\hookrightarrow L$，令 $D_{i,\tau}$ 生成整李格与其 $\tau$-线之交。则对两个极化的埃尔米特度量，
+\[
+ \frac{1}{[L:\mathbb Q]}\sum_{\eta:L\hookrightarrow\mathbb C}
+       \log\|D_{1,\tau}^{\eta}\|^2
+ =
+ \frac{1}{[L:\mathbb Q]}\sum_{\eta:L\hookrightarrow\mathbb C}
+       \log\|D_{2,\tau}^{\eta}\|^2 .
+\]
+经过一次有限扩张后，可以对所有标记选取这些生成元。
+\end{lemma}
+
+\begin{proof}
+我们先证明这些生成元在有限扩张之后存在。然后我们确定联系两个生成元的标量在同源的微分下所生成的理想，最后比较两个度量。
+
+饱和特征线是可逆模。对每个相伴的分式理想 $I$，选取 $h$ 使 $I^h=(a)$ 成立，并添入一个 $h$ 次根，该根取自 $a$。由赋值的相等性，扩张后的理想是主理想。标量扩张保持交，因为这些交是到互补一般特征空间的映射的核，而整数环的扩张是平坦的。我们可以使用一个包含所有这些生成元的正规域，因为域的扩张使每个阿基米德读数重复相同次数。
+
+用 $f$ 等同有理 Betti 空间。它们的整格在 $\mathcal O_E$ 上是秩一射影的，于是 $f_*\Lambda_1=\mathfrak a\Lambda_2$，其中 $\mathfrak a$ 是整理想，且 $\deg f=N\mathfrak a$。在这一描述中，目标为 Serre 张量 $A_1\otimes_{\mathcal O_E}\mathfrak a^{-1}$，而 $f$ 由 $\mathcal O_E$ 的包含诱导。复等同通过阿贝尔簇同态的刚性在有限扩张后下降，并通过 N\'eron 映射性质延拓到好模型上。写 $df(D_{1,\tau})=u_\tau D_{2,\tau}$。在有理素数处局部地，选取 $a_p$ 作为 $\mathfrak a\otimes\mathbb Z_p$ 的生成元。张量等同把该包含送到李格上乘以 $a_p$。所选的两个向量都是本原的，故 $(u_\tau)=\tau(\mathfrak a)\mathcal O_L$。
+
+令 $b=f^\dagger f$，其中伴随按两极化取。它与 $E$ 交换，因而属于 $E$，因为其有理 Betti 模的 $E$-秩为一。它在 $E^+$ 中全正。在 $\eta$ 处，$\tau$-线上的拉回度量被乘以 $\eta(\tau(b))$。因此陈述中两个对数之差为
+\[
+       2\log|\eta(u_\tau)|-\log\eta(\tau(b)).
+\]
+第一项的均值为 $2\log N\mathfrak a/[E:\mathbb Q]$。主极化给出 $N_{E/\mathbb Q}(b)=\deg(f^\dagger f)=(\deg f)^2$，因此第二项具有相同的均值。
+\end{proof}
+
+现在我们可以分别计算每个带标记导数的高度。
+
+\begin{lemma}\label{lem:individual-height}
+对每个 $\tau$ 分别有
+\begin{equation}\label{eq:marked-mean}
+ \big\langle\log|s_{\sigma,\tau}|^2\big\rangle_\infty
+ =-\log\Omega_j,\qquad
+ \Omega_j=\frac{2\pi}{\operatorname{rd}(E_j)}
+   \exp\!\left(\gamma-\frac1n\frac{L'_k}{L_k}(1,\eta)\right).
+\end{equation}
+这里 $\operatorname{rd}$ 表示根判别式。把 $D_\tau$ 换成 $\tau(\pi)D_\tau$（其中 $\pi\bar\pi=M$），会使 \eqref{eq:marked-mean} 中平方范数的平均对数增加 $\log M$。
+\end{lemma}
+\begin{proof}
+证明分四部分。我们证明共轭不改变附着于带标记线的均值，并由此推出底域的所有带标记 CM 型具有相同的高度。然后我们由定理~\ref{thm:lit-colmez} 与命题~\ref{prop:lit-decomposition} 计算这个共同高度。最后我们通过 Serre 张量积沿塔上升，并把所得次数与 \eqref{eq:marked-mean} 中的均值等同。
+
+我们先解释共轭一条带标记线的影响。设有系数域的自同构 $\alpha$，在作用一个固定 $F$ 的阶段域自同构之后保持 CM 型，并把一个标号送到另一个标号。共轭阿贝尔簇与带该扭曲作用的阿贝尔簇具有相同的 CM 型。把它们的有理 Betti 模作为 $E$-线等同，便等同了它们的复结构；再消去两个格的分母，就得到有限扩张上的一个 $E$-线性同源。我们对这些标号应用引理~\ref{lem:marked-isogeny}。共轭模型上的阿基米德读数由 $\eta\mapsto\eta\circ\alpha$ 置换，因此所得等式是原来两个标记上的均值之间的等式。在诱导阶段，$F$ 上的自同构在每个底行内传递，而底置换的保型提升在行上传递作用，下面我们来说明这一点。
+
+在底域 $F$ 上，所有带标记 CM 型具有相同的高度 $H$。为看出这一点，在 $k$ 的正规闭包中工作。次数为 1 的素理想 $(\delta)$ 位于一个在该闭包中非分歧的有理素数上方。在该闭包的一个素数处，至多一个共轭 $\tau(\delta)$ 具有正赋值，且其赋值为一。确实，$k$ 的嵌入中诱导 $k$ 的给定素数的那些，按其局部次数计数，而该局部次数为一。由赋值判别法，各共轭根式的平方类因此相互独立。于是伽罗瓦作用在型上实现所有符号变化，并在底层的实位点上传递。由于带标记高度在该作用下不变，断言成立。
+
+带标记高度用配对线 $W(A,\tau)\otimes W(A^t,\tau c)$ 及其规范化次数中的因子 $1/2$ 定义。主极化通过 Rosati 伴随把第二个因子与第一个等同。取 $D_k=|\operatorname{disc} k|$ 时，$F/k$ 的相对判别式的范数为 $d$。唯一的分歧在 $(\delta)$ 处是驯顺的，因为 $8\mid\delta+1$ 由 Hensel 引理给出二进分裂。我们把定理~\ref{thm:lit-colmez} 与命题~\ref{prop:lit-decomposition} 应用于 CM 扩张 $F/k$，于是在那里 $g=n$，$d_F$ 为 $D_k$，且 $d_{E/F}$ 为 $d$。$F$ 的所有 CM 型因共轭而具有相同的高度 $h_{\rm tot}$，于是得到
+\[
+ h_{\rm tot}=nH-\tfrac14\log D_k
+    =-\tfrac12\frac{L'_k}{L_k}(0,\eta)-\tfrac14\log(D_k d).
+\]
+在命题~\ref{prop:lit-decomposition} 中，$n2^n$ 个 $(\Phi,\tau)$ 对中的每一对都贡献 $H$。完备化二次 $L$-函数具有因子 $(D_k d)^{s/2}\Gamma_{\mathbb R}(s+1)^n$。零点处的反射贡献 $\tfrac12\log(D_k d)$，加在 $-\tfrac12(L'_k/L_k)(0,\eta)$ 上。$nH$ 中所得的判别式项为 $\tfrac14\log(D_k^2d)$。利用
+$(\Gamma'_{\mathbb R}/\Gamma_{\mathbb R})(1)
++(\Gamma'_{\mathbb R}/\Gamma_{\mathbb R})(2)=-\gamma-\log(2\pi)$，
+我们得到
+\[
+ 2H=\log\frac{\operatorname{rd}(F)}{2\pi}-\gamma
+                 +\frac1n\frac{L'_k}{L_k}(1,\eta).
+\]
+
+为沿塔上升，令 $I_F$ 为由同样的 $\epsilon$-检验对 $\mathfrak D_{k/\mathbb Q}\mathcal O_F$ 得到的半理想，并置 $J=I(I_F\mathcal O_E)^{-1}$。周期理想为 $I_F$ 的底环面由 $u_0$ 主极化。该环面与 $J$ 的 Serre 张量积具有周期理想 $I$、诱导型，以及由相对迹给出的极化。特别地 $I_F\bar I_F=\mathfrak D_{k/\mathbb Q}^{-1}\mathcal O_F$。$I\bar I=\mathfrak C^{-1}$ 除以 $(I_F\bar I_F)\mathcal O_E$ 得到 $J\bar J=\mathfrak D_{E/F}^{-1}$。因此 $J$ 的迹对偶为 $\mathfrak D_{E/F}^{-1}J^{-1}=\bar J$。确实，$\operatorname{Tr}_{E/F}(xJ)\subseteq\mathcal O_F$ 等价于 $xJ\subseteq\mathfrak D_{E/F}^{-1}$，因为 $J$ 是 $\mathcal O_E$-理想。
+
+我们把射影 $\mathcal O_F$-模 $J$ 用某个有限自由模上的幂等元实现。Serre 张量是底阿贝尔概形的某个幂的相应直和项，其余切模使用对偶幂等元。经过一个共同的好基变换后，一般纤维上的等同通过 N\'eron 映射性质延拓到阿贝尔模型上。取 $\tau$-商是右正合的，并保持这个分裂的直和项。因此其无挠线是在 $\tau|_F$ 处的底商与 $\tau(\bar J)$ 的张量积。未规范化的相对迹在埃尔米特形式中给每个直和项系数一，因此该理想带有其通常的绝对值度量。其规范化次数为
+$-\log N_{E/\mathbb Q}(\bar J)/[E:\mathbb Q]
+ =\tfrac12\log(\operatorname{rd}(E)/\operatorname{rd}(F))$
+由此，阶段 $j$ 的带标记商的次数为 $H+\tfrac12\log(\operatorname{rd}(E)/\operatorname{rd}(F))$。
+
+这一规范化次数等于其本原对偶生成元的平均对数范数。对于对角埃尔米特系数 $h_\tau$，余切度量满足 $\|dz_\tau\|^2=(\pi h_\tau)^{-1}$，由此 $y_\tau=\sqrt{\pi h_\tau}\,z_\tau$ 且 $\|D_\tau\|^2=|s_\tau|^2$。这就证明了 \eqref{eq:marked-mean}。最后，$\tau(\pi)$ 的每个共轭的模平方为 $M$，这就给出水平修正。
+\end{proof}
+
+下一个引理表明带标记泰勒系数是代数的，并描述伽罗瓦共轭如何作用于它们。
+
+\begin{lemma}\label{lem:algebraic-germ}
+使用李坐标 $Z_\tau$，它与本原向量 $D_\tau$ 相伴。对截面的任意有限族挠平移（带符号 theta 群作用），其埃尔米特代表元的系数都属于一个数域。这里代表元是李空间上 Appell--Humbert 标架中的芽，并按零点处的刚性化规范化。在共轭嵌入处，我们使用共轭极化环面的标架与搬运后的向量。对 $Nu\in\Lambda$，搬运后的位移是 $4N$ 乘以 $\sigma(u/(4N)\bmod\Lambda)$ 到该李空间的任一提升。在这些选择下，搬运与取系数可交换。$D_\tau$ 的选取与平移及次数无关。
+\end{lemma}
+
+\begin{proof}
+证明分两部分。第一部分中，一个相似变换下的函数方程表明标架的芽具有属于某数域的系数，且搬运与取这些系数可交换。第二部分处理平移的符号。
+
+取一个包含代数数据与 CM 标号的数域。选取一个刚性化值为一的局部有理标架，并以 $f(Z)$ 表示其埃尔米特代表元。代数李坐标中的特征零形式指数定义在该域上。对于 $a\bar a=N$，上面证明的刚性化相似比较在埃尔米特坐标中是恒等。于是 $U_a(Z)=f(aZ)/f(Z)^N$ 是一个代数单位的展开，且 $U_a(0)=1$。
+
+同一相似变换在每个阶段都适用。取 $v=(1+r)/(1-r)\in F$，其中 $r=\sqrt{-\delta}$。它的范数为一。在每个带标记嵌入处，$r$ 的值为 $it$，其中 $t>0$，而 $(1+it)/(1-it)$ 位于开上半单位圆弧上。于是对每一对标记（包括重复标记）都有 $\tau(v)\tau'(v)\ne1$。取整数 $b_0>1$，它消去 $v$ 的分母，并置 $a=b_0v$、$N=b_0^2$。对非零多重指标 $\nu$，形式对数给出
+\[
+ [Z^\nu]\log f=
+ \frac{[Z^\nu]\log U_a}
+      {\prod_{\tau\in\Phi}\tau(a)^{\nu_\tau}-b_0^2}.
+\]
+分母中的乘积的模为 $b_0^{|\nu|}$，而在次数二处 $v$ 的选取排除了相等。这就在同一域上确定了整个芽。
+
+在共轭环面上，搬运后的 Rosati 对合仍满足 $H^\sigma(az,aw)=N H^\sigma(z,w)$。我们搬运刚性化同构 $[a]^*\mathscr L\simeq\mathscr L^N$。Appell--Humbert 数据的唯一性也把两个半特征在共轭格上等同。因此，由刚性化，两个埃尔米特标架的恒等就是搬运后的同构。它的函数方程以 $U_a^\sigma$ 为代数单位，并把上面每个非零分母取共轭。这就在每个次数上证明了系数搬运。$\mathscr L^d$ 的一个代数截面在这些坐标下等于其局部代数系数乘以 $f^d$。当该截面在原点为零时，这一论证同样适用。
+
+至于平移的符号，令 $U_w$ 为有理位移 $w$ 上的规范化 Heisenberg 算子，并令 $\iota$ 为 $[-1]$ 在 theta 群上诱导的作用。对任一提升 $G$（位于 $w$ 上方），有 $G\iota(G)^{-1}=U_{2w}$：中心标量消去，且交错换位子在与同一点成倍数的点上是平凡的。要用 $u$ 平移，其中 $Nu$ 是一个周期，把截面按 $[2N]$ 拉回，并利用 $w=u/(4N)$。这里 $(2N)^2w$ 是一个周期，故该提升定义在拉回线丛上，且 $2N(2w)=u$。所得恒等式逐系数下降，因为拉回把次数 $d$ 缩放为 $(2N)^d$。在共轭拉回上，规范化提升为 $U_{2w_\sigma}$，其中 $w_\sigma$ 是搬运后的除法点的任一提升。其在下层的位移为 $4Nw_\sigma$。改变提升会给该位移加上 $4N\Lambda^\sigma$。该倍数上的半特征以及与 $N$-除法点的换位子相位都是平凡的。对整个族，只需添入 $4N^2$-挠，其中 $N$ 是各阶的一个公倍数。这就证明了该族上带符号作用的断言。
+\end{proof}
+
+现在我们来描述各列的共轭。我们先通过 CM 互反律识别共轭极化环面，并给出其搬运理想的界。然后我们通过格计数给出共轭真空读数的界，把带标记轴的缩放因子在嵌入上取平均，最后比较由 $\sigma$ 与 $c\sigma c$ 得到的提升。
+
+CM 互反律把带标号的格、其交错配对及其挠作用一起搬运 \cite[Theorems~4.1--4.2]{MilneFundamentalCM}。令 $f_\sigma$ 为格 $\mathcal O_F$ 的底环面上的有限搬运伊代尔，并令 $\chi_{\rm cyc}(\sigma)$ 表示对单位根的作用。与 Weil 配对的相容性给出 $f_\sigma\bar f_\sigma=\chi_{\rm cyc}(\sigma)t_\sigma$，其中 $t_\sigma\in k^\times$，这是在共轭斜元素为 $u_0/t_\sigma$ 的坐标下。格 $I$ 在 $\mathcal O_F$ 上是射影的。我们把它实现为某个有限自由模的幂等直和项。把同一个幂等元作用于底环面的一个幂，可把其张量构造与 $A$ 等同，并在每个阶段按 $f_\sigma$ 搬运 Tate 模。张量构造上的迹配对具有所需的割圆乘子，因此由 Tate 模上的忠实性，它就是共轭极化。
+
+在这个共轭类中，可以取搬运理想 $\mathfrak b$，它与 $2$ 互素，满足 $\mathfrak b\bar{\mathfrak b}=(\pi_\sigma)$、$\pi_\sigma\equiv1\bmod4$，以及 $\max_\tau|\tau(\pi_\sigma)|\le16n^2|\operatorname{disc}F|$。为得到界，先把 $f_\sigma$ 乘以 $F^\times$ 的一个标量，使其二进分量模 $4$ 与范数为 $\chi_{\rm cyc}(\sigma)$ 的单位相合。这样的单位存在，因为二进位点在 $k$ 上分裂，而弱逼近给出该标量。所得的理想 $\mathfrak a$ 与 $2$ 互素，且 $\mathfrak a\bar{\mathfrak a}=(t)$，其中 $t\equiv1\bmod4$。在 $4\mathfrak a^{-1}$ 的同余陪集中选取 $x\equiv1\bmod4$，使 $\mathfrak b=x\mathfrak a$ 为整的。使用半径为 $(N(\mathfrak a)^{1/n}/|\tau(t)|)^{1/2}$ 的复圆盘的乘积。其平方的乘积为一。非零格向量的范数给出其第一最小值的下界 $N(4\mathfrak a^{-1})^{1/(2n)}$。Minkowski 第二定理给出最后一个最小值的上界 $|\operatorname{disc}F|^{1/2}N(4\mathfrak a^{-1})^{1/(2n)}$。在 $2n$ 个独立格向量上取整，便得到 $\pi_\sigma=tx\bar x$ 所述的界。
+
+搬运后的理想与斜元素为 $I\mathfrak b$ 与 $u_0/\pi_\sigma$。它们在迹对偶恒等式中的乘积不变。更确切地说，调整后的有限搬运 $f'_\sigma$ 满足 $f'_\sigma\bar f'_\sigma=\chi_{\rm cyc}(\sigma)\pi_\sigma$。对有限格向量 $\lambda$，相位差是有限加性特征在 $-\chi_{\rm cyc}(\sigma)(\pi_\sigma-1)\lambda\bar\lambda/4$ 处的值。由于 $\pi_\sigma-1$ 能被四整除且 $I\bar I=u_0^{-1}\mathfrak D_{E/\mathbb Q}^{-1}$，该值落在阿代尔余微分中。因此相位差为一。相对于两个周期理想的有限生成元，该搬运是一个单位，因而保持标号平移截面的同余子模。引理~\ref{lem:algebraic-germ} 现在适用于平移后的射流及其每个带标记向量。
+
+在正交表示改变时，每个轴获得一个模为一的相位。多重次数为 $(b_\tau)_\tau$ 的 Schur 分量在每个轴上齐次。它在 $\sigma$ 处的缩放贡献为 $\prod_\tau s_{\sigma,\tau}^{b_\tau}$，此外还有搬运后的有限向量。由 \eqref{eq:marked-mean}，这些因子在水平缩放之后的平均对数平方范数为 $\sum_\tau b_\tau(\log M-\log\Omega_j)$。
+
+现在我们给出阿基米德真空界的格计数。在嵌入 $\sigma$ 处置 $J=I\mathfrak b$，并以 $H$ 表示共轭埃尔米特形式。在域坐标中置 $|v|_0^2=\sum_{\tau}|v_\tau|^2$。对 $\lambda\in J$ 有
+\[
+ |\Phi(\lambda)|_0^2
+ =\tfrac12\operatorname{Tr}_{E/\mathbb Q}(\lambda\bar\lambda)
+ =\operatorname{Tr}_{E/\mathbb Q}(\epsilon\lambda\bar\lambda)
+ \in\mathbb Z .
+\]
+确实，$\mathfrak b$ 是整的，且 $\epsilon I\bar I$ 落在余微分中。这一恒等式对差也适用，且对不同向量的值为严格正。$\pi_\sigma$ 的界给出 $\pi H(v,v)/2\ge a_*|v|_0^2$，其中 $a_*=\pi/(16n^2|\operatorname{disc}F|\sqrt{\max_\tau\tau(\delta)})$。
+
+对主 theta 线丛的截面 $S$，$\|S(z)\|^2/\|S\|_2^2$ 在周期环面上的傅里叶系数的绝对值为 $\exp(-\pi H(\lambda,\lambda)/2)$，按周期格经极化编号。为检验这一规范化，取辛周期矩阵 $X+iY$ 与坐标 $z=x+(X+iY)y$。把平方 theta 级数对第 $k$ 个特征在 $x$ 中积分，只剩下指标相差 $k$ 的那些对。配方后再对第 $l$ 个特征在 $y$ 中积分，得到高斯傅里叶变换。其模除以常数项系数为
+\[
+ \exp\!\left[-\tfrac\pi2
+ \big(k^tYk+(Xk-l)^tY^{-1}(Xk-l)\big)\right],
+\]
+这正是对周期 $(X+iY)k-l$ 所断言的结果。theta 特征只改变这些系数的相位，因为它在环面上平移范数。
+
+在壳层 $|v|_0^2=m$ 上（实维数为 $D$），多项式 $\prod_{j=1}^{4m}(2m-2\langle v,X\rangle-j)$ 在每个其他壳层点处为零，而在 $v$ 处非零。确实，平方距离是介于 $1$ 与 $4m$ 之间的整数。这些求值多项式相互独立，因此该壳层至多有 $\binom{D+4m}{D}$ 个点。取 $r=e^{-a_*/4}$，把次数为 $4m$ 的项在 $(1-r)^{-D-1}$ 的展开式中求和，便给出高斯和的界。我们以 $D=2g$ 应用这一点并取平方根。$S_j^\sigma$ 的每个规范化挠读数都以 $e^{V_\sigma}$ 为界，其中
+\[
+ \Gamma_*=-\log(1-e^{-a_*/4}),\qquad
+ V_\sigma=\log\|S_j^\sigma\|_2+(g+1/2)\Gamma_* .
+\]
+
+对秩 $h$，Weil 移动之前的有限读数是 $h$ 个此类读数的乘积。搬运把真空线送到目标真空线，至多相差一个酉的有限平移。其标量的模至多为 $e^{hV_\sigma}$：平方范数是 Haar 均值，而有限读数的界通过有理平移与连续性延拓到阿代尔商上。对移动后的单位真空，平方求值是带整有限分量的有理向量上的矩阵系数之和。在这样的向量处，有限相位在定义平方阿基米德长度的迹上是平凡的，因此该长度是整数，对差亦然。阿基米德系数的模至多为 $e^{-a_*|v|_0^2}$。以 $D=2gh$ 作同样的壳层计数，可把移动后读数的对数界定为 $hV_\sigma+(gh+1/2)\Gamma_*$。
+
+这个对数优函数的均值为 $O_P(gh+1)$。确实，$I$ 在 $\mathcal O_F$ 上是秩为 $[E:F]$ 的射影模。取副本个数为类数的倍数作直和，可使它的 Steinitz 类以及相应底格之和的 Steinitz 类变为平凡。所得的未极化 CM 簇的乘积同构，因为它们的复结构是诱导的。于是由加性，$h_{\rm F}(A)=[E:F]h_{\rm F}(A_F)$。我们应用 \eqref{eq:section-slope}。由于 $g\le n q_1$，所得的界落入 $q_1h+1$ 中的二次容许量，这对所有 $h\ge1$ 成立，只要阶段相对于 $P$ 充分大。
+
+设 $Y$ 为在有理度量 $W$ 下的代数列矩阵，并以 $c$ 表示复共轭。则
+\[
+ \sigma\det(\bar Y^{\,t}WY)
+   =\det\!\left(\overline{(c\sigma c)(Y)}^{\,t}W\sigma(Y)\right).
+\]
+外幂柯西–施瓦茨不等式把这一混合行列式界定为给定坐标下两个余体积的乘积。
+
+为把缩放因子平均，取一个正规系数域 $K$，将其扩大以包含代数带标记数据，并置 $\mu(\eta,\tau)=\log\|D_\tau^\eta\|^2$，其中 $\eta:K\hookrightarrow\mathbb C$。对每个 $\eta$，取共轭极化纤维在其自身 Weil 坐标中的周期格 $\Lambda_\eta$，并以共轭 CM 型编号。写 $g=\dim A$。在这些坐标中，主极化的交错形式为 $\omega=\pi^{-1}\sum_{j=1}^g dx_j\wedge dy_j$。由幺模性，其最高除幂在基本域上的积分为一，故在每个嵌入处 $\operatorname{covol}(\Lambda_\eta)=\pi^g$。按搬运后的标号重新编号坐标。CM 等变性使代数本征参数的导数为对角，因为非对角元会交织 $E$ 的两个不同特征。若 $t_{\eta,\tau}$ 是它的逆对角元，则与该参数对偶的本原切向量的平方长度为
+\[
+  |t_{\eta,\tau}|^2
+     =\pi\,\omega_\eta(D_\tau^\eta,iD_\tau^\eta).
+\]
+这里 $\omega_\eta$ 是所示形式到代数李空间的拉回。因此周期行列式在这一读数处与极化切向量使用同一尺度，其余体积因子为 $\pi^g/\operatorname{covol}(\Lambda_\eta)=1$。对 $\eta=\sigma|_K$，第二个嵌入为 $\eta'=c\circ\eta\circ(c|_K)$。这一操作置换嵌入。于是，一个标记处两个绝对缩放因子的乘积具有对数
+\begin{equation}\label{eq:paired-scales}
+ \nu(\eta,\tau)=\tfrac12\bigl(\mu(\eta,\tau)+\mu(\eta',\tau)\bigr),
+ \qquad \langle\nu(\cdot,\tau)\rangle_\infty=-\log\Omega_j .
+\end{equation}
+
+对引理~\ref{lem:chain-height} 中的下界，我们还需要未扭曲提升的正范数。以 $f_i,\pi_i$ 表示调整后的搬运伊代尔以及 $\sigma$ 与 $c\sigma c$ 的实生成元。这些自同构在带标号 CM 域上以及在单位根上一致。确实，复共轭与 CM 域到其正规闭包的所有嵌入交换。于是 $(f_1/f_2)\overline{(f_1/f_2)}=\pi_1/\pi_2$，而该比值在每个实位点处为正，因为两个极化子诱导相同的型。由 $F/k$ 的 Hasse 范数定理，存在 $r\in F^\times$ 使 $r\bar r=\pi_1/\pi_2$。在有理对角线上，乘以 $r$ 把规范化实坐标改变 $\tau(r)/|\tau(r)|$，并把规范化有限坐标改变 $u=f_1^{-1}rf_2$，其中 $u\bar u=1$。该改变保持带符号特征。对第二个环面的周期 $z$，相位差在 $(1-r\bar r)z\bar z/4$ 处取值。它属于余微分，因为 $(u_0/\pi_2)z\bar z$ 属于余微分，且 $(\pi_2-\pi_1)/(4u_0)$ 是整的。
+
+两个秩一真空比较中的标量可以从平移后的泰勒级数读出。写 \(\sigma_1=\sigma,\ \sigma_2=c\sigma c\)。在两个目标 Weil 数据中的每一个里，令 \(F_i\) 为有限部分中给出源射流在 \(\sigma_i\) 下的像的向量（对每个有限平移，带标记轴按上面的方式缩放）。在整平移处，源真空按逆格半特征变换。把这些射流与平移零点处的射流作比较，便表明目标 Heisenberg 算子（包括其半特征）固定 \(F_i\)：完整泰勒级数确定有限部分中的一个向量，而每个带标记尺度都非零。不动线就是真空线。于是 \(F_i=b_i\vartheta_i\)，其中 \(b_i\ne0\)，因为源真空具有非零泰勒级数。置 \(\gamma=\sigma_2\sigma_1^{-1}\)。把 \(\gamma\) 作用于第一个目标的平移系数并利用第二个目标的恒等，得到从第一个真空到第二个真空的因子 \(b_2/\gamma(b_1)\)。同一因子在每个平移处以及每个泰勒次数上都适用。
+
+于是 theta 泛函被送到第一个，至多相差一个与导数次数无关的标量。确实，该改变保持 Heisenberg 配对，并在两个有理对角线之间建立双射。在有限 theta 核中，它按酉平移 $u$ 作用。对紧 $U(1)$ 类求和时，可以平移求和变量，只留下其特征值作为标量。因此未扭曲特征提升的两个变换给出带两个带标记单项式的同一目标提升。以 $v_l$ 表示边缘（marginal）$l$ 在未缩放水平约定下的源提升，以 $v'_l$ 表示同一边缘在单位轴中的公共目标提升。有限 Weil 乘子在配对中消去。取绝对值给出
+\[
+ |\sigma\langle v_l,v_l\rangle|
+   = C_\sigma\,\exp\!\left(\sum_\tau l_\tau\nu(\sigma|_K,\tau)\right)
+                     \langle v'_l,v'_l\rangle .
+\]
+水平缩放给此公式加上 $\log M$，对每个 $\nu$ 都是如此。这里 $C_\sigma>0$ 是比较标量的模，包括特征值。在固定秩与水平下，它除以零次公式时消去。右端的正内积在一个目标中取。即使两个搬运后的周期理想代表不同的理想类，这一比较仍使用局部酉平移。

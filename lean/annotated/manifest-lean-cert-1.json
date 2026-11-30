@@ -1,0 +1,74 @@
+[
+  {
+    "path": "main.lean",
+    "original_lines": 94,
+    "annotated_lines": 163,
+    "summary": "证书顶层：七个公开主定理（论文 Theorem 1.1 / Corollary 1.2 / Theorem 1.3 / Theorem 1.4 及 CM 与中心共轭变体）由 external.lean 的三条文献公理经 §5 归约推出；另含 dyadicInput、arithmeticInputs 两个输入聚合辅助定理。"
+  },
+  {
+    "path": "external.lean",
+    "original_lines": 90,
+    "annotated_lines": 101,
+    "summary": "全仓库唯一允许声明数学公理的文件：Yuan–Zhang 平均 Colmez（论文 Theorem 3.1）、Dasgupta–Kakde 强 Brumer–Stark（论文 Theorem 3.3）、DKSW 二进单位（论文 Theorem 3.4）三条公理，含精确文献出处、页码与 Lean 特化字典；明确不公理化派生谓词 LayerUnitSpecialization / OddRayClassSpecializations。"
+  },
+  {
+    "path": "lean/New/LiteratureInputs/ExternalAdapters.lean",
+    "original_lines": 15,
+    "annotated_lines": 35,
+    "summary": "已证适配器：把 External.averagedColmez 实例化并经 averagedColmez_to_hAvg 转成 ERH 的几何高度输入 ERH.YuanZhangAveraged，定理本身不含文献前提参数。"
+  },
+  {
+    "path": "lean/New/LiteratureInputs/AveragedColmez.lean",
+    "original_lines": 52,
+    "annotated_lines": 62,
+    "summary": "定义平均 Colmez 假设接口 AveragedColmez（论文 §3.1 Theorem 3.1 的几何 CM 族特化），并证明它推出 ERH 的 YuanZhangAveraged 输入（Galois 不变性由已证几何引理 bottomCMModelFamily_gal_invariant 提供）。"
+  },
+  {
+    "path": "lean/New/LiteratureInputs/DasguptaKakde.lean",
+    "original_lines": 63,
+    "annotated_lines": 91,
+    "summary": "把 DK 定理 1.3 公理（字面层陈述的普遍形式）经余极限特化与循环多项式适配为 OddRayClassSpecializations 与 ERH.DasguptaKakdeOddInput；末尾给出直接消费 External.dasguptaKakde、无假设参数的版本。"
+  },
+  {
+    "path": "lean/New/LiteratureInputs/DasguptaKakdeLiteral.lean",
+    "original_lines": 165,
+    "annotated_lines": 209,
+    "summary": "DK 定理 1.3 等式 (6) 在原始光滑化层上的字面转录：DKRayClass / DKRayDual、实际 Galois 表示 dkRayDualRepresentation、idèle 商等价与 twist 兼容性、可容许性 dkLayerAdmissible，以及公理结论类型 DK13LayerStatement（ℤ[1/2][G]/(1+c) 上的 Fitting 成员关系）。"
+  },
+  {
+    "path": "lean/New/LiteratureInputs/BrumerStark.lean",
+    "original_lines": 92,
+    "annotated_lines": 121,
+    "summary": "不含公理：定义派生的射线类 Fitting 特化 RayClassFittingSpecialization 与二进单位特化 LayerUnitSpecialization（显式桥接义务，不是印刷版定理），并把它们接到 §4 所需的一体化输入 ERH.IntegralBrumerStarkInput。"
+  },
+  {
+    "path": "lean/New/LiteratureInputs/BrumerStarkStage.lean",
+    "original_lines": 37,
+    "annotated_lines": 60,
+    "summary": "把原始 Parameters 塔各阶段上的完整群环 Fitting 陈述升级为 OddRayClassSpecializations（通用阶段适配器），并提供字面 DK 陈述所需的无分歧 CM 假设 stage_hasUnitSubStar。"
+  },
+  {
+    "path": "lean/New/LiteratureInputs/BrumerStarkCofinal.lean",
+    "original_lines": 69,
+    "annotated_lines": 94,
+    "summary": "完整射线类对偶的余极限特化：完整对偶 Fitting 成员关系 → 有限深度射线类 Fitting 特化 → 强 Brumer–Stark 陈述 → 完整群环 θ^# 版本；明确不使用「子模 → Fitting」推理。"
+  },
+  {
+    "path": "lean/New/LiteratureInputs/BrumerStarkDual.lean",
+    "original_lines": 116,
+    "annotated_lines": 141,
+    "summary": "有限系数与 Q/Z 系数的反不变 Pontryagin 对偶之间的加法等价（及其预作用兼容性），并在实际层射线类群上给出余极限主模数的有限系数等价；是已证字典，不是文献假设。"
+  },
+  {
+    "path": "lean/New/LiteratureInputs/BrumerStarkFullDualFitting.lean",
+    "original_lines": 104,
+    "annotated_lines": 143,
+    "summary": "完整对偶上的实际逆预作用与 Fitting 传递：证明 Galois 作用与复共轭作用交换，构造 layerRayPontryaginConj 与作用兼容的满射，把完整对偶的 Fitting 理想传到有限深度有界模。"
+  },
+  {
+    "path": "lean/New/LiteratureInputs/BrumerStarkPrimaryDual.lean",
+    "original_lines": 173,
+    "annotated_lines": 210,
+    "summary": "构造完整 Q/Z 对偶到有界 ℤ_ℓ 减号主对偶的满射：证明 qzDualToPrimary 与 layerQZToBounded 的满射性、与逆预作用/逆 Galois 作用的兼容性，并给出余极限深度的指数存在性。"
+  }
+]

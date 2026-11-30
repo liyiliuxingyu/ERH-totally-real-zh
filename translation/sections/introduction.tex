@@ -1,0 +1,104 @@
+\section{引言}\label{sec:introduction}
+
+对狄利克雷特征 $\chi$（模 $q$），其 $L$-函数
+\[
+  L(s,\chi)=\sum_{n\ge1}\frac{\chi(n)}{n^s}=\prod_p\frac1{1-\chi(p)p^{-s}}\qquad(\Rea s>1)
+\]
+当 $\chi$ 为非主特征时解析延拓为整函数；否则解析延拓为在 $s=1$ 处有单极点的亚纯函数。等差数列中素数的分布由这些函数在带形 $0<\Rea s<1$ 中的零点控制 \cite[Chapters 17--19]{Davenport}。经典的无零点区域，从 Hadamard 与 de la Vall\'ee Poussin 到 Vinogradov \cite{Vinogradov}、Korobov \cite{Korobov} 与 Ford \cite{Ford}，具有如下形状
+\[
+ \sigma\ge1-\frac{c}{(\log(|t|+3))^{2/3}(\log\log(|t|+3))^{1/3}}
+\]
+因而随高度增大而趋近直线 $\Rea s=1$；关于狄利克雷 $L$-函数见 \cite{Khale}，关于戴德金 zeta 函数与赫克 $L$-函数见 \cite{Sokolovskii,BartzI,BartzII,Hinz,Coleman}。
+
+最近的两个结果把这些区域换成半平面。Cureton 与 Thorner \cite{CuretonThorner} 在 \cite{OpenAIQRH,OpenAISeven,OpenAIPrimitive} 以及 Kazhdan 与 Patterson 的 metaplectic 理论 \cite{KP,KPErratum} 的基础上证明：对每个数域 $K$，戴德金 zeta 函数 $\zeta_K(s)$ 以及每个有限阶赫克特征的 $L$-函数（$K$ 的特征）在 $\Rea s>31/32$ 时非零，$s=1$ 处的极点除外。Alp\"oge 与 Claude \cite{AlpogeRemark,AlpogeGRH} 对狄利克雷 $L$-函数一直推进到临界线：他们证明了广义黎曼假设，$L(s,\chi)\ne0$ 对 $\Rea s>1/2$ 与每个狄利克雷特征 $\chi$ 成立。两个结果都已在 Lean~4 中形式化。
+
+按本质而言，\cite{AlpogeRemark,AlpogeGRH} 中的证明是 Chebyshev 式的论证。一个非零整数不小于已知能整除它的素数幂之积；若整数的量级与这些素数幂都已知得足够精确，比较就化为一个关于素数的不等式。狄利克雷类数公式具有同样的形状：$L(1,\chi)$ 是一个显式正数乘以类数，而类数至少为 $1$。在 \cite{AlpogeRemark,AlpogeGRH} 中，该整数是一族迭代酉 theta 提升的行列式，由带复乘的椭圆曲线上 theta 函数的泰勒系数构造，且在每个尺度上都有一个这样的整数。它的量级由曲线的周期算出，被迫的素因子来自超奇异素数，两个主项恰好相合。剩下的就是关于素数之和的单侧界，而由兰道的一个定理，单侧界已经足够。第~\ref{sec:overview-rat}~节更详细地说明这一点。
+
+本文在任意全实域 $k$ 上完成这一比较。结论是 $k$ 的戴德金 zeta 函数的黎曼假设，更一般地，是赫克 $L$-函数的黎曼假设，其中函数是 $k$ 上的函数，且其特征在每个实位点取同一符号。
+
+\subsection{主要结果}\label{sec:main-results}
+
+设 $K$ 为数域，其整数环为 $\OO_K$，绝对判别式为 $D_K$，有 $r_1$ 个实位点与 $r_2$ 个复位点。记 $\N\fraka=|\OO_K/\fraka|$，其中 $\fraka$ 为非零理想。戴德金 zeta 函数
+\begin{equation}\label{eq:intro-dedekind}
+ \zeta_K(s)=\sum_{\fraka\ne0}\frac1{\N\fraka^{s}}=\prod_{\frakp}\frac1{1-\N\frakp^{-s}}\qquad(\Rea s>1)
+\end{equation}
+解析延拓为 $\C$ 上的亚纯函数，并在 $s=1$ 处有单极点。令 $\Gamma_{\R}(s)=\pi^{-s/2}\Gamma(s/2)$、$\Gamma_{\C}(s)=2(2\pi)^{-s}\Gamma(s)$，则函数
+\begin{equation}\label{eq:intro-completed-dedekind}
+ \xi_K(s)=s(1-s)D_K^{s/2}\,\Gamma_{\R}(s)^{r_1}\Gamma_{\C}(s)^{r_2}\,\zeta_K(s)
+\end{equation}
+是整函数，并满足
+\begin{equation}\label{eq:intro-dedekind-fe}
+ \xi_K(s)=\xi_K(1-s).
+\end{equation}
+因此 $\zeta_K$ 在带形 $0<\Rea s<1$ 中的零点关于直线 $\Rea s=1/2$ 对称。它们控制素理想定理中的误差项：若 $\zeta_K(s)\ne0$ 对 $\Rea s>\theta$ 成立，则
+\[
+ \#\{\frakp:\N\frakp\le x\}=\int_2^x\frac{dt}{\log t}+O\bigl(x^{\theta}\log(D_Kx^{[K:\Q]})\bigr),
+\]
+这里用到显式公式 \cite{Landau,IK}。
+
+我们将以理想论形式处理射线类特征。设 $\frakm\subset\OO_K$ 为非零理想。模 $\frakm$ 的窄射线类特征 $\xi$ 是 $\OO_K$ 的非零理想上的乘性函数，它在与 $\frakm$ 不互素的理想上取零值，限制在与 $\frakm$ 互素的理想群上给出一个特征，并且满足 $\xi((\alpha))=1$，只要 $\alpha\in\OO_K$ 非零、$\alpha\equiv1\pmod{\frakm}$，且 $\sigma(\alpha)>0$，其中 $\sigma$ 取遍 $K$ 的实嵌入。这样的特征具有有限阶。若它取值 $1$，且这对每个与 $\frakm$ 互素的理想成立，则称其为\emph{主}特征。由赫克理论 \cite{Hecke,TateThesis}，存在唯一的整函数 $\mathcal L_K(s,\xi)$，满足
+\begin{equation}\label{eq:intro-entire-hecke}
+ \mathcal L_K(s,\xi)=
+ \begin{cases}
+  (s-1)\displaystyle\sum_{\fraka\ne0}\xi(\fraka)\N\fraka^{-s}&\text{若 $\xi$ 为主特征，}\\[10pt]
+  \displaystyle\sum_{\fraka\ne0}\xi(\fraka)\N\fraka^{-s}&\text{否则}
+ \end{cases}
+ \qquad(\Rea s>1).
+\end{equation}
+我们把它称为\emph{整 $L$-函数}，即 $\xi$ 对应的整函数。对主特征 $\xi$，它等于 $(s-1)\zeta_K(s)\prod_{\frakp\mid\frakm}(1-\N\frakp^{-s})$，且它在 $s=1$ 处的值是 $\zeta_K$ 的留数的非零倍数。对非主特征 $\xi$，它与 $L$-函数 $L_K(s,\xi_0)$ 相差有限个欧拉因子，这里 $\xi_0$ 是诱导 $\xi$ 的本原特征，这些因子没有一个在 $\Rea s>0$ 时为零。这里不包含伽马因子。用这套语言，Cureton 与 Thorner 的定理 \cite[Corollary~1.2]{CuretonThorner} 表述为：$\mathcal L_K(s,\xi)\ne0$ 对 $\Rea s>31/32$ 成立。
+
+狄利克雷特征 $\chi$（模 $q$）给出窄射线类特征 $\chi\circ\N_{K/\Q}$（模 $q\OO_K$），其值为 $\chi(\N\fraka)$（在 $\fraka$ 处）。我们的第一个定理关于这些特征。
+
+\begin{theorem}\label{thm:intro-main}
+设 $k$ 为全实域，$\chi$ 为狄利克雷特征。则
+\[
+ \mathcal L_k(s,\chi\circ\N_{k/\Q})\ne0\qquad\text{当 }\Rea s>1/2 .
+\]
+\end{theorem}
+
+平凡特征给出 $\mathcal L_k(s,1)=(s-1)\zeta_k(s)$。结合函数方程 \eqref{eq:intro-dedekind-fe}，即得 $\zeta_k$ 的黎曼假设。
+
+\begin{corollary}\label{cor:intro-dedekind}
+设 $k$ 为全实域。则 $\zeta_k(s)\ne0$ 对 $\Rea s>1/2$、$s\ne1$ 成立。$\zeta_k$ 在带形 $0<\Rea s<1$ 中的每个零点都位于直线 $\Rea s=1/2$ 上，且
+\[
+ \#\{\frakp\subset\OO_k:\N\frakp\le x\}=\int_2^x\frac{dt}{\log t}+O\bigl(x^{1/2}\log(D_kx^{[k:\Q]})\bigr).
+\]
+\end{corollary}
+
+当 $k$ 在 $\Q$ 上阿贝尔时，$\mathcal L_k(s,\chi\circ\N_{k/\Q})$ 在相差有限个欧拉因子的意义下是狄利克雷 $L$-函数的乘积，而定理~\ref{thm:intro-main} 由有理情形 \cite{AlpogeRemark,AlpogeGRH} 推出；见命题~\ref{prop:abelian-norm}。对一般的全实域不存在这样的分解，行列式的比较必须在 $k$ 本身上进行。
+
+同时应用于所有全实域，定理~\ref{thm:intro-main} 经类域论向两个方向延伸。设 $k$ 为全实域。窄射线类特征 $\xi$（模 $\frakm$）若满足 $\xi((\alpha))=1$ 对每个非零 $\alpha\equiv1\pmod{\frakm}$（在 $\OO_k$ 中）成立，则称其为\emph{全偶}；若 $\xi((\alpha))=\sgn\N_{k/\Q}(\alpha)$ 对每个这样的 $\alpha$ 成立，则称其为\emph{全奇}。两种情形下都说 $\xi$ 具有\emph{一致符号}。设 $\chi_4$ 为模~$4$ 的非主特征。若 $\xi$ 为全奇，则 $\xi\cdot(\chi_4\circ\N_{k/\Q})$ 为全偶，而全偶特征切出 $k$ 的一个循环扩张，它仍是全实域。将该定理~\ref{thm:intro-main} 应用于该扩张，取 $\chi=1$ 或 $\chi=\chi_4$，即得以下结果。
+
+\begin{theorem}\label{thm:intro-uniform}
+设 $k$ 为全实域，$\xi$ 为 $k$ 的具有一致符号的窄射线类特征。则 $\mathcal L_k(s,\xi)\ne0$ 对 $\Rea s>1/2$ 成立。若 $\xi_0$ 是诱导 $\xi$ 的本原特征，则 $L_k(s,\xi_0)$ 在带形 $0<\Rea s<1$ 中的每个零点都位于直线 $\Rea s=1/2$ 上。
+\end{theorem}
+
+其次，设 $K$ 为 CM 域，极大全实子域为 $k$，写成 $K=k(\sqrt{-\delta})$，其中 $\delta\in\OO_k$ 全正。三个二次扩张 $k(i)$、$k(\sqrt{\delta})$ 与 $K$（均为 $k$ 的扩张）由欧拉乘积的一个恒等式相联系，且 $k(\sqrt\delta)$ 是全实域。这把 $K$ 的范数特征通过全实域 $k$ 与 $k(\sqrt\delta)$ 的范数特征表达出来。
+
+\begin{theorem}\label{thm:intro-cm}
+设 $K$ 为 CM 域，或更一般地，为具有一个自同构的数域，该自同构在每个嵌入 $K\hookrightarrow\C$ 下都诱导复共轭。则 $\mathcal L_K(s,\chi\circ\N_{K/\Q})\ne0$ 对 $\Rea s>1/2$ 与每个狄利克雷特征 $\chi$ 成立。特别地，$\zeta_K$ 在带形 $0<\Rea s<1$ 中的每个零点都位于直线 $\Rea s=1/2$ 上。
+\end{theorem}
+
+定理~\ref{thm:intro-uniform} 与~\ref{thm:intro-cm} 将在第~\ref{sec:scope}~节作为命题~\ref{prop:uniform-ray} 与~\ref{prop:central-ray} 证明，定理~\ref{thm:intro-main} 将在第~\ref{sec:reduction}~节作为定理~\ref{thm:technical-endpoint} 证明。
+
+\begin{remark}\label{rem:intro-mixed}
+定理~\ref{thm:intro-uniform} 中关于一致符号的限制是方法的局限，而非表述的局限。该方法给 $k$ 附上一个 CM 扩张，而通过一个 CM 扩张分解的 $k$ 的特征在每个实位点具有相同的符号。用 $\chi_4\circ\N_{k/\Q}$ 扭一个混合符号的特征会反转它的所有符号并使其仍为混合的，因此它切出的域永远不是全实的。对这类特征，以及对于定理~\ref{thm:intro-cm} 范围之外的数域，\cite{CuretonThorner} 的半平面 $\Rea s>31/32$ 仍是已知的最好结果。第~\ref{subsec:scope-limits}~节解释了为什么已知的构造止步于全实域与 CM 域。
+\end{remark}
+
+\subsection{从文献中假设了什么}\label{sec:intro-inputs}
+
+本文的证明相对于三条文献结果而言是完整的：我们不加证明地使用它们，并在第~\ref{sec:literature}~节完整陈述。第一条我们称为定理 A，是 Yuan 与 Zhang 的平均 Colmez 公式 \cite[Theorem~1.1]{YuanZhang}，Andreatta、Goren、Howard 与 Madapusi Pera \cite{AGHMP} 独立证明。它把由给定 CM 域复乘的阿贝尔簇的法尔廷斯高在所有 CM 型上的平均值，表达为二次赫克 $L$-函数的对数导数。我们用它精确计算一个阿基米德周期，这用于引理~\ref{lem:individual-height} 的高度计算。
+
+另外两条是 Brumer--Stark 定理，它们用由部分 zeta 值构造的 Stickelberger 元素控制全实域的阿贝尔 CM 扩张的类群。定理 B 是 Dasgupta 与 Kakde 的强 Brumer--Stark 定理 \cite[Theorem~1.3]{DasguptaKakde}：在~$2$ 之外，Stickelberger 元素位于一个光滑化类群的负部分的对偶的 Fitting 理想中。定理 C 是 Dasgupta、Kakde、Silliman 与 Wang 的 $\Z$ 上 Brumer--Stark 定理 \cite[Theorems~1.1 and~1.2]{DKSW}，它给出素数~$2$ 处的相应陈述。定理 B 与 C 只在一个地方进入：命题~\ref{prop:odd-length} 中某些奇塞尔默群的界。
+
+其他每个要素都在本文中证明，或已有形式化的形式可用。我们已在 Lean~4 中形式化从定理 A、B、C 推出定理~\ref{thm:intro-main}、\ref{thm:intro-uniform} 与~\ref{thm:intro-cm} 的推导。在形式化开发中，这三条定理作为公理陈述，每条都是对所涉域特殊化后的印刷陈述的转录，而从这些陈述到主定理的每一步都被证明，包括从印刷的 Brumer--Stark 陈述过渡到命题~\ref{prop:odd-length} 使用它们的形式。附录~\ref{sec:verification} 描述了仓库 \cite{ERHLiteratureInputs} 中的形式化开发，并确切说明证明助手检查了什么。
+
+\subsection{取自 \texorpdfstring{$\mathbb Q$}{Q} 上证明的部分，以及新内容}\label{sec:intro-new}
+
+方法来自 Alp\"oge 与 Claude，他们工作的很大一部分在这里原样使用。他们的形式化 \cite{AlpogeGRH} 在任意 CM 域上发展了以下内容，我们不加改动地全部采用：正定酉群上的代数模形式及其整结构；酉群的 theta 对应、跷跷板恒等式以及沿提升链的 Rallis 内积公式；庞加莱级数与张成平移的选取；附着于酉特征形式的伽罗瓦表示，以及用 Ribet 与 Taylor--Wiles--Kisin 的方法对同余模的界；阿贝尔概形上 theta 函数的整理论，包括一般基上的立方定理；以及通向兰道定理的外层解析论证。整体架构，即一个行列式从两侧被界定，是他们的。一个周期的精确计算使主项相消这一观察也是他们的。
+
+新的内容是一切依赖于基域大于 $\Q$ 的部分。在 $\Q$ 上，证明依赖于一个虚二次域与一条 CM 椭圆曲线、Chowla--Selberg 公式，以及阿贝尔域的 Stickelberger 定理。这些在一般的全实域 $k$ 上都不再可用，每一个都必须替换。虚二次域替换为 CM 扩张 $F=k(\sqrt{-\delta})$，其选取使得它的二次特征对 $k$ 的素数进行分类，并使其正规闭包的伽罗瓦群尽可能大（第~\ref{sec:inputs}~节）。椭圆曲线替换为一族带 $\OO_F$ 乘法的阿贝尔簇，在每个无穷位点上分别归一化微分，而 Chowla--Selberg 公式替换为一个关于余切空间每条特征线的高度的精确公式，由定理 A 推出（引理~\ref{lem:individual-height}）。在 $\Q$ 上停留在一条椭圆曲线上的伽罗瓦共轭的比较，替换为跨 $2^n$ 个 CM 型（$F$ 的 CM 型）的比较（引理~\ref{lem:algebraic-germ}）。泰勒系数的局部分析要求研究带 $\OO_F$ 乘法的形式群，所涉素数为 $k$ 中每种分裂类型的素数（包括分歧的素数），并证明所得整除性是精确的（引理~\ref{lem:marked-clearer} 与命题~\ref{prop:lower-coefficient}）。Stickelberger 定理替换为定理 B 与 C，应用于一个在 $\Q$ 上非阿贝尔的分圆塔的各层（命题~\ref{prop:odd-length}）。最后，在 $\Q$ 上用来选取辅助素数并界定尾部的经典无零点区域，替换为 Cureton 与 Thorner 的半平面 \cite{CuretonThorner}，再加上 $k$ 上二次扭的零点密度估计（引理~\ref{lem:aux-twist-count}）。当 $k=\Q$ 时，构造归结为 \cite{AlpogeGRH} 的构造，而第~\ref{sec:overview}~节依次解释每一处替换。
+
+\subsection{组织结构}
+
+第~\ref{sec:overview}~节回顾 $\Q$ 上的论证及其背后的原理，解释当 $\Q$ 被全实域替换时什么会失效，并描述每个困难如何解决。第~\ref{sec:literature}~节陈述定理 A、B 与 C。第~\ref{sec:inputs}~节构造附着于 $k$ 的算术与几何对象：CM 扩张 $F=k(\sqrt{-\delta})$ 及其分圆塔、带 theta 截面的 CM 阿贝尔概形、带标记导数的高度、射流的分母、奇塞尔默群的界，以及一个表明这些有限界可达到的系数。第~\ref{sec:reduction}~节比较行列式的两个界，得到关于光滑化素数和的单侧估计，并由兰道定理推出定理~\ref{thm:intro-main}。第~\ref{sec:scope}~节处理阿贝尔域、一致符号的特征与 CM 域，并说明方法在哪里停止。

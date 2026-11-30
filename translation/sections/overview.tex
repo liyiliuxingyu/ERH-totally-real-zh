@@ -1,0 +1,165 @@
+\section{策略概述}\label{sec:overview}
+
+本节在细节之前解释论证。我们先回顾 $\Q$ 上的证明，然后描述在全实域上会出什么问题以及如何克服每个困难，最后列出各参数的量级并说明最终估计如何由它们得出。
+
+\subsection{\texorpdfstring{$\mathbb Q$}{Q} 上的论证}\label{sec:overview-rat}
+
+我们先回顾 \cite{AlpogeRemark,AlpogeGRH} 如何证明 $L(s,\chi)\ne0$ 对 $\Rea s>1/2$ 成立。证明有一个解析的外层，它把定理归约为关于素数和的单侧不等式；还有一个算术核心，它通过给出一个非零整数来证明该不等式，这个整数的量级与其素因子都已知得非常精确。
+
+外层依赖于一个古老的观察。对虚二次域 $\Q(\sqrt{-d})$ 及其特征 $\chi_{-d}$，和 $\sum_{p^m\le y}\chi_{-d}(p^m)\log p$ 在只相差素数幂项的意义下，是分裂的素数与其保持惰性的素数之间的一场竞赛，每个素数以 $\log p$ 加权。由显式公式，$L(s,\chi_{-d})$ 的一个实部为 $\beta$ 的零点贡献一个量级约为 $y^\beta$ 的项，因此 $L(s,\chi_{-d})$ 的黎曼假设说这场竞赛总是接近的，差距在 $y^{1/2+\eps}$ 之内。Landau 观察到不必双向控制这场竞赛。非负函数的拉普拉斯变换首先在实点处停止收敛，因此一侧的界，加上~$1/2$ 右侧没有实零点，已经迫使每个零点落在直线上。只需要一个不等式，而且只在一个方向上：惰性素数永远不能比分裂素数多出约 $\sqrt y$ 以上。
+
+在证明中，这取如下形式。设 $L(\rho,\chi)=0$，其中 $1/2<\Rea\rho<1$。把 $\chi$ 的模扩大为 $q_0$，它是 $18480\,q$ 的倍数，并选取素数 $d\equiv q_0/2-1\pmod{q_0}$，使得没有任何扭 $L(s,\psi\chi_{-d})$（其中 $\psi$ 模 $q_0$，$\chi_{-d}$ 是 $\Q(\sqrt{-d})$ 的特征）在 $\rho$ 处或在区间 $[\Rea\rho,1)$ 上以过高阶数消失。对二次扭的零点密度估计表明几乎所有的 $d$ 都符合要求。考虑素数幂上的光滑化和
+\[
+ R_{q_0}(y)=\sum_{\substack{u\le y\\u\equiv1\,(q_0)}}\Lambda(u)\bigl(1-\chi_{-d}(u)\bigr)\Bigl(\frac1u-\frac1y\Bigr)-\frac{\log y}{\varphi(q_0)}-c_{q_0},
+\]
+其中 $c_{q_0}$ 是使 $R_{q_0}(y)\to0$ 的常数。它的拉普拉斯变换 $\int_0^\infty R_{q_0}(\e^v)\e^{(1-s)v}\dd v$ 在 $\Rea s>0$ 内亚纯。其极点位于函数 $L(s,\psi)$ 与 $L(s,\psi\chi_{-d})$ 的零点处；在实区间 $(0,1)$ 的点上，留数是未扭族的总零点阶数与扭族的总零点阶数之差的正倍数。假设我们已知：对每个 $\eps>0$，
+\begin{equation}\label{eq:overview-rat-onesided}
+ R_{q_0}(y)\le y^{-1/2+\eps}\qquad(y\text{ 充分大}).
+\end{equation}
+于是，对 $\beta<\Rea\rho$ 且接近 $\Rea\rho$ 的情形，函数 $\e^{(\beta-1)v}-R_{q_0}(\e^v)$ 最终非负，而 Landau 关于非负函数拉普拉斯变换的定理 \cite{LandauOsc} 禁止变换在 $\beta$ 右侧出现奇点，除非实轴上已有奇点。把这一点贯通到 $d$ 的选取，就表明未扭族不能在 $\rho$ 处消失。整个问题于是归约为上界 \eqref{eq:overview-rat-onesided}。
+
+在不知道素数位置的情况下，如何证明关于素数之和的上界？最简单的例子是 Chebyshev 的 \cite{Chebyshev}。二项式系数 $\binom{2n}n$ 是一个非零整数，它至多为 $4^n$，且被每个素数 $p$ 整除，只要 $n<p\le2n$。由于非零整数不小于任何已知整除它的素数幂之积，$\sum_{n<p\le2n}\log p\le n\log4$。一般地，若 $D$ 是非零整数，且已知 $p^{g_p}$ 整除 $D$ 对每个素数 $p$ 成立，则
+\begin{equation}\label{eq:overview-chebyshev}
+ \log|D|-\sum_p g_p\log p=\log\Bigl|D\prod_pp^{-g_p}\Bigr|\ \ge\ 0,
+\end{equation}
+因为\emph{余因子} $D\prod_pp^{-g_p}$ 仍是非零整数。Chebyshev 不等式只在相差一个常数因子的意义下成立，因为和的真实量级约为 $n$，而主项相差常数因子的不等式对零点毫无信息。为了达到 \eqref{eq:overview-rat-onesided}，需要从 \eqref{eq:overview-chebyshev} 出发：寻找一些整数，其量级与在惰性素数处被迫的整除性都已知得如此精确，以致两侧的主项相合，只留下量级约为 $\sqrt y$ 的余项。
+
+这些整数来自带复乘的椭圆曲线上 theta 函数的泰勒系数，其行为类似于附着于圆周 $\C/2\pi i\Z$ 的伯努利数。最简单的情形是 Hurwitz \cite{Hurwitz} 研究过的曲线 $\C/\Z[i]$。设 $\varpi=2.62205\ldots$ 为双纽线常数，即这条曲线的实周期。对 $k\equiv0\pmod4$，格的艾森斯坦和是有理数倍的 $\varpi^k$，
+\[
+ \sum_{\lambda\in\Z[i]\smallsetminus\{0\}}\frac1{\lambda^k}=\frac{(2\varpi)^k}{k!}\,H_k ,
+\]
+而左边等于 $4L(\bar\psi^k,k)$，其中 $\psi$ 是 $\Q(i)$ 的赫克特征，它把 $(\alpha)$ 映到 $\alpha$，只要 $\alpha\equiv1\pmod{2+2i}$。前几个\emph{Hurwitz 数} $H_k$ 是
+\[
+ \renewcommand{\arraystretch}{1.25}
+ \begin{array}{c|ccccccc}
+  k & 4 & 8 & 12 & 16 & 20 & 24 & 28\\\hline
+  H_k & \dfrac1{2\cdot5} & \dfrac3{2\cdot5} & \dfrac{3^4\cdot7}{2\cdot5\cdot13} & \dfrac{3^4\cdot7^2\cdot11}{2\cdot5\cdot17} & \dfrac{3^6\cdot7^2\cdot11}{2\cdot5} & \dfrac{3^7\cdot7^3\cdot11^2\cdot19}{2\cdot5\cdot13} & \dfrac{3^9\cdot7^4\cdot11^2\cdot19\cdot23}{2\cdot5\cdot29}
+ \end{array}
+\]
+在这个范围内，分子的每个素数在 $\Q(i)$ 中惰性，即同余于 $3$ 模~$4$，并且这样的素数的幂随 $k$ 稳步增长。分母中的每个奇素数在 $\Q(i)$ 中分裂，并且整除 $H_k$ 的分母当且仅当 $p-1$ 整除 $k$；这是 Hurwitz 对 von Staudt 与 Clausen 定理的类比 \cite{Hurwitz,KatzHurwitz}。惰性素数处的整除性有几何原因。在这样的素数处，曲线具有超奇异约化，乘以 $p$ 在其形式群上纯不可分，这迫使 $p$ 的幂——指数约为 $k/p$——进入 $k$ 阶系数 \cite{KatzCartier}。证明中使用的 $a$ 阶泰勒系数以同样的方式沿弗罗贝尼乌斯轨道逐步获得整除性，如下所述。
+
+单个系数还不够。值 $L(\bar\psi^k,k)$ 与 $1$ 相差一个指数级小的量，故 $\log H_k=\log k!-k\log(2\varpi)+O(1)$，约为 $k\log k$。惰性素数贡献约 $\sum_{p\le k}(k/p)\log p$（其中 $p\equiv3\pmod4$），这大约是其中一半，因为所有素数中有一半是惰性的。因此把 $H_k$ 代入 \eqref{eq:overview-chebyshev} 得到
+\[
+ \sum_{\substack{p\le k\\ p\equiv3\,(4)}}\frac{\log p}p\ \le\ \log k+O(1),
+\]
+而真值是 $\tfrac12\log k+O(1)$。这是关于惰性素数的一个正确不等式，但其主项差了一个因子二：这是 Chebyshev 型不等式。缺失的一半在余因子中，而单个系数对余因子除“它是非零整数”外一无所知。因此证明使用的不是单个系数，而是许多系数的行列式，阶数直到约尺度 $y$，由若干 theta 函数与若干水平处的曲线构造。构造被安排得使行列式的量级与被迫的素数幂都能计算到其主项相合所需的精度。
+
+具体地，\eqref{eq:overview-rat-onesided} 通过以两种方式界定同一个行列式来证明。为在大整数 $x$ 处证明 \eqref{eq:overview-rat-onesided}，我们在 CM 域 $E_j=\Q(\sqrt{-d},\zeta_{q_1})$ 上工作，其中 $q_1$ 是 $q_0$ 乘以 $2$ 的一个大幂与 $3$ 的一个小幂，并构造 $m\asymp\sqrt x$ 个 theta 提升组成的链，介于 $E_j$ 上的埃尔米特空间的酉群之间。所涉形式的阿基米德权如下选取。$E_j$ 的无穷位点对应模 $q_1$ 的剩余类。一个稀疏的位点集 $\Phi_b$（位于同余类 $-1$ 模 $q_0$）携带大的权 $b$；位点 $\Phi_a$（位于同余类 $+1$ 模 $q_0$）携带更大的微分阶 $a=xb$；其余所有权都可忽略。提升从正定酉群上的代数模形式出发，经 $m$ 步后终止于不定酉群上的形式空间 $V_T$。在 $V_T$ 中选取一族列，并以两种方式估计它们张成的格的行列式。
+
+上界是 \eqref{eq:overview-chebyshev} 的算术一半。theta 核实现于一条 CM 椭圆曲线上，其 $a$ 阶泰勒系数是整的。在素数 $p$ 处（在 $\Q(\sqrt{-d})$ 中惰性），曲线的形式群高度为二，$a$ 阶泰勒系数获得约 $p^{a/p^r}$ 的整除性，其中 $r$ 取遍弗罗贝尼乌斯轨道的各步，除非该步到达的位点是 $\Phi_b$ 中的重位点之一。因此增益是关于素数幂 $p^r$ 的和，限制在 $p^r\equiv1$ 模 $q_0$，因为弗罗贝尼乌斯必须把类 $+1$ 带到自身而不是 $-1$。在阿基米德位点处，theta 值的共轭的量级由椭圆曲线的周期控制，而 Chowla--Selberg 公式 \cite{ChowlaSelberg} 通过 $(L'/L)(1,\chi_{-d})$ 表达它。由乘积公式，列的阿基米德余体积的对数 $C_\infty$ 至多是列数乘以 $\mathcal A-m\Delta_D$ 再加一个误差，其中 $\mathcal A$ 是显式主项，而 $\Delta_D$ 在归一化意义下是素数和 $R_{q_0}(x)$。
+
+同一个行列式又由 Rallis 型恒等式从下方界定，该恒等式通过反分圆扭的 $L$-函数的特殊值计算 theta 提升的内积。有三样东西必须控制。局部因子仍是形式群上的泰勒系数，并且需要知道上界中发现的整除性恰好达到而未被超过；我们称此为该下界见证。远离不需要的赫克特征空间的投影引入同余模，其大小用 Ribet 与 Taylor--Wiles--Kisin 的方法 \cite{Ribet,TaylorWiles,Kisin} 通过 $E_j$ 的某些奇塞尔默群来界定。最后这些塞尔默群用 Stickelberger 定理界定，该定理可用是因为 $E_j$ 在 $\Q$ 上阿贝尔 \cite{MazurWiles}。结果是 $C_\infty$ 的一个形如 $\dim V_T\cdot\mathcal A$ 减去一个误差的下界。
+
+最后比较两个界。它们有相同的主项 $\mathcal A$。这是关键：Chowla--Selberg 公式在阿基米德位点产生的常数 $\gamma-\Rea(L'/L)(1,\chi_{-d})$ 恰好是有限位点处产生的素数和的常数项。相消之后剩下 $m\Delta_D\le{}$误差，除以 $m\ge\sqrt x$ 即得 \eqref{eq:overview-rat-onesided}。
+
+把这一比较读作尺度 $y$ 处的单个恒等式是有启发的。对行列式 $D_y$ 应用 \eqref{eq:overview-chebyshev} 并用显式公式重写素数之和，示意地给出
+\[
+ \log C(y)+A(y)=(\text{主项})-\sum_\varrho\frac{y^\varrho}{\varrho(1-\varrho)}+(\text{较小项}),
+\]
+其中 $\varrho$ 取遍相关零点。这里 $C(y)\ge1$ 是余因子，它可以描述为所选 theta 函数张成的格在所有具有整泰勒系数的同类函数构成的格中的指数；$A(y)\ge0$ 是阿达马不等式中的缺陷，即列的长的乘积与真实余体积之比的对数。主项相消后，左边非负，该恒等式就是 Landau 论证所需要的那种单侧界。与狄利克雷类数公式的类比是贴切的，这也许是记住证明结构的最好方式。
+\begin{center}
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}lll@{}}
+\toprule
+& 类数公式 & 尺度 $y$ 处的恒等式\\
+\midrule
+何处 & 单点 $s=1$ & 每个尺度 $y$\\
+可计算的大小 & $2\pi/(w\sqrt{|d|})$ & 曲线的周期，theta 函数的增长\\
+正整数 & 类数 $h$ & 余因子 $C(y)$\\
+由几何为正 & 调节子 & 大小缺陷 $A(y)$\\
+结论 & $L(1,\chi_{-d})\ne0$ & 单侧界，故无偏离直线的零点\\
+\bottomrule
+\end{tabular}
+\end{center}
+两种情形下，证明都只用到“正整数至少为 $1$”这一不等式。
+
+\begin{remark}
+类比可以推得更远，尽管证明中没有任何东西依赖它。$\log\theta$ 在 $\C/\Z[i]$ 上的泰勒系数，在相差初等因子的意义下，是特殊值 $L(\bar\psi^k,k)/\varpi^k$，取自 $\Q(i)$ 的权 $k$ 赫克特征，而 $\theta$ 的系数是这些特殊值的多项式。对这种值，Bloch--Kato 猜想 \cite{BlochKato} 预测一个分解：一个有限算术群的阶、素数处的局部因子，以及一个挠项。Hurwitz 数符合这一模式：其分母对应挠项，惰性素数被迫的幂是超奇异约化引起的局部贡献，而分子剩下的部分扮演算术群的角色。用这种语言，证明对每个直到尺度 $y$ 的权都使用一个特殊值的三条事实：它是周期的一个幂的代数倍数；它的量级已知；它的素因子服从一条规则。它从不在临界带内计算 $L$-函数。黎曼假设来自无穷多个特殊值——每个都在各自的整点处——随权增长而如何拼合在一起。
+\end{remark}
+
+\subsection{在全实域上什么发生了变化}\label{sec:overview-passage}
+
+设 $k$ 为全实域，次数为 $n$，判别式为 $D_k$。\cite{AlpogeGRH} 的自守机制原样搬到 $k$ 上，如第~\ref{sec:intro-new}~节所述；困难在算术一侧。若简单地把 $\Q(\sqrt{-d})$ 换成复合域 $k\cdot\Q(\sqrt{-d})$，那么只要 $n\ge2$，三件事就会出错。
+
+第一，素数不再能分类。$k\cdot\Q(\sqrt{-d})$ 在 $k$ 上的二次特征是 $\chi_{-d}\circ\N_{k/\Q}$。$\frakq$ 为 $k$ 的一个剩余次数为偶数的素数，其范数为平方，因此该特征取值为 $+1$ 于 $\frakq$，即使其下方的有理素数在 $\Q(\sqrt{-d})$ 中惰性。形式群增益所依赖的惰性素数与分裂素数的二分失效了。
+
+第二，主项不再相合。CM 椭圆曲线的周期由 $(L'/L)(1,\chi_{-d})$ 控制，这是一个附着于 $\Q$ 的量。在 $k$ 上的素数和中，常数项由二次 $L$-函数（属于 $k$）控制。除非 CM 域及其阿贝尔簇是 $k$ 内在的，主项 $\mathcal A$ 不会相消。
+
+第三，域不再是阿贝尔的。$k$ 的 CM 扩张一般不在 $\Q$ 上伽罗瓦。于是 $\C$ 的自同构使它经过 $2^n$ 个不同的 CM 型运动，而 Stickelberger 定理不适用于它的分圆塔。
+
+下面按构造在第~\ref{sec:inputs}~与~\ref{sec:reduction}~节中出现的顺序描述这些困难如何克服。
+
+第一步是把复合域替换为 $k$ 内在的 CM 域。固定一个实位点 $\varsigma_0$（$k$ 的）与一个模 $q_0$，后者被 $18480$、$k$ 中分歧的素数以及极大阿贝尔子域 $k^{\mathrm{ab}}$（$k$ 的）的导子整除。我们选取全正的 $\delta\in\OO_k$，它生成一个素范数 $d$ 的素理想，满足
+\[
+  2(\delta+1)\in q_0\OO_k,\qquad q_0\nmid d+1,
+\]
+并置 $F=k(\sqrt{-\delta})$。它的二次特征 $\eta=\eta_{F/k}$ 是 $k$ 的一个真正的特征，导子为 $(\delta)$，它把 $k$ 的素数分为惰性与分裂的。同余条件使 $k$ 中每个位于 $q_0$ 上方的素数在 $F$ 中分裂，因此该 CM 域不干扰分圆塔 $E_j=F(\zeta_{q_1(j)})$；第二个条件保证 $d$ 的任何幂都不等于 $-1$（模 $q_0$）。域 $E_j$ 替换 $\Q(\sqrt{-d},\zeta_{q_1})$。
+
+其次，$\delta$ 与水平结构所在的素数必须选取。在 $\Q$ 上这些选择使用了狄利克雷 $L$-函数的零点密度估计与经典无零点区域。在 $k$ 上我们使用两个工具。一个节省幂次的计数，经 theta 反射与二次符号的二阶矩证明，界定了容许 $\delta$ 的数目（其范数不超过 $X$），使得某个扭 $\mathcal L_k(s,(\psi\circ\N_{k/\Q})\eta)$ 在 $1/2$ 右侧的固定箱内消失（引理~\ref{lem:aux-twist-count}）。Cureton 与 Thorner 的半平面 \cite{CuretonThorner} 完成其余工作：它用幂来界定素数和的尾部，$|R(x_1)|\le x_1^{-1/33}$；应用于 $F$ 的伽罗瓦闭包，它提供放置水平结构的分裂素数 $p_0,p_1,N$（引理~\ref{lem:admissible-choice}）。
+
+无穷位点处的记账也变了。$E_j$ 的无穷位点现在由成对的数据编号：$k$ 的一个实位点（我们称为行）与模 $q_1$ 的一个分圆坐标。$\Phi_a$ 与 $\Phi_b$ 都放在唯一的一行 $\varsigma_0$ 中。在素数 $p$ 处，弗罗贝尼乌斯既置换坐标也置换行；$\Phi_a$ 的一个位点回到行 $\varsigma_0$，恰在第 $r$ 步，当且仅当相关素数 $v\mid p$（$k$ 的）的剩余次数整除 $r$。对所有 $v$ 与 $r$ 求增益之和，就重现了 $k$ 上被 $\eta$ 扭的素数幂和，而这正是外层解析论证所需要的。出现了一个新现象：$\Phi_a$ 的两个位点可以在惰性素数处、在弗罗贝尼乌斯作用下相遇，只要 $-p^{f_v}$ 模 $q_0$ 的阶为奇数。缺失的增益通过将一个伸缩的赫克算子沿链对易而找回，代价由引理~\ref{lem:source-index} 界定。由于局部赋值现在依赖于系数域的位点，所有高度与指数都通过平均
+\[
+ \langle a\rangle_\infty=\frac1{[K:\Q]}\sum_{\sigma:K\hookrightarrow\C}a_\sigma,\qquad
+ \langle h\rangle_p=\frac1{[K:\Q]}\sum_{w\mid p}e_wf_wh_w,
+\]
+来表达，这些平均在 $K$ 扩张下稳定，并满足乘积公式。
+
+几何对象也改变了。CM 椭圆曲线替换为维数 $n$、带 $\OO_F$ 复乘的阿贝尔簇，并在阶段 $j$ 替换为带 $\OO_{E_j}$ 乘法的诱导阿贝尔概形，它携带一个带立方结构的对称线丛与一个本原整体截面 $S_j$。这样的 theta 截面存在且能被精确控制，正是 $k$ 全实的假设用得最深的地方：此时 $F$ 是 CM 域，存在与 $\OO_F$ 相容的正定形式（第~\ref{subsec:scope-limits}~节解释了为何对其他域这不成立）。立方定理与 Mumford 的 theta 群理论 \cite{MumfordTheta} 表明 $S_j$ 在挠点处的归一化值是整的，并在每个有限位点包含一个单位（引理~\ref{lem:primitive-readings}）。
+
+单个标量周期不再能一次归一化所有方向，因为元素 $\sqrt{-\delta}$ 在 $k$ 的不同实位点有不同的绝对值。因此沿无穷位点 $\tau$ 方向的微分被它自己的因子 $s_{j,\tau}$ 伸缩，而必须计算的是 $\log|s_{\sigma,\tau}|^2$ 在共轭 $\sigma$ 上的平均，对每个 $\tau$ 分别进行。这是 Yuan 与 Zhang 意义下的一条线——余切空间的 $\tau$-特征线——的高度。这里 $\delta$ 的特殊形状起决定作用。由于 $(\delta)$ 是次数为一的素数，在 $k$ 的正规闭包中非分歧，$\delta$ 的共轭模平方相互独立，且 $F$ 的正规闭包的伽罗瓦群可迁地置换所有 $n2^n$ 个由一个 $F$ 的 CM 型与其一个位点组成的对。所有线有相同的高度，平均 Colmez 公式（定理~\ref{thm:lit-colmez}）与命题~\ref{prop:lit-decomposition} 的分解一起确定它。结果是引理~\ref{lem:individual-height}：
+\[
+ \bigl\langle\log|s_{\sigma,\tau}|^2\bigr\rangle_\infty=-\log\Omega_j,\qquad
+ \Omega_j=\frac{2\pi}{\rd(E_j)}\exp\Bigl(\gamma-\frac1n\,\frac{L_k'}{L_k}(1,\eta)\Bigr),
+\]
+其中 $\rd$ 表示根判别式。这是 Chowla--Selberg 公式的类比。右边的常数正是出现在 $k$ 上的素数和中那个常数，而主项 $\mathcal A$ 如前相消。
+
+另一个不同性质的高度出现。截面 $S_j$ 本身的量级由 Bost 与 Moret-Bailly \cite{Bost,MoretBailly,Pazuki} 关于 theta 截面线的次数的公式控制，该公式对阶段一致地界定真空向量的共轭。
+
+在有限位点处，引理~\ref{lem:marked-clearer} 给出射流的一个与阶段无关的分母；第~\ref{sec:inputs}~节其余部分逐位点计算射流的整除性：在非分歧素数处通过形式群的弗罗贝尼乌斯结构，在素数 $d$ 处通过其驯顺分歧，在整除 $q_1D_k$ 的素数处通过形式指数的显式描述。命题~\ref{prop:lower-coefficient} 表明所得的界可达到。
+
+$F$ 不在 $\Q$ 上伽罗瓦这一点通过列的共轭影响上界。对自同构 $\sigma$（$\C$ 的自同构），共轭 CM 型 $\sigma\Phi_j$ 一般既不是 $\Phi_j$ 也不是其复共轭，因此列的伽罗瓦共轭位于不同的阿贝尔簇上。引理~\ref{lem:algebraic-germ} 由复乘主定理 \cite{ShimuraTaniyama,MilneFundamentalCM} 把平移 theta 截面泰勒系数的共轭等同于共轭簇上的泰勒系数。自同构 $\sigma$ 与 $c\sigma c$ 导致同一共轭簇的两种呈现，而 Gram 行列式的共轭由二者之间的柯西–施瓦茨不等式界定。只得到单侧界，而只需要单侧界。
+
+它通过奇塞尔默群影响下界。由于 $E_j$ 不在 $\Q$ 上阿贝尔，Stickelberger 定理不可用。但每一层 $E_j(\mu_{\ell^b})$ 都是全实域 $E_j^+$ 的阿贝尔 CM 扩张，这正是 Brumer--Stark 猜想的设定。命题~\ref{prop:odd-length} 通过把 Dasgupta--Kakde 与 Dasgupta--Kakde--Silliman--Wang 的定理（定理~\ref{thm:lit-dk} 与~\ref{thm:lit-dksw-fitting}）——它们在 $s=0$ 处给出由 Stickelberger 元素实现的零化——与 Deligne 和 Ribet 的同余 \cite{DeligneRibet}——它们把陈述移动到负整数的扭上——结合起来，界定奇塞尔默群。后者由 Shintani 与 Cassou-Nogu\`es 的方法 \cite{Shintani,CassouNogues} 在每个素数处成立，包括~$2$。
+
+\subsection{尺度与误差预算}\label{sec:overview-scales}
+
+我们以说明误差项如何平衡来结束概述。表~\ref{tab:scales} 列出大整数 $x$ 处一个容许数据的参数。参数 $P=(\varsigma_0,q_0,\delta)$ 固定，隐含常数可以依赖于它，而 $W=\exp\bigl(\sqrt{100q_0d+2}\,\sqrt{\log x\log\log x}\bigr)$。
+
+\begin{table}[htbp]
+\centering
+\caption{长度 $x$ 处一个容许数据的参数。}
+\label{tab:scales}
+\begin{tabular}{@{}lll@{}}
+\toprule
+符号 & 作用 & 量级 \\
+\midrule
+$m$ & theta 提升的个数，$2$ 的幂 & $\sqrt x\le m\le2\sqrt x$ \\
+$R,\ k_D,\ t$ & 目标秩、源秩、步长 & $x^5\le R\le3x^5$,\ \ $k_D=R+1-m$,\ \ $t=5R$ \\
+$j$ & 塔的阶段，$2^j=m^{22}$ & $\log x\le j\le32\log x$ \\
+$A=q_1/q_0$ & $\Phi_a$ 中位点的个数 & $3^{\lfloor\log_3j\rfloor+5}2^j$ \\
+$f=|\Phi_j|$ & $E_j$ 的无穷位点个数 & $nAh_{q_0}$,\ \ $h_{q_0}=[k(\zeta_{q_0}):k]$ \\
+$x_1$ & 素数和的第二截断 & $\lfloor\e^W\rfloor\ge x^{10^6}$ \\
+$b,\ L=\log b$ & $\Phi_b$ 上的权，且 $|\Phi_b|\ge A/L$ & $W^6\le L\le W^6+1$ \\
+$a$ & $\Phi_a$ 上的微分阶 & $a=xb$；其他权 $a/x_1$ \\
+$p_0,\ p_1,\ M$ & 主水平的分裂素数 & $10L\le\log p_i\le11L$,\ \ $M=p_0p_1$ \\
+$N$ & 终端水平的分裂素数 & $\log N\le30mL$ \\
+$U_D,\ V_D$ & $V_T$ 的每维误差单位 & $U_D=faL^3$,\ \ $V_D=faL^4$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+记 $d_T=\dim V_T$。第~\ref{sec:reduction}~节中选取的列数为 $r'\ge(1-4/b^2)d_T$。命题~\ref{prop:det-comparison} 证明
+\[
+ C_\infty\le r'(\mathcal A-m\Delta_D+V_D),\qquad
+ 2I_{\mathrm{fin}}\le d_TU_D,\qquad
+ d_T(\mathcal A-3V_D)\le C_\infty+2I_{\mathrm{fin}},
+\]
+其中 $I_{\mathrm{fin}}$ 是整源格的指数（引理~\ref{lem:source-index}），最后一个不等式是下界（引理~\ref{lem:chain-height}）。消去 $C_\infty$ 得到 $m\Delta_D\le faL^5$。量 $\Delta_D$ 是有限位点处的总增益，而第~\ref{sec:reduction}~节中证明的一个恒等式（式~\eqref{eq:rem-id}）用素数和表示它：
+\[
+ \Delta_D=a\Bigl\{\frac{|\Phi_b|}n\bigl(R_{q_0}(x)-R_{q_0}(x_1)\bigr)+A\,R_0(x_1)\Bigr\},
+\]
+其中 $R_0$ 是第二个素数和，比较 $k$ 的素数与 $\Q$ 的素数。$x_1$ 处的两个尾部绝对值都不超过 $x^{-2}$，且 $|\Phi_b|\ge A/L$。除以 $m\ge\sqrt x$ 得到
+\[
+ R_{q_0}(x)\le C_P\,\exp\Bigl(36\sqrt{100q_0d+2}\,\sqrt{\log x\log\log x}\Bigr)\,x^{-1/2},
+\]
+这就是 $k$ 上的 \eqref{eq:overview-rat-onesided}（命题~\ref{prop:one-sided}）。

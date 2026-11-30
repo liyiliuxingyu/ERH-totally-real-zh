@@ -1,0 +1,99 @@
+\section{三条文献定理}\label{sec:literature}
+
+我们按其来源的记号陈述本文所依赖的三个结果，并记录每个结果被使用的具体情形。本节中字母 $E$、$F$、$H$、$S$、$T$、$\Sigma$ 沿用来源的记号。从第~\ref{sec:inputs}~节起，$F$ 与 $E_j$ 将表示附着于 $k$ 的特定 CM 域，我们会明确说明本节陈述如何应用于它们。
+
+\subsection{平均 Colmez 公式}\label{subsec:lit-colmez}
+
+设 $A$ 为维数 $g$、定义在数域 $K$ 上、处处好约化的阿贝尔簇，$\mathcal A$ 为其在 $\OO_K$ 上的 N\'eron 模型。令 $\omega(\mathcal A)$ 为 $\mathcal A$ 的不变微分构成的层（$\Spec\OO_K$ 上的线丛）的行列式，并赋予度量
+\[
+ \|\alpha\|_v^2=\frac1{(2\pi)^g}\left|\int_{A_v(\C)}\alpha\wedge\bar\alpha\right|
+\]
+对每个阿基米德位点 $v$。$A$ 的\emph{法尔廷斯高}为 $h(A)=[K:\Q]^{-1}\,\widehat{\deg}\,\omega(\mathcal A)$。它在 $K$ 扩张下不变。
+
+设 $E$ 为次数 $2g$ 的 CM 域，极大全实子域为 $F$。$E$ 的一个 CM 型是集合 $\Phi$，由 $g$ 个嵌入 $E\hookrightarrow\C$ 组成，且从每对复共轭中各取一个。具有 $\OO_E$ 复乘、型为 $\Phi$ 的阿贝尔簇定义在数域上，具有潜在好约化，而 Colmez \cite{Colmez} 证明它的法尔廷斯高只依赖于 $\Phi$。记这个高度为 $h(\Phi)$。设 $\eta_{E/F}$ 为 $F$ 的二次赫克特征，附着于 $E/F$，并令 $L_f(s,\eta_{E/F})$ 为其 $L$-函数（不含伽马因子）。
+
+\begin{theorem}[Yuan--Zhang {\cite[Theorem~1.1]{YuanZhang}}; Andreatta--Goren--Howard--Madapusi Pera \cite{AGHMP}]\label{thm:lit-colmez}
+设 $d_F$ 为 $F$ 的绝对判别式，$d_{E/F}$ 为 $E/F$ 的相对判别式的范数。则
+\[
+ \frac1{2^g}\sum_{\Phi}h(\Phi)
+ =-\frac12\,\frac{L_f'(0,\eta_{E/F})}{L_f(0,\eta_{E/F})}-\frac14\log(d_{E/F}\,d_F),
+\]
+其中 $\Phi$ 取遍 $2^g$ 个 CM 型（$E$ 的）。
+\end{theorem}
+
+我们还会用到 \cite{YuanZhang} 中证明的第一步，它与该论文其余部分无关。对一个 CM 型 $\Phi$ 与 $\tau\in\Phi$，Yuan 与 Zhang 给阿贝尔簇 $A$（型为 $(\OO_E,\Phi)$）附上一个度量线丛 $\mathcal N(A,\tau)$，它由不变微分的 $\tau$-特征商（$A$ 的）以及对偶阿贝尔簇的 $\tau c$-特征商构造，并令 $h(A,\tau)=\tfrac12[K:\Q]^{-1}\widehat{\deg}\,\mathcal N(A,\tau)$。
+
+\begin{proposition}[{\cite[Theorem~2.2 and the proof of Corollary~2.6]{YuanZhang}}]\label{prop:lit-decomposition}
+高度 $h(A,\tau)$ 只依赖于二元组 $(\Phi,\tau)$；记它为 $h(\Phi,\tau)$。此外
+\[
+ \frac1{2^g}\sum_\Phi h(\Phi)-\frac1{2^g}\sum_{\Phi}\sum_{\tau\in\Phi}h(\Phi,\tau)=-\frac14\log d_F .
+\]
+\end{proposition}
+
+\begin{remark}
+\cite{YuanZhang} 的勘误修正了该论文的定理~2.7，它在定理~\ref{thm:lit-colmez} 的证明中被使用；定理~\ref{thm:lit-colmez} 的陈述不变。命题~\ref{prop:lit-decomposition} 不涉及定理~2.7。除这两条陈述外，我们从 \cite{YuanZhang} 只使用其引理~2.4 与推论~2.5 中关于余切模的描述。
+\end{remark}
+
+这两个结果如何进入本文如下。我们一次性把定理~\ref{thm:lit-colmez} 与命题~\ref{prop:lit-decomposition} 应用于 CM 扩张 $k(\sqrt{-\delta})/k$（它在引理~\ref{lem:individual-height} 中用到），该扩张由第~\ref{sec:inputs}~节构造。那里 $g=[k:\Q]$，相对判别式的范数等于一个素数 $d$，正规闭包的伽罗瓦群可迁地置换各对 $(\Phi,\tau)$。此时所有 $h(\Phi,\tau)$ 相等，而两个展示的恒等式确定它们的共同值：
+\[
+ g\,h(\Phi,\tau)=-\frac12\,\frac{L_f'(0,\eta)}{L_f(0,\eta)}-\frac14\log d .
+\]
+行列式比较所需要的正是这个单一的数，而不仅仅是一个平均值。
+
+\subsection{远离 2 的 Brumer--Stark}\label{subsec:lit-dk}
+
+设 $F$ 为次数 $n$ 的全实域，$H$ 为 $F$ 的有限阿贝尔扩张，且是 CM 域。令 $G=\Gal(H/F)$，$c\in G$ 为复共轭。设 $S$ 与 $T$ 为 $F$ 的不交有限位点集。假设 $S$ 包含无穷位点与在 $H$ 中分歧的位点，且 $H$ 中没有非平凡单位根同余于 $1$ 模 $H$ 中位于 $T$ 上方的每个素数。若 $T$ 含有一个剩余特征大于 $n+1$ 的素数，则第二个条件成立。对特征 $\chi$（$G$ 的），置
+\[
+ L_{S,T}(\chi,s)=\prod_{\frakp\notin S}\frac1{1-\chi(\frakp)\N\frakp^{-s}}\ \prod_{\frakp\in T}\bigl(1-\chi(\frakp)\N\frakp^{1-s}\bigr).
+\]
+\emph{Stickelberger 元素} $\Theta_{S,T}\in\C[G]$ 由 $\chi(\Theta_{S,T})=L_{S,T}(\chi^{-1},0)$（对所有 $\chi$）定义。由 Deligne--Ribet \cite{DeligneRibet} 与 Cassou-Nogu\`es \cite{CassouNogues}，它属于 $\Z[G]$。
+
+设 $\Cl^T(H)$ 为 $H$ 的射线类群，其导子是 $T$ 上方素数的乘积：即与 $T$ 互素的分式理想模掉主理想 $(\alpha)$（其中 $\alpha\equiv1$ 在每个 $T$ 上方的素数处）所得的群。其 Pontryagin 对偶 $\Cl^T(H)^\vee=\Hom(\Cl^T(H),\Q/\Z)$ 带有作用 $(\sigma f)(x)=f(\sigma^{-1}x)$。设 $x\mapsto x^{\#}$ 为 $\Z[G]$ 中由 $g\mapsto g^{-1}$ 诱导的对合。对 $\Z[G]$-模 $M$，置 $M^-=M\otimes\Z[\tfrac12]/(1+c)$，以及 $\Z[G]^-=\Z[\tfrac12][G]/(1+c)$。
+
+\begin{theorem}[Dasgupta--Kakde {\cite[Theorem~1.3]{DasguptaKakde}}]\label{thm:lit-dk}
+在上述记号与假设下，
+\[
+ \Theta_{S,T}^{\#}\in\Fitt_{\Z[G]^-}\bigl(\Cl^T(H)^{\vee,-}\bigr),
+\]
+其中 $\Fitt$ 表示第零 Fitting 理想。
+\end{theorem}
+
+该陈述涉及类群的对偶。正如作者指出的，对类群本身相应的包含关系一般并不成立；我们在第~\ref{sec:inputs}~节中小心地把定理应用于带上述作用的对偶。
+
+\subsection{在 2 处的 Brumer--Stark}\label{subsec:lit-dksw}
+
+保持 $F$、$H$、$G$ 与 $c$ 如前。本小节中负部分以整的形式定义，不对 $2$ 取逆：$\Z[G]_-=\Z[G]/(1+c)$ 与 $M_-=M/(1+c)M$。
+
+\begin{theorem}[Dasgupta--Kakde--Silliman--Wang {\cite[Theorem~1.1]{DKSW}}]\label{thm:lit-dksw-unit}
+设 $S$ 与 $T$ 为 $F$ 的不交有限位点集。假设 $S$ 包含无穷位点与在 $H$ 中分歧的位点，且 $T$ 含有两个不同剩余特征的素数，或一个剩余特征大于 $n+1$ 的素数。设 $\frakp\notin S\cup T$ 为 $F$ 的一个在 $H$ 中完全分裂的素数，并设 $\mathfrak P$ 为 $H$ 中位于 $\frakp$ 上方的素数。则存在 $u\in H^\times$，使得
+\begin{enumerate}
+ \item $|u|_w=1$ 对每个位点 $w$（$H$ 中不在 $\frakp$ 上方的）成立，复位点也包括在内；
+ \item $\sum_{\sigma\in G}\chi(\sigma)\ord_{\sigma^{-1}\mathfrak P}(u)=L_{S,T}(\chi,0)$ 对每个特征 $\chi$（$G$ 的）成立；
+ \item $u\equiv1$ 模 $H$ 中位于 $T$ 上方的每个素数。
+\end{enumerate}
+\end{theorem}
+
+第二个结果是关于 Fitting 理想的陈述。设 $\Sigma$ 与 $\Sigma'$ 为 $F$ 的不交有限位点集，并固定一个素数 $p$。考虑以下条件
+\begin{enumerate}
+ \item[(A1)] $\Sigma\cup\Sigma'$ 包含无穷位点与在 $H$ 中分歧的位点；
+ \item[(A2)] $H$ 中同余于 $1$（模 $\Sigma'$ 中每个素数上方的所有素数）的单位子群是无挠的；
+ \item[(A3)] $\Sigma$ 非空；
+ \item[(A4)] $\Sigma$ 包含 $p$ 上方的分歧位点；
+ \item[(A5)] $\Sigma'$ 包含不在 $p$ 上方的分歧位点。
+\end{enumerate}
+在 (A1) 与 (A2) 下，作者构造一个 $\Z[G]$-模 $\nabla_\Sigma^{\Sigma'}(H)$，它推广了 Ritter 与 Weiss 的一个构造，并位于正合列
+\begin{equation}\label{eq:lit-rw-sequence}
+ 0\longrightarrow\Cl_\Sigma^{\Sigma'}(H)\longrightarrow\nabla_\Sigma^{\Sigma'}(H)\longrightarrow X_{H,\Sigma}\longrightarrow0 .
+\end{equation}
+这里 $\Cl_\Sigma^{\Sigma'}(H)$ 是射线类群 $\Cl^{\Sigma'}(H)$ 模掉 $\Sigma$ 上方素数的类所得的商，而 $X_{H,\Sigma}$ 是支撑在 $H$ 的、位于 $\Sigma$ 上方的位点上的零次除子群。设 $\Theta_{\Sigma,\Sigma'}$ 为如上定义的 Stickelberger 元素，其中去掉了 $\Sigma$ 的有限位点处的欧拉因子，并在 $\Sigma'$ 的素数处光滑化。
+
+\begin{theorem}[Dasgupta--Kakde--Silliman--Wang {\cite[Theorem~1.2]{DKSW}}]\label{thm:lit-dksw-fitting}
+假设 \textup{(A1)--(A5)}，并设 $t$ 为 $\Sigma'$ 中无穷位点的个数。存在唯一的元素 $\Theta_{\Sigma,\Sigma'}/2^t$，它属于 $\Z_p[G]_-$，其中 $\chi(\Theta_{\Sigma,\Sigma'}/2^t)=L_{\Sigma,\Sigma'}(\chi^{-1},0)/2^t$ 对每个奇特征 $\chi$（$G$ 的）成立，并且
+\[
+ \Fitt_{\Z_p[G]_-}\bigl(\nabla_\Sigma^{\Sigma'}(H)\otimes_{\Z[G]}\Z_p[G]_-\bigr)=\bigl(\Theta_{\Sigma,\Sigma'}/2^t\bigr).
+\]
+\end{theorem}
+
+对奇素数 $p$，这归功于 Dasgupta 与 Kakde \cite{DasguptaKakde}；新情形是 $p=2$。
+
+现在说明三条 Brumer--Stark 陈述如何使用。定理~\ref{thm:lit-dk}、\ref{thm:lit-dksw-unit} 与~\ref{thm:lit-dksw-fitting} 只在命题~\ref{prop:odd-length} 的证明中使用。那里全实域是极大实子域 $E_j^+$，它对应第~\ref{sec:inputs}~节分圆塔的某个阶段 $E_j$，阿贝尔 CM 扩张是层 $E_j(\mu_{\ell^b})$，其中 $\ell$ 为素数且 $b\ge1$。光滑化集由一个具有大剩余特征的素数 $\frakq$ 构成。对奇 $\ell$，我们使用定理~\ref{thm:lit-dk}，取 $S$ 为无穷位点与 $\ell$ 上方的位点。对 $\ell=2$，我们使用定理~\ref{thm:lit-dksw-fitting}，取 $p=2$、$\Sigma$ 为无穷位点与二进的位点、$\Sigma'=\{\frakq\}$，从而 $t=0$，并结合 \eqref{eq:lit-rw-sequence} 中的单射。$\ell=2$ 时所需的推论是：Stickelberger 元素零化 $2$-类群的负部分，而该类群属于 $\OO_{E_j(\mu_{2^b})}[1/2]$。这也可由定理~\ref{thm:lit-dksw-unit} 的单位推出，该单位的除子在一个完全分裂素数上方的素数之间给出所需的关系；附录~\ref{sec:verification} 中描述的形式化证明走这条路线，因而只假设定理~\ref{thm:lit-dksw-unit}。

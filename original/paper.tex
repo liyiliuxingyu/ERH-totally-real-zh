@@ -1,0 +1,100 @@
+\documentclass[11pt]{amsart}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=28mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,aliascnt}
+\usepackage{longtable,booktabs,array,url}
+\usepackage[pdftex]{xcolor}
+\definecolor{linkblue}{RGB}{28,66,105}
+\usepackage[colorlinks=true,allcolors=linkblue]{hyperref}
+\hypersetup{
+  pdftitle={The Extended Riemann Hypothesis for Dedekind zeta functions of totally real fields},
+  pdfsubject={Number theory}
+}
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\providecommand{\mathscr}[1]{\mathcal{#1}}
+\let\cal\mathcal
+
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\A}{\mathbb A}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\N}{\mathrm N}
+\newcommand{\one}{\mathbf1}
+\newcommand{\frakp}{\mathfrak p}
+\newcommand{\frakq}{\mathfrak q}
+\newcommand{\fraka}{\mathfrak a}
+\newcommand{\frakm}{\mathfrak m}
+\newcommand{\frakf}{\mathfrak f}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\e}{\mathrm e}
+\newcommand{\dd}{\,d}
+\newcommand{\mi}{\frac{1}{2\pi i}}
+\DeclareMathOperator{\rad}{rad}
+\DeclareMathOperator{\cond}{cond}
+\DeclareMathOperator{\Res}{Res}
+\DeclareMathOperator{\Gal}{Gal}
+\DeclareMathOperator{\Aut}{Aut}
+\DeclareMathOperator{\Rea}{Re}
+\DeclareMathOperator{\Ima}{Im}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\rd}{rd}
+\DeclareMathOperator{\length}{length}
+\DeclareMathOperator{\sgn}{sgn}
+\DeclareMathOperator{\ord}{ord}
+\DeclareMathOperator{\Frob}{Frob}
+\DeclareMathOperator{\Cl}{Cl}
+\DeclareMathOperator{\Fitt}{Fitt}
+\DeclareMathOperator{\Spec}{Spec}
+\DeclareMathOperator{\Pic}{Pic}
+\DeclareMathOperator{\Hom}{Hom}
+\DeclareMathOperator{\End}{End}
+\DeclareMathOperator{\GL}{GL}
+\DeclareMathOperator{\SL}{SL}
+\DeclareMathOperator{\Sp}{Sp}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\Nm}{N}
+
+\renewcommand{\Re}{\operatorname{Re}}
+\renewcommand{\Im}{\operatorname{Im}}
+\setlength{\emergencystretch}{2em}
+\setcounter{tocdepth}{1}
+
+\title[The Extended Riemann Hypothesis for totally real fields]{Report: The Extended Riemann Hypothesis for Dedekind zeta functions of totally real fields}
+\author{Axiom Math}
+\date{}
+
+\begin{document}
+\begin{abstract}
+Let $k$ be a totally real number field. We prove that the Dedekind zeta function $\zeta_k(s)$ has no zeros in the half-plane $\Rea s>1/2$, so that all of its zeros in the critical strip lie on the line $\Rea s=1/2$. The same holds for the $L$-function of $\chi\circ N_{k/\mathbb Q}$ for every Dirichlet character $\chi$, for every finite-order Hecke character of $k$ with the same sign at all real places, and for the Dedekind zeta function of every CM field.
+
+The proof extends the method of Alp\"oge and Claude for Dirichlet $L$-functions. One determinant of iterated unitary theta lifts is bounded from above and from below; the main terms agree, and what remains is a one-sided estimate for a sum over primes, to which a theorem of Landau applies. Over $k$ the comparison takes place on abelian varieties with complex multiplication by a suitably chosen totally imaginary quadratic extension of $k$. Three results from the literature are used without being reproved: the averaged Colmez formula of Yuan--Zhang and Andreatta--Goren--Howard--Madapusi Pera, which evaluates the period governing the main term, and the Brumer--Stark theorems of Dasgupta--Kakde, away from~$2$, and of Dasgupta--Kakde--Silliman--Wang, at~$2$, which bound the Selmer groups in the error term. The zero-free half-plane $\Rea s>31/32$ of Cureton and Thorner replaces the classical zero-free region throughout. The deduction of the main theorems from the three cited results has been formalized in Lean~4.
+\end{abstract}
+\maketitle
+
+\input{sections/introduction}
+\input{sections/overview}
+\input{sections/literature}
+\input{sections/inputs}
+\input{sections/reduction}
+\input{sections/scope}
+
+\appendix
+\input{sections/certificate}
+
+\bibliographystyle{amsplain}
+\bibliography{references}
+
+\end{document}

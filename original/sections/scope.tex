@@ -1,0 +1,80 @@
+\section{Passage to other characters and fields}\label{sec:scope}
+
+In this section we deduce Theorems~\ref{thm:intro-uniform} and~\ref{thm:intro-cm}, and the abelian case of Theorem~\ref{thm:intro-main}, from Theorem~\ref{thm:technical-endpoint}. Every argument is a factorization of $L$-functions, so we first fix how Euler factors are handled. As in the introduction, $\mathcal L_K(s,\xi)$ denotes the entire $L$-function of a narrow ray-class character $\xi$: the Euler product is taken over the primes coprime to the given modulus, and for principal $\xi$ the factor $s-1$ is included and the value at $s=1$ is defined by continuation. For a finite set $T$ of primes, a superscript $T$ means that the Euler factors at the primes of $T$ are omitted. Each omitted factor has the form $1-u\,\N\frakp^{-s}$ with $|u|\le1$, and so does not vanish for $\Rea s>0$. It therefore suffices to compare incomplete Euler products at points with $\Rea s>1/2$ and $s\ne1$. At $s=1$ the entire $L$-functions are nonzero by Hecke's nonvanishing theorem.
+
+\subsection{The rational and abelian cases}
+
+When $k=\Q$, the CM field of the construction is imaginary quadratic and the scales attached to the marked places come from the period of a CM elliptic curve, as in \cite{AlpogeRemark,AlpogeGRH}. Applied to a Dirichlet character $\chi$, Theorem~\ref{thm:technical-endpoint} then gives $L(s,\chi)\ne0$ for $\Rea s>1/2$, away from the pole. This rational case is all that is needed for abelian fields.
+
+\begin{proposition}\label{prop:abelian-norm}
+Let $K/\Q$ be a finite abelian extension and let $\chi$ be a Dirichlet character. Then $\mathcal L_K(s,\chi\circ\N_{K/\Q})\ne0$ for $\Rea s>1/2$. In particular, every zero of $\zeta_K$ in the critical strip lies on the line $\Rea s=1/2$.
+\end{proposition}
+
+\begin{proof}
+Choose a common modulus $Q$ divisible by the modulus of $\chi$, by the conductor of $K$ and by every prime that ramifies in $K$. Write $G=\Gal(K/\Q)$, and regard its characters as Dirichlet characters modulo $Q$ by the Kronecker--Weber theorem. Let $p\nmid Q$ be a prime and let $f$ be the order of its Frobenius in $G$. The values of the characters $\psi\in\widehat G$ at this Frobenius run through the $f$th roots of unity, each exactly $|G|/f$ times. Hence, with $z=\chi(p)p^{-s}$, the inverse Euler factor at $p$ on each side of
+\[
+ L_K^{(Q)}(s,\chi\circ\N_{K/\Q})
+   =\prod_{\psi\in\widehat G} L_{\Q}^{(Q)}(s,\psi\chi)
+\]
+equals $(1-z^f)^{|G|/f}$. This proves the identity where both sides converge, and then everywhere by analytic continuation. For $s\ne1$ the rational case shows that every factor on the right is nonzero when $\Rea s>1/2$. Restoring the omitted Euler factors, and using the value of the entire $L$-function at $s=1$, gives the first claim. For $\chi=1$ the functional equation of $\zeta_K$ reflects the zeros in the open strip across the line $\Rea s=1/2$, which gives the second.
+\end{proof}
+
+\subsection{Uniform sign at infinity}
+
+We now turn to characters of a totally real field $k$ that are not norms from $\Q$. Let $\frakm$ be a nonzero ideal of $\OO_k$. Recall from the introduction that a narrow ray-class character $\xi$ modulo $\frakm$ is totally even if $\xi((\alpha))=1$ for every nonzero $\alpha\in\OO_k$ with $\alpha\equiv1\pmod{\frakm}$, and totally odd if $\xi((\alpha))=\sgn\N_{k/\Q}(\alpha)$ for every such $\alpha$. Let $\chi_4$ be the nonprincipal Dirichlet character modulo $4$, and write $\epsilon_k=\chi_4\circ\N_{k/\Q}$. This character is totally odd: if $\alpha\equiv1\pmod{4\OO_k}$ then $\N_{k/\Q}(\alpha)\equiv1\pmod4$, while $\N((\alpha))=|\N_{k/\Q}(\alpha)|$.
+
+\begin{proposition}\label{prop:uniform-ray}
+Let $\xi$ be a narrow ray-class character of $k$ which is totally even or totally odd. Then $\mathcal L_k(s,\xi)\ne0$ for $\Rea s>1/2$, and every zero of the $L$-function of the primitive character inducing $\xi$ in the open critical strip has real part $1/2$.
+\end{proposition}
+
+\begin{proof}
+If $\xi$ is totally even, put $\theta=\xi$ and $\eta=1$. If $\xi$ is totally odd, put $\theta=\xi\epsilon_k$, taken at a common modulus, and $\eta=\chi_4$. In either case $\theta$ is totally even. By class field theory the kernel of $\theta$ cuts out a cyclic extension $F/k$ of degree $r=\ord(\theta)$. The complex conjugations at the real places of $k$ lie in the kernel, so every real place splits completely in $F$, and $F$ is totally real.
+
+Let $T$ be the set of primes dividing the moduli or ramified in $F$. Then
+\[
+ L_F^{T}(s,\eta\circ\N_{F/\Q})
+   =\prod_{j=0}^{r-1}
+      L_k^{T}(s,\theta^j(\eta\circ\N_{k/\Q})).
+\]
+Indeed, at a prime whose Frobenius in $\Gal(F/k)$ has order $f$, the root-of-unity computation in the proof of Proposition~\ref{prop:abelian-norm} identifies the product of the $r/f$ Euler factors above it. The identity extends meromorphically, and at $s\ne1$ a zero of one factor on the right forces a zero of the left side. One of the factors agrees with $\xi$ away from $T$, also when $r=1$. Theorem~\ref{thm:technical-endpoint} for the totally real field $F$ and the character $1$ or $\chi_4$ shows that the left side has no zeros with $\Rea s>1/2$, and restoring the finite Euler factors proves the first assertion. The complex conjugate of $\xi$ has the same signs at the real places, so the functional equation relating the primitive $L$-functions of $\xi$ and $\bar\xi$ also excludes zeros with real part less than $1/2$ in the open strip.
+\end{proof}
+
+The proof uses Theorem~\ref{thm:technical-endpoint} only for two rational characters over the auxiliary field $F$, and this allows a weaker input. For each totally real $F$ we may fix, before any quadratic twist is chosen, one multiple $Q$ of $18480\,\rad(D_F)f_{\mathrm{ab}}(F)$, where $f_{\mathrm{ab}}(F)$ is the conductor of the maximal abelian subfield of $F$. Both $1$ and $\chi_4$ induce characters modulo $Q$, and the Euler factors omitted in doing so do not vanish in the half-plane in question. At this modulus it suffices to prove Proposition~\ref{prop:one-sided} for one totally positive generator $\delta\equiv Q/2-1\pmod{Q\OO_F}$ of each prime in some set of degree-one primes not dividing $D_F$ whose counting function $A(X)$ satisfies
+\[
+  \limsup_{X\to\infty}\frac{\log(1+A(X))}{\log X}=1 .
+\]
+To see this, fix $\rho$ with $1/2<\Rea\rho<1$ and choose $0<\theta<(\Rea\rho-1/2)/2$. Lemma~\ref{lem:aux-twist-count} excludes only $O(X^{1-\theta})$ primes whose twisted $L$-functions vanish in the box with left edge $\Rea\rho$ and height $|\Im\rho|$. The condition on $A(X)$ leaves a prime outside this exceptional set, and its chosen generator yields the estimate used in the proof of Theorem~\ref{thm:technical-endpoint}. The modulus and the set of primes may depend on $F$, which can be larger than $k$.
+
+Characters of mixed signature are not covered; we return to them at the end of this section.
+
+\subsection{CM fields and complex conjugation}
+
+Finally we treat CM fields, and more generally number fields with an automorphism that acts as complex conjugation under every embedding. The idea is that the Dedekind zeta function of a CM field $K$ with totally real subfield $k$ is a product of $L$-functions of totally real fields, through the three quadratic extensions $k(i)$, $k(\sqrt\delta)$ and $K$ of $k$.
+
+\begin{proposition}\label{prop:central-ray}
+Let $K$ be a number field with an automorphism that induces complex conjugation under every embedding $K\hookrightarrow\C$. For every Dirichlet character $\chi$ modulo $q\ge1$, the function $\mathcal L_K(s,\chi\circ\N_{K/\Q})$ is nonzero for $\Rea s>1/2$. In particular this holds for every CM field, and every zero of $\zeta_K$ in the open critical strip has real part $1/2$.
+\end{proposition}
+
+\begin{proof}
+First suppose that $K$ is a CM field. Write $k=K^+$ and $K=k(\sqrt{-\delta})$ with $\delta\in\OO_k$ totally positive; for instance, $-\delta$ may be taken to be the square of a nonzero integral element of $K$ of trace zero over $k$. Induce $\chi$ to modulus $4q$, and in what follows write simply $\chi$ for the pullback of a Dirichlet character by the norm map of the field in question. If $\delta$ is a square in $k$, then $K=k(i)$, and away from the bad primes the $L$-function $L_K(s,\chi)$ factors as $L_k(s,\chi)\,L_k(s,\chi\chi_4)$.
+
+Otherwise $F=k(\sqrt\delta)$ is a totally real quadratic extension of $k$. The quadratic characters of $k$ attached to $k(i)$, $F$ and $K$ are $\epsilon_k$, $\xi_\delta$ and $\epsilon_k\xi_\delta$, and the factorization of the three Dedekind zeta functions gives, with the primes dividing $4q$ or ramified in these fields omitted,
+\[
+ L_K^T(s,\chi)\,L_k^T(s,\chi\chi_4)
+    = L_k^T(s,\chi)\,L_F^T(s,\chi\chi_4).
+\]
+For $\Rea\rho>1/2$ and $\rho\ne1$, Theorem~\ref{thm:technical-endpoint} for the totally real fields $k$ and $F$ shows that the right side does not vanish at $\rho$, and the claim follows as before; the value at $s=1$ is nonzero by the normalization of the entire $L$-function.
+
+Now let $K$ be general and let $c$ be the given automorphism. If $c=1$, then $K$ is totally real and Theorem~\ref{thm:intro-main} applies. Otherwise the fixed field of $c$ is totally real and $K$ is quadratic over it. A nonzero element of the form $x-c(x)$ has purely imaginary, nonzero image under every embedding, so $K$ is totally imaginary and hence a CM field. Taking $q=1$ and reflecting zeros by the functional equation of $\zeta_K$ gives the assertion about the critical strip.
+\end{proof}
+
+\subsection{Where the method stops}\label{subsec:scope-limits}
+
+The results of this paper stop at totally real and CM fields, and, over a totally real field, at characters of uniform sign. The immediate reason lies in the passage just made. A character of mixed signature, multiplied by $\epsilon_k$, has all of its signs reversed and is still of mixed signature, so it never cuts out a totally real field, and Theorem~\ref{thm:technical-endpoint} cannot be applied. For such characters, and for number fields that are neither totally real nor CM, the half-plane $\Rea s>31/32$ of Cureton and Thorner \cite{CuretonThorner} remains the best result known.
+
+There is also a more structural reason, which concerns the principle described in Section~\ref{sec:overview-rat}. The method needs, at every scale, a nonzero integer whose size and whose forced prime factors are both known with no error in the main terms, and in the known constructions these integers come from theta functions. A theta function in $n$ variables requires a positive definite quadratic form on the lattice, which is what makes its series converge, and both the exact computation of its size and the rule for its forced prime factors use that the form is compatible with multiplication by the field $K$. When $K$ is totally real, the compatible forms are the forms $x\mapsto\sum_jc_j\tau_j(x)^2$, one real coefficient for each embedding $\tau_j$, and taking every $c_j>0$ gives a positive definite form. The $n$ directions are then orthogonal, the theta function is a product of theta functions in one variable, and everything reduces to the case of Section~\ref{sec:overview-rat}. The same holds for CM fields, because complex conjugation induces the same automorphism of $K$ under every embedding, so hermitian forms compatible with $K$ exist and can be taken positive definite.
+
+For a field with a complex embedding that is not CM this breaks down. A compatible form treats each pair of complex embeddings $\tau,\bar\tau$ together, and the pair contributes a term of the shape $\Rea\bigl(c\,\tau(x)^2\bigr)$, which takes both signs; every form compatible with $K$ has at least as many negative directions as $K$ has pairs of complex embeddings. To have theta functions at all one must then use a positive definite form that is not compatible with $K$, and this damages two of the three ingredients. The directions are no longer orthogonal, so the determinant falls short of the product of the lengths of its columns by an amount that is not computed exactly: the size defect $A(y)$ of Section~\ref{sec:overview-rat} acquires the size of a main term. And at a set of primes of positive density, those whose Frobenius acts on $K$ as complex conjugation does, the twisted form that governs the forced divisibility is the positive definite form itself, which does not vanish modulo $p$, so in the constructions we know of nothing is forced at these primes. With a fixed fraction of a main term missing, what remains is again an inequality of Chebyshev's type, which carries no information about zeros. The method tolerates no loss here: it gives the Riemann hypothesis when the main terms match exactly, and nothing otherwise.
+
+The same limit appears in the language of special values. The Taylor coefficients that enter the determinants are special values of Hecke characters with an infinity type, that is, algebraic Hecke characters, of a CM field. By a theorem of Weil \cite{WeilTypeA0}, the infinity type of an algebraic Hecke character of a number field factors through the norm to its largest CM subfield, or through the norm to $\Q$ if it has none. A field that is neither totally real nor CM therefore carries no new family of such characters, and the twisted special values that supplied an integer at every scale are not available. None of this rules out another source of suitable integers. What is missing, stated plainly, is an exact formula for the size of an integer of this kind attached to a field with a complex embedding.
+

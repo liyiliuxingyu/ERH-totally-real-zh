@@ -1,0 +1,92 @@
+[
+  {
+    "path": "lean/New/LiteratureInputs/BrumerStarkTheta.lean",
+    "original_lines": 218,
+    "annotated_lines": 238,
+    "summary": "在实际有限层上构造 DK 平滑 Stickelberger 元素（类词 dkClassWord），证明其满足 DK special-value 方程并在循环呈现下等于 θ^#。"
+  },
+  {
+    "path": "lean/New/LiteratureInputs/DasguptaKakdeCyclic.lean",
+    "original_lines": 231,
+    "annotated_lines": 268,
+    "summary": "把 DK 定理 1.3 在满反变对偶上的 Fitting 关系经反称化（复合为乘 2，ℓ≠2 可逆）转换为实际循环呈现上的 Fitting 关系。"
+  },
+  {
+    "path": "lean/New/LiteratureInputs/DyadicUnitAdapter.lean",
+    "original_lines": 43,
+    "annotated_lines": 58,
+    "summary": "由字面 DKSW 单位定理推出端点的二进 Brumer–Stark 语句（BrumerStarkStatement 2 E b）。"
+  },
+  {
+    "path": "lean/New/LiteratureInputs/DyadicUnitStatement.lean",
+    "original_lines": 61,
+    "annotated_lines": 70,
+    "summary": "DKSW 单位定理（arXiv:2310.16399v1, Thm 1.1）在实际二进分圆层上的特化命题（非公理声明文件）。"
+  },
+  {
+    "path": "lean/New/LiteratureInputs/DyadicUnitCoefficients.lean",
+    "original_lines": 69,
+    "annotated_lines": 82,
+    "summary": "由 DKSW 单位定理与已证全特征字典得到完全分裂素数轨道上的原系数除子。"
+  },
+  {
+    "path": "lean/New/LiteratureInputs/DyadicLValueDictionary.lean",
+    "original_lines": 80,
+    "annotated_lines": 89,
+    "summary": "二进 Stickelberger 系数的全特征读数字典（补上平凡特征，复特征经有理角特征传输）。"
+  },
+  {
+    "path": "lean/New/LiteratureInputs/DyadicLiterature.lean",
+    "original_lines": 84,
+    "annotated_lines": 92,
+    "summary": "DKSW 定理 1.1 中\"特征读数到除子\"的 Fourier 反演（方程 (3)）在实际分圆层上的实现。"
+  },
+  {
+    "path": "lean/New/LiteratureInputs/DyadicPrimeOrbit.lean",
+    "original_lines": 147,
+    "annotated_lines": 170,
+    "summary": "证明原带符号位点过滤等于分裂伽罗瓦轨道，得到每个有限位点的原端点除子等式。"
+  },
+  {
+    "path": "lean/New/LiteratureInputs/DyadicSplitStabilizer.lean",
+    "original_lines": 93,
+    "annotated_lines": 99,
+    "summary": "端点完全分裂条件（Frobenius 位于 layerKer）蕴含层上所选素理想的稳定子平凡。"
+  },
+  {
+    "path": "lean/New/LiteratureInputs/FullDualTensor.lean",
+    "original_lines": 95,
+    "annotated_lines": 120,
+    "summary": "满射线类对偶循环表示的标量扩张、有限性实例与群环到多项式呈现的 Fitting 传输。"
+  },
+  {
+    "path": "lean/New/LiteratureInputs/FullDualAction.lean",
+    "original_lines": 128,
+    "annotated_lines": 158,
+    "summary": "在满 Pontryagin 对偶上构造 Gal(Ω/E) 原生作用、证明层核作用平凡并下降到有限层商/循环特征指标。"
+  },
+  {
+    "path": "lean/New/LiteratureInputs/LayerQuotient.lean",
+    "original_lines": 62,
+    "annotated_lines": 85,
+    "summary": "有限分圆商 Gal(Ω/E)⧸layerKer ≃* Γ.range 的构造及有界射线类对偶的循环呈现。"
+  },
+  {
+    "path": "lean/New/LiteratureInputs/RayClassFitting.lean",
+    "original_lines": 80,
+    "annotated_lines": 98,
+    "summary": "仅假设群环 Fitting 隶属，构造有界射线类对偶的模、作用与多项式呈现转换。"
+  },
+  {
+    "path": "lean/New/LiteratureInputs/RayClassDualAction.lean",
+    "original_lines": 87,
+    "annotated_lines": 97,
+    "summary": "类域对偶把共轭作用搬到实际射线类对偶，并下降到有限层商（反变约定）。"
+  },
+  {
+    "path": "lean/New/LiteratureInputs/Endpoints.lean",
+    "original_lines": 97,
+    "annotated_lines": 111,
+    "summary": "已检查的归约边界：把三条文献输入作为显式假设，条件地推出七个主端点定理（非文献公理声明）。"
+  }
+]

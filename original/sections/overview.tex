@@ -1,0 +1,165 @@
+\section{Summary of the strategy}\label{sec:overview}
+
+This section explains the argument before the details. We first recall the proof over $\Q$, then describe what goes wrong over a totally real field and how each difficulty is overcome, and finally list the sizes of the parameters and show how the final estimate comes out of them.
+
+\subsection{The argument over \texorpdfstring{$\mathbb Q$}{Q}}\label{sec:overview-rat}
+
+We begin by recalling how \cite{AlpogeRemark,AlpogeGRH} prove that $L(s,\chi)\ne0$ for $\Rea s>1/2$. The proof has an analytic outer layer, which reduces the theorem to a one-sided inequality for a sum over primes, and an arithmetic core, which proves that inequality by exhibiting a nonzero integer whose size and whose prime factors are both known with great precision.
+
+The outer layer rests on an old observation. For an imaginary quadratic field $\Q(\sqrt{-d})$ with character $\chi_{-d}$, the sum $\sum_{p^m\le y}\chi_{-d}(p^m)\log p$ is, up to the prime powers, a race between the primes that split and the primes that stay inert, each weighted by $\log p$. By the explicit formula a zero of $L(s,\chi_{-d})$ with real part $\beta$ contributes a term of size about $y^\beta$, so the Riemann hypothesis for $L(s,\chi_{-d})$ says that the race is always close, to within $y^{1/2+\eps}$. Landau observed that one need not control the race in both directions. The Laplace transform of a nonnegative function first ceases to converge at a real point, so a bound on one side, together with the absence of real zeros to the right of~$1/2$, already forces every zero onto the line. Only an inequality is needed, and only in one direction: the inert primes must never outweigh the split primes by more than about $\sqrt y$.
+
+In the proof this takes the following form. Suppose that $L(\rho,\chi)=0$ with $1/2<\Rea\rho<1$. Enlarge the modulus of $\chi$ to a multiple $q_0$ of $18480\,q$ and choose a prime $d\equiv q_0/2-1\pmod{q_0}$ such that no twist $L(s,\psi\chi_{-d})$, with $\psi$ modulo $q_0$ and $\chi_{-d}$ the character of $\Q(\sqrt{-d})$, vanishes at $\rho$ or to excessive order on the segment $[\Rea\rho,1)$. A zero-density estimate for quadratic twists shows that almost every $d$ qualifies. Consider the smoothed sum over prime powers
+\[
+ R_{q_0}(y)=\sum_{\substack{u\le y\\u\equiv1\,(q_0)}}\Lambda(u)\bigl(1-\chi_{-d}(u)\bigr)\Bigl(\frac1u-\frac1y\Bigr)-\frac{\log y}{\varphi(q_0)}-c_{q_0},
+\]
+where $c_{q_0}$ is the constant for which $R_{q_0}(y)\to0$. Its Laplace transform $\int_0^\infty R_{q_0}(\e^v)\e^{(1-s)v}\dd v$ is meromorphic in $\Rea s>0$. Its poles lie at the zeros of the functions $L(s,\psi)$ and $L(s,\psi\chi_{-d})$, and at a point of the real segment $(0,1)$ the residue is a positive multiple of the difference between the total order of vanishing of the untwisted family and that of the twisted family. Suppose we know that, for every $\eps>0$,
+\begin{equation}\label{eq:overview-rat-onesided}
+ R_{q_0}(y)\le y^{-1/2+\eps}\qquad(y\text{ large}).
+\end{equation}
+Then for $\beta<\Rea\rho$ close to $\Rea\rho$ the function $\e^{(\beta-1)v}-R_{q_0}(\e^v)$ is eventually nonnegative, and Landau's theorem on Laplace transforms of nonnegative functions \cite{LandauOsc} forbids a singularity of the transform to the right of $\beta$ unless there is one on the real axis. Tracing this through the choice of $d$ shows that the untwisted family cannot vanish at $\rho$. The whole problem is thus reduced to the upper bound \eqref{eq:overview-rat-onesided}.
+
+How can one prove an upper bound for a sum over primes without knowing where the primes are? The simplest instance is Chebyshev's \cite{Chebyshev}. The binomial coefficient $\binom{2n}n$ is a nonzero integer, it is at most $4^n$, and it is divisible by every prime $p$ with $n<p\le2n$. Since a nonzero integer is at least as large as the product of any prime powers known to divide it, $\sum_{n<p\le2n}\log p\le n\log4$. In general, if $D$ is a nonzero integer and $p^{g_p}$ is known to divide $D$ for each prime $p$, then
+\begin{equation}\label{eq:overview-chebyshev}
+ \log|D|-\sum_p g_p\log p=\log\Bigl|D\prod_pp^{-g_p}\Bigr|\ \ge\ 0,
+\end{equation}
+because the \emph{cofactor} $D\prod_pp^{-g_p}$ is again a nonzero integer. Chebyshev's inequality is only correct up to a constant factor, since the true size of the sum is about $n$, and an inequality whose main term is off by a constant factor says nothing about zeros. To reach \eqref{eq:overview-rat-onesided} from \eqref{eq:overview-chebyshev} one needs integers whose size and whose forced divisibility at the inert primes are known so exactly that the main terms on the two sides agree, leaving a remainder of size about $\sqrt y$.
+
+The integers come from Taylor coefficients of theta functions on elliptic curves with complex multiplication, which behave like the Bernoulli numbers attached to the circle $\C/2\pi i\Z$. The simplest case is the curve $\C/\Z[i]$, studied by Hurwitz \cite{Hurwitz}. Let $\varpi=2.62205\ldots$ be the lemniscate constant, the real period of this curve. For $k\equiv0\pmod4$ the Eisenstein sum of the lattice is a rational multiple of $\varpi^k$,
+\[
+ \sum_{\lambda\in\Z[i]\smallsetminus\{0\}}\frac1{\lambda^k}=\frac{(2\varpi)^k}{k!}\,H_k ,
+\]
+and the left side equals $4L(\bar\psi^k,k)$, where $\psi$ is the Hecke character of $\Q(i)$ that sends $(\alpha)$ to $\alpha$ when $\alpha\equiv1\pmod{2+2i}$. The first \emph{Hurwitz numbers} $H_k$ are
+\[
+ \renewcommand{\arraystretch}{1.25}
+ \begin{array}{c|ccccccc}
+  k & 4 & 8 & 12 & 16 & 20 & 24 & 28\\\hline
+  H_k & \dfrac1{2\cdot5} & \dfrac3{2\cdot5} & \dfrac{3^4\cdot7}{2\cdot5\cdot13} & \dfrac{3^4\cdot7^2\cdot11}{2\cdot5\cdot17} & \dfrac{3^6\cdot7^2\cdot11}{2\cdot5} & \dfrac{3^7\cdot7^3\cdot11^2\cdot19}{2\cdot5\cdot13} & \dfrac{3^9\cdot7^4\cdot11^2\cdot19\cdot23}{2\cdot5\cdot29}
+ \end{array}
+\]
+In this range every prime in a numerator is inert in $\Q(i)$, that is, congruent to $3$ modulo~$4$, and the power of such a prime grows steadily with $k$. Every odd prime in a denominator splits in $\Q(i)$, and divides the denominator of $H_k$ exactly when $p-1$ divides $k$; this is Hurwitz's analogue of the theorem of von Staudt and Clausen \cite{Hurwitz,KatzHurwitz}. The divisibility at inert primes has a geometric cause. At such a prime the curve has supersingular reduction, multiplication by $p$ is purely inseparable on its formal group, and this forces a power of $p$ of exponent roughly $k/p$ into the coefficients of order $k$ \cite{KatzCartier}. The Taylor coefficients of order $a$ used in the proof gain divisibility in the same way, step by step along the Frobenius orbit, as described below.
+
+A single coefficient is not enough. The value $L(\bar\psi^k,k)$ differs from $1$ by an exponentially small amount, so $\log H_k=\log k!-k\log(2\varpi)+O(1)$, which is about $k\log k$. The inert primes contribute about $\sum_{p\le k}(k/p)\log p$ over $p\equiv3\pmod4$, roughly half of that, since half of all primes are inert. Inserting $H_k$ into \eqref{eq:overview-chebyshev} therefore gives
+\[
+ \sum_{\substack{p\le k\\ p\equiv3\,(4)}}\frac{\log p}p\ \le\ \log k+O(1),
+\]
+whereas the truth is $\tfrac12\log k+O(1)$. This is a correct inequality about the inert primes, but it is off by a factor of two in its main term: a Chebyshev-type inequality. The missing half lies in the cofactor, about which a single coefficient tells us nothing except that it is a nonzero integer. The proof therefore uses not single coefficients but determinants of many of them, of all orders up to about the scale $y$, built from several theta functions and from curves at several levels. The construction is arranged so that both the size of the determinant and the forced prime powers can be computed to the precision at which their main terms coincide.
+
+Concretely, \eqref{eq:overview-rat-onesided} is proved by bounding a single determinant in two ways. To prove \eqref{eq:overview-rat-onesided} at a large integer $x$, one works over the CM field $E_j=\Q(\sqrt{-d},\zeta_{q_1})$, where $q_1$ is $q_0$ times a large power of $2$ and a small power of $3$, and constructs a chain of $m\asymp\sqrt x$ theta lifts between unitary groups of hermitian spaces over $E_j$. The archimedean weights of the forms involved are chosen as follows. The infinite places of $E_j$ correspond to residues modulo $q_1$. A sparse set $\Phi_b$ of places in the class $-1$ modulo $q_0$ carries a large weight $b$; the places $\Phi_a$ in the class $+1$ modulo $q_0$ carry the still larger differentiation order $a=xb$; all remaining weights are negligible. The lifts start from algebraic modular forms on a definite unitary group and end, after $m$ steps, in a space $V_T$ of forms on an indefinite unitary group. One selects a family of columns in $V_T$ and estimates the determinant of the lattice they span in two ways.
+
+The upper bound is the arithmetic half of \eqref{eq:overview-chebyshev}. The theta kernel is realized on a CM elliptic curve, and its Taylor coefficients of order $a$ are integral. At a prime $p$ inert in $\Q(\sqrt{-d})$ the formal group of the curve has height two, and a Taylor coefficient of order $a$ gains divisibility by roughly $p^{a/p^r}$ at each step $r$ of the Frobenius orbit, unless the place reached at that step is one of the heavy places in $\Phi_b$. The gain is therefore a sum over prime powers $p^r$, restricted to $p^r\equiv1$ modulo $q_0$ because Frobenius must carry the class $+1$ to itself and not to $-1$. At the archimedean places the size of the conjugates of the theta values is governed by the period of the elliptic curve, which the Chowla--Selberg formula \cite{ChowlaSelberg} expresses through $(L'/L)(1,\chi_{-d})$. By the product formula, the logarithm $C_\infty$ of the archimedean covolume of the columns is at most the number of columns times $\mathcal A-m\Delta_D$ plus an error, where $\mathcal A$ is an explicit main term and $\Delta_D$ is, up to normalization, the prime sum $R_{q_0}(x)$.
+
+The same determinant is bounded below by an identity of Rallis type, which evaluates inner products of theta lifts through special values of $L$-functions of anticyclotomic twists. Three things have to be controlled. The local factors are again Taylor coefficients on the formal group, and one needs to know that the divisibility found in the upper bound is attained and not exceeded; we call this the lower witness. The projection away from unwanted Hecke eigenspaces introduces congruence modules, whose sizes are bounded by the method of Ribet and Taylor--Wiles--Kisin \cite{Ribet,TaylorWiles,Kisin} in terms of certain odd Selmer groups of $E_j$. Finally those Selmer groups are bounded using Stickelberger's theorem, which applies because $E_j$ is abelian over $\Q$ \cite{MazurWiles}. The result is a lower bound for $C_\infty$ of the shape $\dim V_T\cdot\mathcal A$ minus an error.
+
+Finally, the two bounds are compared. They have the same main term $\mathcal A$. This is the crux: the constant $\gamma-\Rea(L'/L)(1,\chi_{-d})$ produced by the Chowla--Selberg formula at the archimedean places is exactly the constant term of the prime sum produced at the finite places. After cancellation one is left with $m\Delta_D\le{}$error, and dividing by $m\ge\sqrt x$ gives \eqref{eq:overview-rat-onesided}.
+
+It is instructive to read this comparison as a single identity at the scale $y$. Applying \eqref{eq:overview-chebyshev} to the determinant $D_y$ and rewriting the sum over primes by the explicit formula gives, schematically,
+\[
+ \log C(y)+A(y)=(\text{main terms})-\sum_\varrho\frac{y^\varrho}{\varrho(1-\varrho)}+(\text{smaller terms}),
+\]
+where $\varrho$ runs over the relevant zeros. Here $C(y)\ge1$ is the cofactor, which can be described as the index of the lattice spanned by the chosen theta functions in the lattice of all functions of the same kind with integral Taylor coefficients, and $A(y)\ge0$ is the defect in Hadamard's inequality, the logarithm of the ratio between the product of the lengths of the columns and the true covolume. Once the main terms cancel, the left side is nonnegative and the identity is a one-sided bound of the kind Landau's argument requires. The analogy with Dirichlet's class number formula is close, and is perhaps the best way to remember the structure of the proof.
+\begin{center}
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}lll@{}}
+\toprule
+& class number formula & identity at scale $y$\\
+\midrule
+where & the single point $s=1$ & every scale $y$\\
+computable size & $2\pi/(w\sqrt{|d|})$ & the period of the curve, growth of theta functions\\
+positive integer & the class number $h$ & the cofactor $C(y)$\\
+positive by geometry & the regulator & the size defect $A(y)$\\
+conclusion & $L(1,\chi_{-d})\ne0$ & a one-sided bound, so no zeros off the line\\
+\bottomrule
+\end{tabular}
+\end{center}
+In both cases the proof uses only the inequality that a positive integer is at least $1$.
+
+\begin{remark}
+The analogy can be pushed further, although nothing in the proof depends on it. The Taylor coefficients of $\log\theta$ on $\C/\Z[i]$ are, up to elementary factors, the special values $L(\bar\psi^k,k)/\varpi^k$ of Hecke characters of $\Q(i)$ of weight $k$, and the coefficients of $\theta$ are polynomials in them. For such values the Bloch--Kato conjecture \cite{BlochKato} predicts a factorization into an order of a finite arithmetic group, local factors at the primes, and a torsion term. The Hurwitz numbers fit this pattern: their denominators match the torsion term, the forced powers of inert primes are local contributions caused by supersingular reduction, and what remains of the numerator plays the role of the arithmetic group. In this language the proof uses, for each weight up to the scale $y$, three facts about a special value: that it is an algebraic multiple of a power of the period, that its size is known, and that its prime factors obey a rule. It never evaluates an $L$-function inside the critical strip. The Riemann hypothesis comes out of how infinitely many special values, each at its own integer point, fit together as the weight grows.
+\end{remark}
+
+\subsection{What changes over a totally real field}\label{sec:overview-passage}
+
+Let $k$ be totally real of degree $n$ and discriminant $D_k$. The automorphic machinery of \cite{AlpogeGRH} carries over to $k$ unchanged, as explained in Section~\ref{sec:intro-new}; the difficulty lies in the arithmetic. If one simply replaces $\Q(\sqrt{-d})$ by the compositum $k\cdot\Q(\sqrt{-d})$, three things go wrong as soon as $n\ge2$.
+
+First, primes can no longer be sorted. The quadratic character of $k\cdot\Q(\sqrt{-d})$ over $k$ is $\chi_{-d}\circ\N_{k/\Q}$. A prime $\frakq$ of $k$ of even residue degree has square norm, so the character is $+1$ at $\frakq$ even when the rational prime below is inert in $\Q(\sqrt{-d})$. The dichotomy between inert and split primes, on which the formal-group gain depends, is lost.
+
+Second, the main terms no longer match. A CM elliptic curve has a period governed by $(L'/L)(1,\chi_{-d})$, a quantity attached to $\Q$. The prime sum over $k$ has a constant term governed by the quadratic $L$-function of $k$. Unless the CM field and its abelian variety are intrinsic to $k$, the main term $\mathcal A$ does not cancel.
+
+Third, the fields are no longer abelian. A CM extension of $k$ is in general not Galois over $\Q$. Automorphisms of $\C$ then move it through $2^n$ distinct CM types, and Stickelberger's theorem does not apply to its cyclotomic tower.
+
+We now describe how these difficulties are overcome, in the order in which the constructions appear in Sections~\ref{sec:inputs} and~\ref{sec:reduction}.
+
+The first step is to replace the compositum by a CM field intrinsic to $k$. Fix a real place $\varsigma_0$ of $k$ and a modulus $q_0$ divisible by $18480$, by the primes ramified in $k$, and by the conductor of the maximal abelian subfield $k^{\mathrm{ab}}$ of $k$. We choose a totally positive $\delta\in\OO_k$ generating a prime ideal of prime norm $d$, with
+\[
+ 2(\delta+1)\in q_0\OO_k,\qquad q_0\nmid d+1,
+\]
+and put $F=k(\sqrt{-\delta})$. Its quadratic character $\eta=\eta_{F/k}$ is a genuine character of $k$ of conductor $(\delta)$, and it sorts the primes of $k$ into inert and split. The congruence makes every prime of $k$ above $q_0$ split in $F$, so the CM field does not interfere with the cyclotomic tower $E_j=F(\zeta_{q_1(j)})$, and the second condition ensures that no power of $d$ is $-1$ modulo $q_0$. The fields $E_j$ replace $\Q(\sqrt{-d},\zeta_{q_1})$.
+
+Next, $\delta$ and the primes at which the level structures sit have to be chosen. Over $\Q$ these choices used zero-density estimates for Dirichlet $L$-functions and the classical zero-free region. Over $k$ we use two tools. A power-saving count, proved by theta reflection and a second moment of quadratic symbols, bounds the number of admissible $\delta$ of norm up to $X$ for which some twist $\mathcal L_k(s,(\psi\circ\N_{k/\Q})\eta)$ vanishes in a fixed box to the right of $1/2$ (Lemma~\ref{lem:aux-twist-count}). The half-plane of Cureton and Thorner \cite{CuretonThorner} does the rest: it bounds the tails of the prime sums by a power, $|R(x_1)|\le x_1^{-1/33}$, and applied to the Galois closure of $F$ it supplies the split primes $p_0,p_1,N$ at which the level structures are placed (Lemma~\ref{lem:admissible-choice}).
+
+The bookkeeping at the infinite places also changes. The infinite places of $E_j$ are now indexed by pairs: a real place of $k$, which we call the row, and a cyclotomic coordinate modulo $q_1$. Both $\Phi_a$ and $\Phi_b$ are placed in the single row $\varsigma_0$. At a prime $p$ the Frobenius permutes rows as well as coordinates, and a place of $\Phi_a$ returns to the row $\varsigma_0$ at step $r$ exactly when the residue degree of the relevant prime $v\mid p$ of $k$ divides $r$. Summing the gains over all $v$ and $r$ reproduces the prime-power sum over $k$ twisted by $\eta$, which is what the outer analytic argument needs. One new phenomenon appears: two places of $\Phi_a$ can meet under Frobenius at an inert prime when the order of $-p^{f_v}$ modulo $q_0$ is odd. The missing gain is recovered by commuting a scaled Hecke operator through the chain, at a cost bounded in Lemma~\ref{lem:source-index}. Since local valuations now depend on the place of the coefficient field, all heights and indices are expressed through the averages
+\[
+ \langle a\rangle_\infty=\frac1{[K:\Q]}\sum_{\sigma:K\hookrightarrow\C}a_\sigma,\qquad
+ \langle h\rangle_p=\frac1{[K:\Q]}\sum_{w\mid p}e_wf_wh_w,
+\]
+which are stable under extension of $K$ and satisfy the product formula.
+
+The geometric object changes as well. The CM elliptic curve is replaced by an abelian variety of dimension $n$ with complex multiplication by $\OO_F$, and at stage $j$ by the induced abelian scheme with multiplication by $\OO_{E_j}$, carrying a symmetric line bundle with a cubical structure and a primitive global section $S_j$. That such theta sections exist and can be controlled exactly is where the hypothesis that $k$ is totally real is used at the deepest level: $F$ is then a CM field, and positive definite forms compatible with $\OO_F$ exist (Section~\ref{subsec:scope-limits} explains why this fails for other fields). The theorem of the cube and Mumford's theory of the theta group \cite{MumfordTheta} show that the normalized values of $S_j$ at torsion points are integral, and include a unit at every finite place (Lemma~\ref{lem:primitive-readings}).
+
+A single scalar period no longer normalizes all directions at once, because the element $\sqrt{-\delta}$ has different absolute values at different real places of $k$. Differentiation in the direction of an infinite place $\tau$ is therefore scaled by its own factor $s_{j,\tau}$, and what must be computed is the mean of $\log|s_{\sigma,\tau}|^2$ over the conjugates $\sigma$, for each $\tau$ separately. This is the height of a line, the $\tau$-eigenline of the cotangent space, in the sense of Yuan and Zhang. Here the special shape of $\delta$ is decisive. Because $(\delta)$ is a prime of degree one, unramified in the normal closure of $k$, the conjugates of $\delta$ are independent modulo squares, and the Galois group of the normal closure of $F$ permutes transitively all $n2^n$ pairs consisting of a CM type of $F$ and a place in it. All the lines have the same height, and the averaged Colmez formula (Theorem~\ref{thm:lit-colmez}) with the decomposition of Proposition~\ref{prop:lit-decomposition} determines it. The result is Lemma~\ref{lem:individual-height}:
+\[
+ \bigl\langle\log|s_{\sigma,\tau}|^2\bigr\rangle_\infty=-\log\Omega_j,\qquad
+ \Omega_j=\frac{2\pi}{\rd(E_j)}\exp\Bigl(\gamma-\frac1n\,\frac{L_k'}{L_k}(1,\eta)\Bigr),
+\]
+where $\rd$ denotes the root discriminant. This is the analogue of the Chowla--Selberg formula. The constant on the right is precisely the one that appears in the prime sum over $k$, and the main term $\mathcal A$ cancels as before.
+
+A second height enters, of a different nature. The size of the section $S_j$ itself is controlled by the formula of Bost and Moret-Bailly \cite{Bost,MoretBailly,Pazuki} for the degree of the line of theta sections, which bounds the conjugates of the vacuum vector uniformly in the stage.
+
+At the finite places, Lemma~\ref{lem:marked-clearer} gives a denominator for jets which is independent of the stage, and the rest of Section~\ref{sec:inputs} computes the divisibility of jets place by place: at unramified primes through the Frobenius structure of the formal group, at the prime $d$ through its tame ramification, and at the primes dividing $q_1D_k$ through an explicit description of the formal exponential. Proposition~\ref{prop:lower-coefficient} shows that the resulting bounds are attained.
+
+The failure of $F$ to be Galois over $\Q$ affects the upper bound through the conjugates of the columns. For an automorphism $\sigma$ of $\C$ the conjugate CM type $\sigma\Phi_j$ is in general neither $\Phi_j$ nor its complex conjugate, so the Galois conjugates of the columns live on different abelian varieties. Lemma~\ref{lem:algebraic-germ} identifies the conjugate of a Taylor coefficient of a translated theta section with a Taylor coefficient on the conjugate variety, by the main theorem of complex multiplication \cite{ShimuraTaniyama,MilneFundamentalCM}. The automorphisms $\sigma$ and $c\sigma c$ lead to two presentations of the same conjugate variety, and the conjugate of the Gram determinant is bounded by a Cauchy--Schwarz inequality between them. Only a one-sided bound results, and only a one-sided bound is needed.
+
+It affects the lower bound through the odd Selmer groups. Since $E_j$ is not abelian over $\Q$, Stickelberger's theorem is unavailable. But each layer $E_j(\mu_{\ell^b})$ is an abelian CM extension of the totally real field $E_j^+$, which is the setting of the Brumer--Stark conjecture. Proposition~\ref{prop:odd-length} bounds the odd Selmer groups by combining the theorems of Dasgupta--Kakde and Dasgupta--Kakde--Silliman--Wang (Theorems~\ref{thm:lit-dk} and~\ref{thm:lit-dksw-fitting}), which give annihilation by the Stickelberger element at $s=0$, with the congruences of Deligne and Ribet \cite{DeligneRibet}, which move the statement to the twists at negative integers. The latter hold at every prime, including~$2$, by the method of Shintani and Cassou-Nogu\`es \cite{Shintani,CassouNogues}.
+
+\subsection{Scales and the error budget}\label{sec:overview-scales}
+
+We end the overview by showing how the error terms are balanced. Table~\ref{tab:scales} lists the parameters of an admissible datum at a large integer $x$. The parameter $P=(\varsigma_0,q_0,\delta)$ is fixed, implicit constants may depend on it, and $W=\exp\bigl(\sqrt{100q_0d+2}\,\sqrt{\log x\log\log x}\bigr)$.
+
+\begin{table}[htbp]
+\centering
+\caption{Parameters of an admissible datum at length $x$.}
+\label{tab:scales}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Symbol & Role & Size \\
+\midrule
+$m$ & number of theta lifts, a power of $2$ & $\sqrt x\le m\le2\sqrt x$ \\
+$R,\ k_D,\ t$ & target rank, source rank, step & $x^5\le R\le3x^5$,\ \ $k_D=R+1-m$,\ \ $t=5R$ \\
+$j$ & stage of the tower, $2^j=m^{22}$ & $\log x\le j\le32\log x$ \\
+$A=q_1/q_0$ & number of places in $\Phi_a$ & $3^{\lfloor\log_3j\rfloor+5}2^j$ \\
+$f=|\Phi_j|$ & number of infinite places of $E_j$ & $nAh_{q_0}$,\ \ $h_{q_0}=[k(\zeta_{q_0}):k]$ \\
+$x_1$ & second cutoff for the prime sums & $\lfloor\e^W\rfloor\ge x^{10^6}$ \\
+$b,\ L=\log b$ & weight on $\Phi_b$, with $|\Phi_b|\ge A/L$ & $W^6\le L\le W^6+1$ \\
+$a$ & order of differentiation on $\Phi_a$ & $a=xb$; other weights $a/x_1$ \\
+$p_0,\ p_1,\ M$ & split primes of the principal level & $10L\le\log p_i\le11L$,\ \ $M=p_0p_1$ \\
+$N$ & split prime of the terminal level & $\log N\le30mL$ \\
+$U_D,\ V_D$ & units of error per dimension of $V_T$ & $U_D=faL^3$,\ \ $V_D=faL^4$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Write $d_T=\dim V_T$. The columns selected in Section~\ref{sec:reduction} number $r'\ge(1-4/b^2)d_T$. Proposition~\ref{prop:det-comparison} proves
+\[
+ C_\infty\le r'(\mathcal A-m\Delta_D+V_D),\qquad
+ 2I_{\mathrm{fin}}\le d_TU_D,\qquad
+ d_T(\mathcal A-3V_D)\le C_\infty+2I_{\mathrm{fin}},
+\]
+where $I_{\mathrm{fin}}$ is the index of the integral source lattice (Lemma~\ref{lem:source-index}) and the last inequality is the lower bound (Lemma~\ref{lem:chain-height}). Eliminating $C_\infty$ gives $m\Delta_D\le faL^5$. The quantity $\Delta_D$ is the total gain at the finite places, and an identity proved in Section~\ref{sec:reduction} (equation \eqref{eq:rem-id}) writes it in terms of prime sums:
+\[
+ \Delta_D=a\Bigl\{\frac{|\Phi_b|}n\bigl(R_{q_0}(x)-R_{q_0}(x_1)\bigr)+A\,R_0(x_1)\Bigr\},
+\]
+where $R_0$ is a second prime sum, comparing the primes of $k$ with those of $\Q$. Both tails at $x_1$ are at most $x^{-2}$ in absolute value, and $|\Phi_b|\ge A/L$. Dividing by $m\ge\sqrt x$ we obtain
+\[
+ R_{q_0}(x)\le C_P\,\exp\Bigl(36\sqrt{100q_0d+2}\,\sqrt{\log x\log\log x}\Bigr)\,x^{-1/2},
+\]
+which is \eqref{eq:overview-rat-onesided} over $k$ (Proposition~\ref{prop:one-sided}).

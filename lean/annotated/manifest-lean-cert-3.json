@@ -1,0 +1,20 @@
+[
+  {
+    "path": "lean/New/Reduction/EndpointInputs.lean",
+    "original_lines": 534,
+    "annotated_lines": 476,
+    "summary": "归约链末端的条件端点装配：唯一选定端点 main_of_thetaModel_cubicalSections 经 main_of_brumerStark 把 ERH.main 归结为五个输入（三个已无条件、两个为文献输入），并给出共尾模数版与 k = ℚ 无条件实例。"
+  },
+  {
+    "path": "lean/New/Reduction/MainInequality.lean",
+    "original_lines": 409,
+    "annotated_lines": 401,
+    "summary": "主不等式：由定理 A（跨度大小/指数）、定理 B（形式数量）与定理 C（长行列式下界）比较协体积两侧，得到 m rem ≤ f a log⁵ b，是论文 §5.6 prop:det-comparison 的形式化对应。"
+  },
+  {
+    "path": "lean/New/Targets.lean",
+    "original_lines": 409,
+    "annotated_lines": 299,
+    "summary": "内部 Roadmap §10 的命名目标 Prop（Target1/2/3/5 及辅助定义）：把证明链中尚未无条件证明的算术输入显式化，当前 Target1/3/5 已无条件证明、Target2 归约到 IntegralBrumerStarkInput。"
+  }
+]

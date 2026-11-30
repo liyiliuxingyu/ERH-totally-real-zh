@@ -1,0 +1,858 @@
+\section{Theta sections, marked derivatives and odd classes}\label{sec:inputs}
+
+This section constructs the arithmetic and geometric objects attached
+to $k$ and proves the local estimates on which the comparison of
+Section~\ref{sec:reduction} rests. As explained in
+Section~\ref{sec:overview-passage}, we fix a CM extension
+$F=k(\sqrt{-\delta})$ and a cyclotomic tower $E_j$ above it, and we
+realize the theta kernel on CM abelian varieties with multiplication
+by the rings of integers of the $E_j$. We first construct the theta
+line and a primitive section whose torsion values are integral, and
+we determine its archimedean size. We then compute the heights of the
+marked derivatives, which supply the archimedean main term, and show
+that Galois conjugation transports marked Taylor coefficients from
+one CM type to another. The remaining subsections treat the finite
+places: three local facts about the formal groups of the CM abelian
+schemes, a denominator for jets independent of the stage and the
+divisibility of jets place by place, the bound for the odd Selmer
+groups, and a coefficient showing that the finite bounds are attained.
+
+We begin by fixing the data. Let $n=[k:\mathbb Q]$, let $D_k$ denote the absolute discriminant of $k$,
+and let $f_{\rm ab}$ be the conductor of the maximal abelian subfield
+$k^{\rm ab}$ of $k$. A parameter $P$ consists of a real place of $k$,
+an integer $q_0>0$ divisible by $18480\,\operatorname{rad}(D_k) f_{\rm ab}$,
+and a totally positive $\delta\in\mathcal O_k$ for which
+\begin{equation}\label{eq:radicand}
+ d=N((\delta))\text{ is prime},\qquad
+ 2(\delta+1)\in q_0\mathcal O_k,\qquad q_0\nmid d+1 .
+\end{equation}
+The last condition is tested in $\mathbb Z$. If $p\mid q_0$,
+then $\delta\equiv-1$ at every prime above $p$; this holds also above two,
+since $16\mid q_0$. Thus $d$ is coprime to $q_0D_k$, and is
+unramified in the normal closure of $k$.
+
+Put $F=k(\sqrt{-\delta})$ and let $\eta$ be the quadratic ray
+character of $F/k$. The field at stage $j\ge0$ is
+$E_j=F(\zeta_{q_1})$, where
+\[
+ q_1=q_1(j)=q_0\,3^{\lfloor\log_3 j\rfloor+5}\,2^j
+ \quad(j\ge1),\qquad q_1(0)=3^5 q_0 .
+\]
+Let $\Phi_j$ consist of one embedding $\tau$ at each complex place of $E_j$,
+the choice being characterized by $\Im\tau(\sqrt{-\delta})>0$. A source profile
+$S_P$ gives a nonzero complex scalar $s_{j,\tau}$ for each $j$ and
+$\tau\in\Phi_j$. In analytic coordinates $y_\tau$ the marked
+differentiation is $s_{j,\tau}\partial/\partial y_\tau$. A single family
+$S=(S_P)_P$ of source profiles occurs on both sides of the determinant estimate.
+
+For a coefficient field $K\subset\mathbb C$, we use the averages
+\[
+ \langle a\rangle_\infty=\frac1{[K:\mathbb Q]}
+       \sum_{\sigma:K\hookrightarrow\mathbb C}a_\sigma,\qquad
+ \langle h\rangle_p=\frac1{[K:\mathbb Q]}
+       \sum_{w\mid p}e_w f_w h_w .
+\]
+The $p$-adic absolute value is the one extending $|p|_p=p^{-1}$. Both averages
+are unchanged when $K$ is replaced by a finite extension and the
+function on places is pulled back. This convention permits us to compare a finite
+jet valuation with the logarithmic size of all complex conjugates.
+
+\subsection{The theta line and its integral readings}\label{subsec:theta-integral-readings}
+
+In this subsection we construct, at each stage, a principally polarized
+abelian variety with multiplication by the ring of integers of the stage
+field, together with a symmetric rigidified line on it, and we extend both
+to a model with good reduction. We then show that a suitable generator of
+the global sections of this line has integral torsion values, we compute
+its size at the infinite places, and we prove that its undifferentiated
+readings become algebraic after multiplication by a single scalar.
+
+Fix a stage and abbreviate $E_j,\Phi_j$ by $E,\Phi$. Put $g=|\Phi|$,
+$r=\sqrt{-\delta}$ and $u_0=-1/r$. We specify the period ideal explicitly,
+because its local generators also enter the torsion translations. Let
+$\epsilon=(1+r)/2$ and put
+\[
+ \mathfrak C=\mathfrak D_{E/F}\mathfrak D_{k/\mathbb Q}\mathcal O_E,
+ \qquad
+ I=\prod_{\substack{w\mid\mathfrak C\\ \epsilon\in w}}
+               w^{-\operatorname{ord}_w\mathfrak C}.
+\]
+Every $w$ in this product lies above a prime dividing $q_1D_k$.
+At such a prime the element $\epsilon\bar\epsilon=(1+\delta)/4$ vanishes in the
+residue field; in residue characteristic two this holds by
+$8\mid1+\delta$. As $\epsilon+\bar\epsilon=1$, precisely one member
+of each pair $w,\bar w$ contains $\epsilon$. Thus
+$I\bar I=\mathfrak C^{-1}$. The relative different of $F/k$ is
+$(r)$, by the quadratic discriminant formula and dyadic splitting.
+Transitivity of the different then gives
+\[
+ (u_0)I\bar I=\mathfrak D_{E/\mathbb Q}^{-1}.
+\]
+In particular the pairing
+$(x,y)\mapsto\operatorname{Tr}_{E/\mathbb Q}(u_0x\bar y)$
+is perfect on $I$. In finite adelic coordinates its lattice is
+$\alpha\widehat{\mathcal O}_E$, where $\alpha$ has the ideal orders
+specified above.
+The choice of $\Phi$ makes the corresponding Hermitian form positive.
+Thus $A=\mathbb C^\Phi/\Phi(I)$ has a principal polarization with
+Rosati involution $a\mapsto\bar a$ on $\mathcal O_E$.
+
+On $A$ we take the
+symmetric rigidified line $\mathscr L$ with the norm-form
+semicharacter
+\[
+ \lambda\longmapsto
+  (-1)^{\operatorname{Tr}_{E/\mathbb Q}(\lambda\bar\lambda)/2}
+ \qquad(\lambda\in I).
+\]
+To see the sign explicitly, write $q(\lambda)$ for the exponent.
+Since $\epsilon+\bar\epsilon=1$, this exponent equals
+$\operatorname{Tr}_{E/\mathbb Q}(\epsilon\lambda\bar\lambda)$,
+which is an integer by trace duality and the integrality of $u_0^{-1}$.
+The polar form of $q$ is $\operatorname{Tr}_{E/\mathbb Q}(\lambda\bar\mu)$.
+This polar form is congruent modulo two to the alternating form above, since
+$(u_0^{-1}-1)/2=-\epsilon$ is integral. In particular, for every
+$a\in\mathcal O_E$ with $a\bar a=N\in\mathbb Z_{>0}$ both the
+Hermitian form and $q$ scale by $N$ under multiplication by $a$.
+The Appell--Humbert multiplier gives the rigidified identity
+$[a]^*\mathscr L\simeq\mathscr L^N$, including its sign at two.
+
+The CM torus and the rigidified line descend
+to a number field. The theorem on potential good reduction of CM abelian
+varieties applies at each finite place
+\cite[Propositions~7.9 and~7.12]{MilneCM}. A single extension giving
+good reduction everywhere is obtained by adjoining the $12$-torsion. Indeed,
+the finite inertia
+image on $T_3 A$ at places away from $3$, and on $T_2 A$ at places
+above $3$, then lies in a torsion-free principal congruence subgroup,
+and good reduction follows from the Néron--Ogg--Shafarevich criterion
+\cite[Theorem~1, p.~493]{SerreTate}. The line extends to
+the good model by taking the closure of a divisor and rigidifying along zero.
+An ambiguity supported on fibers is pulled back from the base, and
+is removed by that rigidification. The multiplication and cube
+identities therefore extend with their specified trivializations.
+
+The next lemma produces the primitive section $S_j$ used throughout
+the paper and records its readings.
+
+\begin{lemma}\label{lem:primitive-readings}
+After a finite extension of the coefficient field there is a generator
+$S_j$ of the line of global sections of $\mathscr L$ whose cubically
+normalized torsion values are integral at every finite place. At each
+finite place at least one value on $A[2]\cup A[3]$ is a unit. If the
+rank-one Weil vacuum has analytic scalar $c_j$ for this section, the
+scalar for its external product on $h$ copies is $c_j^h$.
+\end{lemma}
+
+\begin{proof}
+We first produce the generator, then prove the integrality of its torsion
+values, then find a unit value at each finite place, and finally treat the
+analytic scalar.
+
+\emph{The generator.}
+The ample line of a principal polarization has one section on each
+geometric fiber and vanishing higher cohomology. Base change therefore gives an
+invertible module of sections. To trivialize an ideal $\mathfrak a$
+representing this module, we write $\mathfrak a^h=(a)$ and adjoin an $h$th root of
+$a$. Equality of valuations shows that the root generates the
+extended ideal. A generator $S_j$ has nonzero reduction on every fiber.
+
+\emph{Integrality.}
+For a point $T$ of order $N$, we evaluate the rigidified isomorphism
+$[N]^*\mathscr L\simeq\mathscr L^{N^2}$ at $T$. The $N^2$th power of
+the normalized reading is the integral fiber value of $S_j(T)^{N^2}$
+up to the norm-form sign. This proves integrality, also at places above
+$N$.
+
+\emph{A unit value.}
+To find a unit value in residue characteristic $p$, take $n_0=2$
+if $p$ is odd and $n_0=3$ otherwise. The nonzero section
+$\overline S_j^{\,n_0}$ spans $H^0(\mathscr L^{n_0})$ under the action
+of the theta group, by Mumford's irreducibility theorem
+\cite[\S1, Theorem~2]{MumfordTheta}. This power of the line is
+globally generated, so some translate of $\overline S_j^{\,n_0}$ is
+nonzero at the origin. Its translation point lifts through the
+finite étale $n_0$-torsion, and this gives a unit reading.
+
+\emph{The analytic scalar.}
+The
+Appell--Humbert transformation law identifies $S_j$ with a scalar
+multiple of the standard vacuum. Rational translations on the torus
+give its finite adelic readings, including the phases of the
+semicharacter. Tensoring the section then proves the last assertion.
+\end{proof}
+
+We next determine the size of the generator $S_j$ at the infinite places.
+After a finite extension we choose the cubical Moret--Bailly model
+\cite[Theorem~3.4(i), (iv)]{Pazuki}. Its rigidification identifies
+its line with the extension just constructed. We give the section line
+the metric $\|S\|_2^2=\int_{A(\mathbb C)}\|S(z)\|_{\rm cub}^2\,d\mu(z)$,
+where $\mu$ is the Haar probability measure, and we use the
+Faltings metric with squared norm
+$(2\pi)^{-g}\int|\omega\wedge\bar\omega|$.
+The finite index of the generator $S_j$ in the section line is one.
+The normalized Arakelov degree of the section line is therefore
+$-\langle\log\|S_j^\sigma\|_2\rangle_\infty$. Bost's slope formula
+for this metrized direct image, whose rank is $\chi(\mathscr L)=1$, gives
+\begin{equation}\label{eq:section-slope}
+ \big\langle\log\|S_j^\sigma\|_2\big\rangle_\infty
+       =\tfrac12 h_{\mathrm F}(A)+\tfrac g4\log(2\pi)
+ \qquad\text{\cite[Theorem~3.4(v)]{Pazuki}} .
+\end{equation}
+This is also the normalization of the analytic scalar, for the following
+reason. The absolute
+square of the adelic vacuum descends through the compact finite period
+lattice, on which its multiplier is unitary. On the quotient by
+rational displacements the resulting measure on $\mathbb C^\Phi/\Phi(I)$
+is the Haar probability measure. The Weil inner product of the vacuum with itself
+is one, so at each embedding the scalar representing the section there
+has absolute value $\|S_j^\sigma\|_2$.
+
+When a simultaneous bound at every embedding is needed, we may choose
+the generator so that every logarithmic norm lies within one of this mean. Indeed,
+the desired corrections have weighted sum zero on the infinite places.
+Dirichlet's unit theorem approximates $N$ times their vector by the
+logarithm of a unit, with a bounded error independent of $N$. Multiplying
+the generator by an $N$th root of that unit, after a finite extension,
+divides the error
+by $N$ and preserves every finite valuation. We fix the generator
+before taking any translate, jet or tensor power.
+
+We now show that the undifferentiated readings are algebraic
+after multiplication by a single scalar. Fix one stage and let \(f\) be its rank-one vacuum function. We show that
+there is a
+single \(a\in\mathbb C^\times\) for which
+\[
+                  a(T_u f)(0)\in\overline{\mathbb Q}
+       \qquad (u\in\Lambda\otimes_{\mathbb Z}\mathbb Q).
+\]
+Here \(\Lambda\) is the real image of the stage ideal lattice and \(T_u\)
+is its Fock translation. The argument has three parts: we descend the
+torus, its line and a section to \(\overline{\mathbb Q}\); we show that
+each rational translation is, up to an algebraic scalar, defined over
+\(\overline{\mathbb Q}\); and we then read off the value at zero.
+
+Put \(A=V/\Lambda\) and let \(L\)
+be the line defined by the signed Appell--Humbert multiplier. The positive
+integral Riemann form makes \(A\) projective. Multiplication on the
+fractional ideal gives \(E\subset\operatorname{End}^0(A)\), where
+\([E:\mathbb Q]=2\dim A\). Thus \(A\) has a model over
+\(K=\overline{\mathbb Q}\) \cite[Proposition~7.9]{MilneCM}.
+The semicharacter is sign-valued on \(\Lambda\), so \([-1]^*L\simeq L\).
+The fixed locus of \([-1]^*\) on the Picard scheme of this model is
+locally of finite type and zero-dimensional. Indeed, any two fixed
+classes on one geometric component differ by a point of \(A^\vee[2]\),
+since \([-1]^*\) acts by inversion on \(A^\vee=\operatorname{Pic}^0(A)\).
+The complex points of this fixed locus therefore come from \(K\), and
+among them is the class of
+\(L\). We use the origin to rigidify a representative over \(K\).
+The space of sections has dimension one, by unimodularity of the lattice.
+We choose a generator \(s\) over \(K\) and a \(K\)-basis \(e\) of \(L_0\).
+
+Suppose that \(Nu\in\Lambda\) with \(N>0\), and put \(m=2N\). Translation by \(u\) on
+\(L^m\) has an analytic lift \(U\) given by the Fock translation for
+the form multiplied by \(m\). The commutator of \(U\) with translation by a
+period \(\ell\) is \(\exp(2\pi i m E_{\mathrm R}(\ell,u))=1\), where
+\(E_{\mathrm R}\) is the integral Riemann form. Hence the lift descends
+to \(A\). The composition law and \(E_{\mathrm R}(u,u)=0\) give
+\(U^N=\chi(Nu)^m=1\), where \(\chi\) is the semicharacter.
+The point of \(A[N]\) represented by \(u\) is \(K\)-rational. GAGA
+\cite[\S12, Theorem~2]{SerreGAGA} and field extension for global
+sections show that the line isomorphism defining \(U\) is a scalar
+multiple of an isomorphism \(U_0\) over \(K\). Indeed, the space of
+homomorphisms becomes one-dimensional over \(\mathbb C\), generated
+by \(U\). Writing \(U=bU_0\), we have \(b^NU_0^N=1\) with
+\(U_0^N\in K^\times\). Thus \(b\in K\).
+
+In the Appell--Humbert frame on \(V\), write \(s=df\) and write
+\(e=e_0\) in the frame at zero, with \(d,e_0\in\mathbb C^\times\).
+The value of \(U(s^m)\) at zero in the basis \(e^{\otimes m}\) is
+\(((d/e_0)(T_u f)(0))^m\), by the power law for Fock translation.
+This value belongs to \(K\), which gives the assertion with \(a=d/e_0\) for every
+\(u\). This choice also works when \(f(0)=0\).
+
+Applying the one-stage propagation theorem to these algebraic
+readings gives a scaling at every stage for which all readings are
+integral and at least one at each finite place is a unit.%
+\footnote{See \nolinkurl{VacuumFromOneStage.lean}, lines 95 and 169,
+in the formal source \nolinkurl{grh/src/New/Derivatives/Vacuum}
+at revision \texttt{79dc3cfd5ebb}. The first result propagates an
+integral stage, and the second obtains that stage from algebraicity.}
+All conjugates of the scaled readings satisfy the common bound
+\(\exp(Cq_1^2)\). Comparing the differentiated
+readings still requires the marked tangent scales.
+
+\subsection{Heights of the marked derivatives}
+
+In this subsection we normalize the derivative in each marked direction
+by a primitive integral tangent vector, and we compute the mean over
+the conjugates of the logarithm of its length
+(Lemma~\ref{lem:individual-height}). Lemma~\ref{lem:marked-isogeny}
+shows that this mean is unchanged by an isogeny, and
+Lemma~\ref{lem:algebraic-germ} describes the conjugates of the Taylor
+coefficients taken along these vectors. The last part of the
+subsection applies these results to the conjugates of the columns.
+
+We work over a field of definition containing all embeddings of $E$,
+and we let $\omega_A$ be the cotangent module along zero. For
+$\tau\in\Phi$ put
+\[
+ W_\tau=
+ \left(\omega_A/\sum_{a\in\mathcal O_E}(a-\tau(a))\omega_A
+ \right)_{\rm torsion\text{-}free}.
+\]
+At a finite place of the field of definition, write $R$ for its
+completed valuation ring. On the good model with full
+$\mathcal O_E$-action, the module $H^1_{\rm dR}$ is free of rank one
+over $R\otimes_{\mathbb Z}\mathcal O_E$ \cite[Lemma~II.1.2]{Colmez}.
+We split this algebra according to the places $v$ of $E$ and the
+embeddings of their maximal unramified subfields. On one factor, take
+a uniformizer $a$ of $E_v$ and let $B$ be the set of marked embeddings
+in that factor. The Hodge filtration gives the cotangent module
+$R[T]/\prod_{\phi\in B}(T-\phi(a))$
+\cite[Lemma~2.4 and Corollary~2.5]{YuanZhang}.
+For $\tau\in B$, evaluation at $T=\tau(a)$ gives $W_\tau\otimes R=R$,
+and this holds also at a wildly ramified prime. The dual of this
+module consists precisely of the integral tangent vectors $D$ with
+$aD=\tau(a)D$. As above, we pass to a finite extension over which
+these finitely many lines become principal. A generator $D_\tau$ of
+the dual is primitive in the full tangent module, since it pairs to
+$1$ with a lift of a generator of $W_\tau$.
+
+For the polarized Hermitian metric, we write
+$D_\tau=s_\tau\partial_{y_\tau}$ in orthonormal Fock coordinates. At a
+conjugate embedding $\sigma$, we write $s_{\sigma,\tau}$ for the
+coordinate of the transported algebraic vector on the conjugate torus.
+We fix these primitive generators for every parameter and every stage.
+Their coordinates give the profile $S_P=(s_{j,\tau})$ used below. In
+particular, the upper and lower jets use the same tangent vectors
+before either level element is inserted.
+
+There is a finite-index test for this normalization on a prescribed
+chart. Write $\Lambda=\operatorname{Lie}(A)(\mathcal O_L)$ over a
+splitting field of definition $L$, and let $\Lambda_{\rm eig}$ be the
+sum of its intersections with the individual generic eigenlines.
+Suppose that the chart sends its scaled coordinate axes to
+$L$-rational nonzero vectors $w_\tau\in\Lambda$ on those lines. At a
+finite place $v$, write $w_\tau=a_{v,\tau}D_{v,\tau}$ for a generator
+$D_{v,\tau}$ of the local intersection. Multiplicativity of indices
+gives
+\[
+ \log[\Lambda:\textstyle\sum_\tau\mathcal O_L w_\tau]
+ -\log[\Lambda:\Lambda_{\rm eig}]
+ =\sum_{v,\tau}\operatorname{ord}_v(a_{v,\tau})\log N v .
+\]
+Indeed, the intermediate quotient is locally the direct sum of the
+modules $\mathcal O_{L,v}/(a_{v,\tau})$. Every summand on the right is
+nonnegative. Therefore the prescribed chart has the primitive index
+precisely when each of these local scalars is a unit.
+
+\begin{lemma}\label{lem:marked-isogeny}
+Let $f:A_1\to A_2$ be an $\mathcal O_E$-linear isogeny of
+principally polarized CM abelian varieties of the same type, with
+good models over the ring of integers of a number field $L$.
+Suppose that the polarizations induce complex conjugation on $E$.
+For a mark $\tau:E\hookrightarrow L$, let $D_{i,\tau}$ generate
+the intersection of the integral Lie lattice with its $\tau$-line.
+Then, for the Hermitian metrics of the two polarizations,
+\[
+ \frac{1}{[L:\mathbb Q]}\sum_{\eta:L\hookrightarrow\mathbb C}
+       \log\|D_{1,\tau}^{\eta}\|^2
+ =
+ \frac{1}{[L:\mathbb Q]}\sum_{\eta:L\hookrightarrow\mathbb C}
+       \log\|D_{2,\tau}^{\eta}\|^2 .
+\]
+After one finite extension, the generators may be chosen for all the
+marks.
+\end{lemma}
+
+\begin{proof}
+We first show that the generators exist after a finite extension. We
+then determine the ideal generated by the scalar relating the two
+generators under the differential of the isogeny, and finally we
+compare the two metrics.
+
+The saturated eigenlines are invertible modules. For each associated
+fractional ideal $I$, choose $h$ with $I^h=(a)$ and adjoin an
+$h$th root of $a$. By equality of valuations, the extended ideal is
+principal. Extension of scalars preserves the intersections, because
+they are kernels of maps to the complementary generic eigenspaces and
+the extension of rings of integers is flat. We may use a normal
+field containing all these generators, since extending a field
+repeats each archimedean reading equally often.
+
+Identify the rational Betti spaces by $f$. Their integral lattices
+are projective of rank one over $\mathcal O_E$, so
+$f_*\Lambda_1=\mathfrak a\Lambda_2$ for an integral ideal
+$\mathfrak a$, and $\deg f=N\mathfrak a$. In this description the
+target is the Serre tensor $A_1\otimes_{\mathcal O_E}\mathfrak a^{-1}$
+and $f$ is induced by the inclusion of $\mathcal O_E$. The complex
+identification descends over a finite extension by rigidity of
+homomorphisms of abelian varieties, and it extends over the good
+models by the N\'eron mapping property. Write
+$df(D_{1,\tau})=u_\tau D_{2,\tau}$. Locally at a rational prime,
+choose a generator $a_p$ of $\mathfrak a\otimes\mathbb Z_p$.
+The tensor identification sends the inclusion to multiplication by
+$a_p$ on the Lie lattice. The two chosen vectors are primitive, so
+$(u_\tau)=\tau(\mathfrak a)\mathcal O_L$.
+
+Let $b=f^\dagger f$, where the adjoint is taken using the
+polarizations. It commutes with $E$ and hence belongs to $E$, since
+its rational Betti module has $E$-rank one. It is totally positive in
+$E^+$. At $\eta$ the pullback metric on the $\tau$-line is multiplied
+by $\eta(\tau(b))$. Thus the difference of the two logarithms in the
+statement is
+\[
+       2\log|\eta(u_\tau)|-\log\eta(\tau(b)).
+\]
+The mean of the first term is $2\log N\mathfrak a/[E:\mathbb Q]$.
+The principal polarizations give
+$N_{E/\mathbb Q}(b)=\deg(f^\dagger f)=(\deg f)^2$,
+so the second term has the same mean.
+\end{proof}
+
+We can now compute the height of each marked derivative separately.
+
+\begin{lemma}\label{lem:individual-height}
+For each $\tau$ separately,
+\begin{equation}\label{eq:marked-mean}
+ \big\langle\log|s_{\sigma,\tau}|^2\big\rangle_\infty
+ =-\log\Omega_j,\qquad
+ \Omega_j=\frac{2\pi}{\operatorname{rd}(E_j)}
+   \exp\!\left(\gamma-\frac1n\frac{L'_k}{L_k}(1,\eta)\right).
+\end{equation}
+Here $\operatorname{rd}$ denotes the root discriminant. Replacing
+$D_\tau$ by $\tau(\pi)D_\tau$ for $\pi\bar\pi=M$ adds $\log M$
+to the mean logarithm of the squared norm in \eqref{eq:marked-mean}.
+\end{lemma}
+
+\begin{proof}
+The proof has four parts. We show that conjugation does not change
+the mean attached to a marked line, and we deduce that all marked CM
+types of the bottom field have the same height. We then compute this
+common height from Theorem~\ref{thm:lit-colmez} and
+Proposition~\ref{prop:lit-decomposition}. Finally we pass up the tower
+by a Serre tensor product and identify the resulting degree with the
+mean in \eqref{eq:marked-mean}.
+
+We first explain the effect of conjugating a marked line. Suppose
+that an automorphism $\alpha$ of the coefficient field preserves
+the CM type and carries one label to another, after an automorphism
+of the stage field fixing $F$. The conjugate abelian variety and
+the variety with this twisted action have the same CM type.
+Identifying their rational Betti modules as $E$-lines identifies
+their complex structures, and clearing the denominators of the two
+lattices gives an $E$-linear isogeny over a finite extension.
+We apply Lemma~\ref{lem:marked-isogeny} with these labels.
+The archimedean readings on the conjugate model are permuted by
+$\eta\mapsto\eta\circ\alpha$, so the resulting equality is one
+between the means on the original two marks. At an induced stage
+the automorphisms over $F$ are transitive within each bottom row,
+and the type-preserving lifts of bottom permutations act transitively
+on the rows, as we now show.
+
+On the bottom field $F$ all marked CM types have the same height $H$.
+To see this, work in the normal closure of $k$. The degree-one
+prime $(\delta)$ lies over a rational prime which is unramified
+there. At a prime of that closure at most one conjugate $\tau(\delta)$
+has positive valuation, and its valuation is one. Indeed, the
+embeddings of $k$ inducing the given prime of $k$ are counted by its
+local degree, which is one. By the valuation test, the conjugate
+radicals are consequently independent square classes. The Galois
+action thus gives all sign changes on the types and is transitive on
+the underlying real places. Since the marked height is invariant
+under this action, the assertion follows.
+
+The marked height is defined using the paired line
+$W(A,\tau)\otimes W(A^t,\tau c)$ and the factor $1/2$ in its
+normalized degree. The principal polarization identifies the second
+factor with the first by Rosati adjunction. With $D_k=|\operatorname{disc} k|$ the norm of the relative
+discriminant of $F/k$ is $d$. The only ramification is tame at
+$(\delta)$, since $8\mid\delta+1$ gives dyadic splitting by Hensel's
+lemma. We apply Theorem~\ref{thm:lit-colmez} and
+Proposition~\ref{prop:lit-decomposition} to the CM extension $F/k$,
+so that $g=n$, $d_F$ there is $D_k$ and $d_{E/F}$ there is $d$.
+All CM types of $F$ have the same height $h_{\rm tot}$, being
+conjugate, and we obtain
+\[
+ h_{\rm tot}=nH-\tfrac14\log D_k
+    =-\tfrac12\frac{L'_k}{L_k}(0,\eta)-\tfrac14\log(D_k d).
+\]
+In Proposition~\ref{prop:lit-decomposition} each of the $n2^n$ pairs
+$(\Phi,\tau)$ contributes $H$. The completed quadratic $L$-function has
+factor $(D_k d)^{s/2}\Gamma_{\mathbb R}(s+1)^n$. Reflection at zero
+contributes $\tfrac12\log(D_k d)$ to $-\tfrac12(L'_k/L_k)(0,\eta)$.
+The resulting discriminant term in $nH$ is
+$\tfrac14\log(D_k^2d)$. Using
+$(\Gamma'_{\mathbb R}/\Gamma_{\mathbb R})(1)
++(\Gamma'_{\mathbb R}/\Gamma_{\mathbb R})(2)=-\gamma-\log(2\pi)$,
+we obtain
+\[
+ 2H=\log\frac{\operatorname{rd}(F)}{2\pi}-\gamma
+                 +\frac1n\frac{L'_k}{L_k}(1,\eta).
+\]
+
+To pass up the tower, let $I_F$ be the half ideal obtained by
+the same $\epsilon$-test for $\mathfrak D_{k/\mathbb Q}\mathcal O_F$,
+and put $J=I(I_F\mathcal O_E)^{-1}$. The bottom torus of period
+ideal $I_F$ is principally polarized by $u_0$. The Serre tensor
+product of this torus with $J$ has period ideal $I$, the induced
+type, and the polarization given by the relative trace. In particular
+$I_F\bar I_F=\mathfrak D_{k/\mathbb Q}^{-1}\mathcal O_F$.
+Dividing $I\bar I=\mathfrak C^{-1}$ by $(I_F\bar I_F)\mathcal O_E$ gives $J\bar J=\mathfrak D_{E/F}^{-1}$.
+Hence the trace dual of $J$ is $\mathfrak D_{E/F}^{-1}J^{-1}=\bar J$.
+Indeed, $\operatorname{Tr}_{E/F}(xJ)\subseteq\mathcal O_F$ is
+equivalent to $xJ\subseteq\mathfrak D_{E/F}^{-1}$, since $J$ is
+an $\mathcal O_E$-ideal.
+
+We realize the projective $\mathcal O_F$-module
+$J$ by an idempotent on a finite free module. The Serre tensor is the
+corresponding summand of a power of the bottom abelian scheme,
+and its cotangent module uses the dual idempotent. After a common good
+base change, the generic identification extends to the abelian models
+by the N\'eron mapping property. Taking the $\tau$-quotient is
+right exact and preserves this split summand. Its torsion-free
+line is consequently the bottom quotient at $\tau|_F$ tensored with
+$\tau(\bar J)$. The unnormalized relative
+trace gives each summand coefficient one in the Hermitian form, so
+the ideal carries its ordinary absolute-value metric.
+Its normalized degree is
+$-\log N_{E/\mathbb Q}(\bar J)/[E:\mathbb Q]
+ =\tfrac12\log(\operatorname{rd}(E)/\operatorname{rd}(F))$.
+It follows that the degree of the marked quotient at stage $j$ is
+$H+\tfrac12\log(\operatorname{rd}(E)/\operatorname{rd}(F))$.
+
+This normalized degree equals the mean log norm of its primitive
+dual generator. For a diagonal Hermitian coefficient $h_\tau$ the
+cotangent metric has $\|dz_\tau\|^2=(\pi h_\tau)^{-1}$, giving
+$y_\tau=\sqrt{\pi h_\tau}\,z_\tau$ and $\|D_\tau\|^2=|s_\tau|^2$.
+This proves \eqref{eq:marked-mean}. Finally, every conjugate of
+$\tau(\pi)$ has squared absolute value $M$, which gives the level
+correction.
+\end{proof}
+
+The next lemma shows that marked Taylor coefficients are algebraic
+and describes how Galois conjugation acts on them.
+
+\begin{lemma}\label{lem:algebraic-germ}
+Use Lie coordinates $Z_\tau$ associated with the primitive vectors
+$D_\tau$. For any finite family of torsion translates of the
+section, with the signed theta-group action, the coefficients of
+their Hermitian representatives belong to a number field. Here the
+representative is the germ in the Appell--Humbert frame on the Lie
+space, normalized by the rigidification at zero. At a conjugate
+embedding, we use the frame of the conjugate polarized torus and the
+transported vectors. For $Nu\in\Lambda$, the transported displacement
+is $4N$ times any lift of $\sigma(u/(4N)\bmod\Lambda)$ to that Lie
+space. With these choices, transport commutes with taking coefficients. The choice of the $D_\tau$
+is independent of the translate and the degree.
+\end{lemma}
+
+\begin{proof}
+The proof has two parts. In the first, a functional equation under a
+similitude shows that the germ of the frame has coefficients in a
+number field and that transport commutes with taking these
+coefficients. The second part treats the sign of a translation.
+
+Take a number field containing the algebraic data and the CM labels.
+Choose a rational local frame with rigidified value one, and write
+$f(Z)$ for its Hermitian representative. The characteristic-zero
+formal exponential in the algebraic Lie coordinates is defined over
+this field. For $a\bar a=N$, the rigidified similitude comparison
+proved above is the identity in the Hermitian coordinates. Thus
+$U_a(Z)=f(aZ)/f(Z)^N$ is the expansion of an algebraic unit, and
+$U_a(0)=1$.
+
+The same similitude works at every stage. Take
+$v=(1+r)/(1-r)\in F$, where $r=\sqrt{-\delta}$. Its norm is one.
+At every marked embedding $r$ has value $it$ with $t>0$, and
+$(1+it)/(1-it)$ lies on the open upper semicircle. Thus
+$\tau(v)\tau'(v)\ne1$ for every pair of marks, including a repeated
+mark. Take an integer $b_0>1$ clearing the denominators of $v$,
+and set $a=b_0v$, $N=b_0^2$. For a nonzero
+multi-index $\nu$ the formal logarithm gives
+\[
+ [Z^\nu]\log f=
+ \frac{[Z^\nu]\log U_a}
+      {\prod_{\tau\in\Phi}\tau(a)^{\nu_\tau}-b_0^2}.
+\]
+The product in the denominator has modulus $b_0^{|\nu|}$, and in
+degree two the choice of $v$ excludes equality. This determines the
+entire germ over the same field.
+
+On the conjugate torus the transported Rosati involution
+still gives $H^\sigma(az,aw)=N H^\sigma(z,w)$. We transport the
+rigidified isomorphism $[a]^*\mathscr L\simeq\mathscr L^N$.
+Uniqueness of Appell--Humbert data identifies the two semicharacters
+on the conjugate lattice as well. Thus, by rigidification, the
+identity of the two Hermitian frames is the transported isomorphism.
+Its functional equation has algebraic unit $U_a^\sigma$ and the
+conjugate of each nonzero denominator above. This proves coefficient
+transport in every degree. An algebraic
+section of $\mathscr L^d$ is its local algebraic coefficient times
+$f^d$ in these coordinates. This argument applies also when the
+section vanishes at the origin.
+
+For the sign of a translation, let $U_w$ be the normalized
+Heisenberg operator over a rational displacement $w$, and let
+$\iota$ be the action on the theta group induced by $[-1]$.
+For any lift $G$ above $w$ one has $G\iota(G)^{-1}=U_{2w}$:
+the central scalar cancels, and the alternating commutator is
+trivial on a multiple of the same point. To translate by $u$
+with $Nu$ a period, pull the section back by $[2N]$ and use
+$w=u/(4N)$. Here $(2N)^2w$ is a period, so the lift is defined
+on the pullback line, and $2N(2w)=u$. The resulting identity
+descends coefficient by coefficient, since pullback scales degree
+$d$ by $(2N)^d$. On the conjugate pullback the normalized lift is
+$U_{2w_\sigma}$, where $w_\sigma$ is any lift of the transported
+division point. Its displacement downstairs is $4Nw_\sigma$.
+Changing the lift adds $4N\Lambda^\sigma$ to that displacement.
+Both the semicharacter on this multiple and its commutator phase
+with an $N$-division point are trivial. For the whole family, it
+suffices to adjoin the $4N^2$-torsion for a common multiple $N$ of
+the orders. This proves the assertion with the signed action on that
+family.
+\end{proof}
+
+We now describe the conjugates of the columns. We first identify the
+conjugate polarized torus by CM reciprocity and bound its transport
+ideal. We then bound the conjugate vacuum readings by a lattice
+count, average the scale factors of the marked axes over the
+embeddings, and finally compare the lifts obtained from $\sigma$ and
+$c\sigma c$.
+
+CM reciprocity transports the labelled lattice, its alternating
+pairing and its torsion action together \cite[Theorems~4.1--4.2]{MilneFundamentalCM}.
+Let $f_\sigma$ be the finite transport idele on the bottom torus
+of lattice $\mathcal O_F$, and let $\chi_{\rm cyc}(\sigma)$ denote
+the action on roots of unity. Compatibility with the Weil pairing gives
+$f_\sigma\bar f_\sigma=\chi_{\rm cyc}(\sigma)t_\sigma$ for a
+$t_\sigma\in k^\times$, in coordinates in which the conjugate
+skew element is $u_0/t_\sigma$. The lattice $I$ is projective over
+$\mathcal O_F$. We realize it as an idempotent summand of a finite
+free module. Applying the same idempotent to a power of the bottom
+torus identifies its tensor construction with $A$, and transports the
+Tate module by $f_\sigma$ at every stage. The trace pairing on the
+tensor construction has the required cyclotomic multiplier, and hence
+it is the conjugate polarization, by faithfulness on Tate modules.
+
+In this conjugate class one may take the
+transport ideal $\mathfrak b$ prime to $2$, with
+$\mathfrak b\bar{\mathfrak b}=(\pi_\sigma)$,
+$\pi_\sigma\equiv1\bmod4$, and
+$\max_\tau|\tau(\pi_\sigma)|\le16n^2|\operatorname{disc}F|$.
+For the bound, first multiply $f_\sigma$ by a scalar of $F^\times$
+so that its dyadic components agree modulo $4$ with units of norm
+$\chi_{\rm cyc}(\sigma)$. Such units exist since the dyadic places
+split over $k$, and weak approximation supplies the scalar. The
+resulting ideal $\mathfrak a$ is prime to $2$ and
+$\mathfrak a\bar{\mathfrak a}=(t)$ with $t\equiv1\bmod4$.
+In the congruence coset of
+$4\mathfrak a^{-1}$ choose $x\equiv1\bmod4$ so that
+$\mathfrak b=x\mathfrak a$ is integral. Use the product of complex
+discs of radii $(N(\mathfrak a)^{1/n}/|\tau(t)|)^{1/2}$.
+Their squared product is one. The norm of a nonzero lattice vector
+bounds its first minimum from below by $N(4\mathfrak a^{-1})^{1/(2n)}$.
+Minkowski's second theorem bounds the last minimum by
+$|\operatorname{disc}F|^{1/2}N(4\mathfrak a^{-1})^{1/(2n)}$.
+Rounding in $2n$ independent lattice vectors gives the stated
+bound for $\pi_\sigma=tx\bar x$.
+
+The transported ideal and skew element are $I\mathfrak b$ and
+$u_0/\pi_\sigma$. Their product in the trace-duality identity is
+unchanged. More precisely, the adjusted finite transport $f'_\sigma$
+satisfies $f'_\sigma\bar f'_\sigma=\chi_{\rm cyc}(\sigma)\pi_\sigma$.
+For a finite lattice vector $\lambda$ the phase discrepancy is the
+finite additive character evaluated at
+$-\chi_{\rm cyc}(\sigma)(\pi_\sigma-1)\lambda\bar\lambda/4$.
+This lies in the adelic codifferent, since $\pi_\sigma-1$ is divisible
+by four and $I\bar I=u_0^{-1}\mathfrak D_{E/\mathbb Q}^{-1}$.
+The discrepancy is consequently one. Relative to finite generators
+of the two period ideals, the transport is a unit, so it preserves
+the congruence submodules indexing the translated sections.
+Lemma~\ref{lem:algebraic-germ} now applies to the translated jet
+and to each of its marked vectors.
+
+Under a
+change of orthonormal presentation each axis acquires a phase of
+modulus one. A Schur component of multidegree $(b_\tau)_\tau$ is
+homogeneous in each axis. Its scale contribution at $\sigma$ is
+$\prod_\tau s_{\sigma,\tau}^{b_\tau}$, in addition to the transported
+finite vector. By \eqref{eq:marked-mean}, the mean log squared norm
+from these factors after level scaling is
+$\sum_\tau b_\tau(\log M-\log\Omega_j)$.
+
+We now give the lattice count for the archimedean vacuum bound.
+At the embedding $\sigma$ put $J=I\mathfrak b$ and write $H$ for
+the conjugate Hermitian form. In field coordinates put
+$|v|_0^2=\sum_{\tau}|v_\tau|^2$. For $\lambda\in J$ one has
+\[
+ |\Phi(\lambda)|_0^2
+ =\tfrac12\operatorname{Tr}_{E/\mathbb Q}(\lambda\bar\lambda)
+ =\operatorname{Tr}_{E/\mathbb Q}(\epsilon\lambda\bar\lambda)
+ \in\mathbb Z .
+\]
+Indeed, $\mathfrak b$ is integral and $\epsilon I\bar I$ lies in the
+codifferent. This identity applies to differences as well, with
+strictly positive value for distinct vectors. The bound on
+$\pi_\sigma$ gives $\pi H(v,v)/2\ge a_*|v|_0^2$, where
+$a_*=\pi/(16n^2|\operatorname{disc}F|\sqrt{\max_\tau\tau(\delta)})$.
+
+For a section $S$ of a principal theta line the Fourier coefficients
+of $\|S(z)\|^2/\|S\|_2^2$ on the period torus have absolute values
+$\exp(-\pi H(\lambda,\lambda)/2)$, indexed by the period lattice
+via the polarization. To check the normalization, take a symplectic
+period matrix $X+iY$ and coordinates $z=x+(X+iY)y$. Integrating the
+squared theta series against the $k$th character in $x$ leaves the
+pairs of indices differing by $k$. Completing the square and
+integrating against the $l$th character in $y$ gives the Gaussian
+Fourier transform. Its modulus divided by the constant coefficient is
+\[
+ \exp\!\left[-\tfrac\pi2
+ \big(k^tYk+(Xk-l)^tY^{-1}(Xk-l)\big)\right],
+\]
+as claimed for the period $(X+iY)k-l$. A theta characteristic
+changes only the phases of these coefficients, since it translates
+the norm on the torus.
+
+On the shell $|v|_0^2=m$ in real dimension $D$, the polynomial
+$\prod_{j=1}^{4m}(2m-2\langle v,X\rangle-j)$ vanishes at every
+other shell point and is nonzero at $v$. Indeed, the squared
+distances are integers between $1$ and $4m$. These evaluation
+polynomials are independent, so the shell has at most
+$\binom{D+4m}{D}$ points. With $r=e^{-a_*/4}$, summing the terms
+of degrees $4m$ in $(1-r)^{-D-1}$ bounds the Gaussian sum.
+We apply this with $D=2g$ and take a square root. Every normalized
+torsion reading of $S_j^\sigma$ is bounded by $e^{V_\sigma}$, where
+\[
+ \Gamma_*=-\log(1-e^{-a_*/4}),\qquad
+ V_\sigma=\log\|S_j^\sigma\|_2+(g+1/2)\Gamma_* .
+\]
+
+For rank $h$ the finite readings before the Weil move are products
+of $h$ such readings. The transport takes the vacuum line to the
+target vacuum line up to a unitary finite translation. Its scalar
+has modulus at most $e^{hV_\sigma}$: the squared norm is the Haar
+mean, and the bound on finite readings extends to the adelic quotient
+by rational translations and continuity. For the moved unit vacuum
+the squared evaluation is a sum of matrix coefficients over rational
+vectors with integral finite component. At such a vector the finite
+phase is trivial on the trace defining the squared archimedean length,
+so this length is an integer, also on differences. The archimedean
+coefficient has modulus at most $e^{-a_*|v|_0^2}$. The same shell
+count with $D=2gh$ bounds the logarithm of the moved reading by
+$hV_\sigma+(gh+1/2)\Gamma_*$.
+
+The mean of this logarithmic majorant is $O_P(gh+1)$. Indeed,
+$I$ is projective over $\mathcal O_F$ of rank $[E:F]$. Taking the
+direct sum of a number of copies that is a multiple of the class
+number makes its Steinitz class, and that of the corresponding sum of
+bottom lattices, trivial. The resulting products of unpolarized CM
+varieties are isomorphic, since their complex structures are induced.
+Thus $h_{\rm F}(A)=[E:F]h_{\rm F}(A_F)$ by additivity. We apply
+\eqref{eq:section-slope}. Since $g\le n q_1$, the resulting bound
+fits the quadratic allowance in $q_1h+1$ for all $h\ge1$ once
+the stage is sufficiently large in terms of $P$.
+
+Let $Y$ be the matrix of algebraic columns in a rational metric $W$,
+and let $c$ denote complex conjugation. Then
+\[
+ \sigma\det(\bar Y^{\,t}WY)
+   =\det\!\left(\overline{(c\sigma c)(Y)}^{\,t}W\sigma(Y)\right).
+\]
+The exterior-power Cauchy--Schwarz inequality bounds this mixed
+determinant by the product of two covolumes in the given coordinates.
+
+To average the
+scale factors, take a normal coefficient field $K$, enlarge it to
+contain the algebraic marked data, and put
+$\mu(\eta,\tau)=\log\|D_\tau^\eta\|^2$ for $\eta:K\hookrightarrow\mathbb C$.
+For each $\eta$ take the period lattice $\Lambda_\eta$ of the
+conjugate polarized fiber in its own Weil coordinates, indexed by
+the conjugate CM type. Write $g=\dim A$. In these coordinates the
+alternating form of the principal polarization is
+$\omega=\pi^{-1}\sum_{j=1}^g dx_j\wedge dy_j$. Its top divided
+power integrates to one on a fundamental domain by unimodularity,
+so $\operatorname{covol}(\Lambda_\eta)=\pi^g$ at every embedding.
+Reindex the coordinates by the transported labels. CM equivariance
+makes the derivative of the algebraic eigenparameters diagonal,
+because an off-diagonal entry intertwines two distinct characters of
+$E$. If $t_{\eta,\tau}$ is its inverse diagonal entry, the primitive
+tangent dual to that parameter has squared length
+\[
+  |t_{\eta,\tau}|^2
+     =\pi\,\omega_\eta(D_\tau^\eta,iD_\tau^\eta).
+\]
+Here $\omega_\eta$ is the pullback of the displayed form to the
+algebraic Lie space. Thus the period determinant uses the same
+scale as the polarized tangent at this reading, with covolume
+factor $\pi^g/\operatorname{covol}(\Lambda_\eta)=1$.
+The second embedding for $\eta=\sigma|_K$ is
+$\eta'=c\circ\eta\circ(c|_K)$. This operation permutes the embeddings.
+Thus the product of the two absolute scale factors at a mark has logarithm
+\begin{equation}\label{eq:paired-scales}
+ \nu(\eta,\tau)=\tfrac12\bigl(\mu(\eta,\tau)+\mu(\eta',\tau)\bigr),
+ \qquad \langle\nu(\cdot,\tau)\rangle_\infty=-\log\Omega_j .
+\end{equation}
+
+For the lower bound in Lemma~\ref{lem:chain-height} we also need the
+positive norm of the untwisted lift. Write $f_i,\pi_i$ for the adjusted
+transport ideles and real generators for $\sigma$ and $c\sigma c$.
+These automorphisms agree on the labelled CM field and on roots of
+unity. Indeed, complex conjugation commutes with all embeddings of a
+CM field into its normal closure. Thus
+$(f_1/f_2)\overline{(f_1/f_2)}=\pi_1/\pi_2$, and this ratio is
+positive at every real place because the two polarizers induce the
+same type. By the Hasse norm theorem for $F/k$ there is $r\in F^\times$
+with $r\bar r=\pi_1/\pi_2$. On the rational diagonal, multiplication by
+$r$ changes the normalized real coordinates by $\tau(r)/|\tau(r)|$
+and the normalized finite coordinates by $u=f_1^{-1}rf_2$ with
+$u\bar u=1$. The change preserves the signed characteristic. For
+a period $z$ of the second torus the phase discrepancy is evaluated at
+$(1-r\bar r)z\bar z/4$. This belongs to the codifferent, since
+$(u_0/\pi_2)z\bar z$ does and
+$(\pi_2-\pi_1)/(4u_0)$ is integral.
+
+The scalar in the comparison of the two rank-one vacua can be
+read from the translated Taylor series. Write
+\(\sigma_1=\sigma,\ \sigma_2=c\sigma c\). In each of the two target
+Weil data let \(F_i\) be the vector in the finite part giving the
+\(\sigma_i\)-image of the source jets for every finite translate,
+with the marked axes scaled as above. At an integral translation
+the source vacuum transforms by the inverse lattice semicharacter.
+Comparing those jets with the jets at translation zero shows that
+the target Heisenberg operator, including its semicharacter, fixes
+\(F_i\): the full Taylor series determines a vector in the finite
+part, and each marked scale is nonzero. The fixed line is the
+vacuum line. Thus \(F_i=b_i\vartheta_i\) with \(b_i\ne0\), since the
+source vacuum has a nonzero Taylor series. Put
+\(\gamma=\sigma_2\sigma_1^{-1}\). Applying \(\gamma\) to the first
+target's translated coefficients and using the second target's
+identity gives the factor \(b_2/\gamma(b_1)\) from the first vacuum
+to the second. The same factor works at every translate and in
+every Taylor degree.
+
+The theta functional is consequently carried to the first one up to
+a scalar independent of the derivative degree. Indeed, the change
+preserves the Heisenberg pairing and bijects the two rational
+diagonals. In the finite theta kernel it acts by the unitary
+translation $u$. On summing over the compact $U(1)$ classes one may
+translate the summation variable, leaving its character value as a
+scalar. Thus the two transforms of the untwisted character lift give
+the same target lift with the two marked monomials. Write $v_l$ for
+the source lift of marginal $l$ in the unscaled level convention,
+and $v'_l$ for the common target lift of the same marginal in unit axes.
+The finite Weil multipliers cancel in the pairing. Taking absolute
+values gives
+\[
+ |\sigma\langle v_l,v_l\rangle|
+   = C_\sigma\,\exp\!\left(\sum_\tau l_\tau\nu(\sigma|_K,\tau)\right)
+                     \langle v'_l,v'_l\rangle .
+\]
+Level scaling adds $\log M$ to each $\nu$ in this formula.
+Here $C_\sigma>0$ is the modulus of the comparison scalar, including
+the character values. At fixed rank and level it cancels on division
+by the zero-degree formula. The positive inner product on the right
+is taken in one target. This comparison uses the local
+unitary translation even when the two transported period ideals
+represent different ideal classes.

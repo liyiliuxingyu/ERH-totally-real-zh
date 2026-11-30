@@ -1,0 +1,355 @@
+\subsection{正则扭与下行列式}
+
+本小节为下行列式的界作准备并给出证明。我们首先固定关于一族以有限读数为指标的数的高度的约定。随后我们选取扭，并界定投影中出现的分母。本小节以关于下链的逆行列式比的引理结束。
+
+我们使用 $U=faL^3$、$V=faL^4$ 与 $\beta_D=U/(mk_D)$。
+对以有限读数为指标的一列数 $z_\iota$，记 $h((z_\iota)_\iota)\le C$，如果存在数域 $K\subset\mathbb C$、公共乘子 $H\in\mathbb C^\times$ 以及实表 $\alpha,\lambda$，它们分别定义在 $K$ 的嵌入与有限位点上，使得
+\[
+ |\sigma H|\le \exp(\alpha_{\sigma|K}),\quad
+ |\iota(H z_\iota)|_\ell\le \exp(\lambda_w),\quad
+ \langle\alpha\rangle_\infty+\sum_{\ell\in T}\langle\lambda\rangle_\ell\le C .
+\]
+这些界须在每一延拓处成立，其中 $w$ 由 $\iota$ 诱导，并且须对素数的每个有限集 $T$ 成立。这里 $\lambda_w$ 以对数单位计。高界在乘法下相加：取各乘子的乘积并过渡到复合域。若一个因子在与它对应的每一读数处都是 $\ell$ 进单位，则其代价为零。这些约定允许对变化中的族给出负的上界。
+
+对每个 $\ell$ 进读数 $\iota$，选取一个驯顺反分圆扭 $\vartheta_\iota$，使其前 $m$ 次幂具有相同的分歧集，且该分歧集与 $\ell$ 不交。这一选取对所有这样的幂以及对原始水平处的有限个主特征直和项同时进行。关于到提升的投影的分母的塞尔默估计用到满足 $0\le e<5R$ 的奇类。命题~\ref{prop:odd-length} 为其总贡献计入至多 $5R\log X$。事实上，每个素处的长度要除以 $O$ 的分歧指数，然后再对照 $\log\ell$ 求和。特别地，在这些尺度上 $q_1d+5R+3\le x^{13}$，因此有 $\log X\le x^{O_P(1)}$，且这对所有充分大的 $x$ 成立。结合整射流界，这就是同时扭估计中的奇类允许量。
+
+其余分母出现在提升水平处的投影中。在一个固定读数处、在一个固定主和项上，提升水平的整赫克代数作用在伽罗瓦格的族上。与该和项的一阶同余由满足该族的迹关系、并在所选驯顺生成元处消失的余圈来度量。施加 $\ell$ 上方的结晶条件，得到一个长度被结晶塞尔默群界定的子模。由限制到各局部条件，商模的长度被各局部结晶亏量之和界定。这两个界适用于提升水平处的整个系统族。在原始水平处，对有限个主和项与特征列的列表施加同时扭定理。在每一固定读数处，它给出一个扭，使其前 $m$ 次幂对该列表满足所述的塞尔默界与逆临界值界。%
+\footnote{见 \nolinkurl{grh/src/New/Congruences/FitTwistsExist.lean}，
+第 705--723 行与第 1085--1095 行，修订版 \texttt{79dc3cfd5ebb}，
+其中给出有限列表的陈述及其正则族应用。} 在投影估计中，主和项的结晶亏量与它的各特征列的结晶亏量出现在同一个和中，并除以主和项的秩。
+
+为作大小比较，记 $H$ 为局部 Hodge 权中多项式有界的偏移。投影论证中的局部亏量估计，在按各自分歧指数归一化长度的系数素数上求和，为
+\[
+ \ll f\,\frac{m}{k_D}
+ \left(b\log M+\log((2b)!)+
+    H^3\!\!\sum_{b-30H^3<u\le b+30H^3}\!\!\log u\right).
+\]
+阶乘项的代价为 $O(bL)$，短区间贡献 $O(H^6 L)=o(b)$。相对于允许量 $faL^3/(mk_D)$，整个表达式为 $O(m^2/(xL^2))=o(1)$。其余各项，包括 $5R\log X$、类数项以及水平群阶的对数，都是关于 $x$ 与 $L$ 的多项式，其中 $P$ 固定。它们同样落在这一允许量之内，因为 $b$ 超过 $x$ 的每个固定幂。
+
+于是，对每个 $1\le i\le m$，存在对数的分母界 $\beta_{i,\ell}$，使得在素数的每个有限集上有 $\sum_{\ell\in T}\beta_{i,\ell}\le\beta_D$。在维数为 $d_T$ 的提升范围上，清除算子的 $\ell$ 进对数行列式至少为 $-d_T R\beta_{i,\ell}$。该算子将与多余赫克特征空间正交的整形式之投影映入整格。在一条秩一的提升线上，两个这样的投影测试形式的配对其 $\ell$ 进对数范数至多为 $\beta_{i,\ell}$。对下文所用的分歧临界对的逆比，所选扭给出至多 $x_1$ 的高，且这对其前 $m$ 次幂的每一个的两种符号都成立。
+
+置
+\[
+ s_\infty(h)=\log(h!)+h\log(M/\Omega_j),\qquad
+ D_\kappa=\sum_\tau
+    \bigl(s_\infty(\kappa_\tau)-s_{\rm fin}(\kappa_\tau,\tau)\bigr),
+ \qquad \mathcal A=mk_D D_\kappa .
+\]
+记 $\Theta_\vartheta$ 为 $V_T$ 上的下链，并记 $Z(\vartheta)=\det(\Theta_\vartheta^*\Theta_\vartheta)$。
+
+下一个引理界定逆行列式比在所选扭的族上的高。它就是行列式的下界。
+
+\begin{lemma}\label{lem:chain-height}
+在所选族上，
+\[
+ h\bigl((Z(1)/Z(\vartheta_\iota))_\iota\bigr)
+       \le d_T(b+V-\mathcal A).
+\]
+\end{lemma}
+
+\begin{proof}
+我们先对每个单 theta 提升证明相应的界。为此，我们把单提升行列式通过一个作为临界比之乘积的标量来表达，并逐对界定该标量之逆的高。随后通过三角交换把整条链归约到各个单提升。
+
+对 $1\le i\le m$，记 $T_i(\xi)$ 为从秩 $R$ 空间 $W_i$ 的好形式到秩 $R+t$ 的正定空间的单 theta 提升，扭为 $\xi$。其源的维数为 $d_T$。置 $Z_i(\xi)=\det(T_i(\xi)^*T_i(\xi))$。这些 CM 空间的交换计算中的比较算子 $U_i(\xi)$ 是粘合映射与其伴随的复合的一个正倍数。在整数组构成的标架中展开，可把它表示成一些秩一算子之和，这些算子在可容许的有限读数处保持整性。记 $B_i(\xi)$ 为其到提升范围的正交压缩的行列式。这三次交换给出
+\[
+ T_i(\xi)^*U_i(\xi)T_i(\xi)=r_i(\xi)P_i,\qquad
+ Z_i(\xi)B_i(\xi)=r_i(\xi)^{d_T}\det P_i .
+\]
+这里 $P_i$ 正定且与 $\xi$ 无关，并且 $r_i(1)=1$。第二个等式可通过在 $T_i(\xi)^*$ 与 $U_i(\xi)$ 之间插入到该范围上的投影、并利用从源到该范围的同构得到。前两次交换给出一个从 $U(m)$ 到 $U(2m,m)$ 的固定 theta 提升。将它与其余核配对，就得到 $r_i(\xi)$ 中的第三个临界值乘积。
+
+更具体地说，$r_i(\xi)$ 在相差辅助模的范数的一个幂的意义下，是若干比之积的平方：
+\[
+       \frac{|L^{T_\xi}(z,(\nu\xi^{\,\pm1})^{-1})|}
+            {|L^{T_1}(z,\nu^{-1})|}.
+\]
+这两个乘积都略去所选的水平位点及其共轭。分子还略去辅助位点及其共轭。在提升特征的乘积中，整数 $7m/2<z\le 7m/2+k_D/2$ 给出 $k_D/2$ 个主对。其余的 $7m/2$ 个整数以及分别终止于 $m$ 与 $m/2$ 的两个列表给出 $5m$ 个进一步的分歧对。这些分歧对的逆比每个至多花费 $x_1$，其中 $\xi=\vartheta_\iota^i$。
+
+我们转向主对。对一个主对，秩一内积公式在相差一个辅助范数幂的意义下，把该比表示成到 $U(2z)$ 的特征提升的平方范数之商。记 $u_\xi$ 为该线生成元，它在边缘 $l$ 处带有带标记的标量；记 $\Pi_\xi$ 为到其直线的投影。同一标量在 $\xi$ 处与在 $1$ 处都出现。对测试形式 $\Xi,\Xi'$ 有
+\[
+ \langle\Pi_\xi\Xi,\Pi_\xi\Xi'\rangle
+   =\frac{\langle\Xi,u_\xi\rangle\langle u_\xi,\Xi'\rangle}
+                {\|u_\xi\|^2}.
+\]
+
+为从下方界定 $\iota$ 处的分子，把 $2z$ 个坐标分解成大小为 $12,4,4,2z-20$ 的块。第一块提供命题~\ref{prop:lower-coefficient} 的系数。对 $U(1)$ 的有限类作特征加权平均，至少保留其在 $\iota$ 处的范数，因为归一化傅里叶系数之和恢复单位元处的值。第二块提供某零射流次数特征在 $z=2$ 处的临界比。在最后两块上，把所选傅里叶特征分解为 $\psi=\psi_3\psi_1$。对所有这些分解取两个零次因子之积，每个特征在每个块中各用一次。因此某个分解至少给出它们公共几何平均的局部范数，且与 $\psi$ 无关。
+
+设 $L_2$ 为秩四伴生对象的未扭整代数部分。若有 $h_0$ 个驯顺特征，则选取 $L_*$，使其 $h_0$ 次幂等于这些特征对应的、最后两块的整代数部分之积。在每个扩张读数处，$L_*$ 的范数就是刚用到的几何平均。置 $c_0=tL_2L_*$，其中 $t$ 是此边缘处命题~\ref{prop:lower-coefficient} 的标量。对所选读数 $\iota$（它位于 $p$ 上方），置 $\xi=\vartheta_\iota^i$，并记 $\beta(\xi)$ 为伴生比，即扭与未扭绝对 $L$-值之商。把系数界应用于 $\iota$ 处与 $\iota\circ c$ 处的同一个 $\xi$。其模在两种读数下都与 $p$ 互素。每次应用都在 $\xi$ 的空间中选取各自的系数、指示子与测试向量。以 $w,w^c$ 记这两种读数到平均域的限制，由埃尔米特对称性与 $\overline{\beta(\xi)}=\beta(\xi)$ 得
+\[
+ \big|\iota(\langle\Xi,u_\xi\rangle\langle u_\xi,\Xi'\rangle)\big|_p
+ \ \ge\
+ \big|\iota(c_0\overline{c_0}\,\beta(\xi)^2)\big|_p
+             p^{-h_w-h_{w^c}} .
+\]
+在平均域及其共轭的复合域上，共轭置换 $p$ 上方的各位点并保持其局部分次数。因此这两个指数对均值贡献 $2\langle h\rangle_p$。$c_0\overline{c_0}$ 的两个无穷处的界以同样的方式相加。
+
+为清楚起见，我们列出逆主比的高的各项：
+\begin{align*}
+ &x^{33}+8f-\sum_\tau s_\infty(l_\tau)
+                    &&\text{来自未扭平方范数},\\
+ &\beta_D+2x_1       &&\text{来自线投影与两个比，均在 }2,\\
+ &\sum_\tau s_{\rm fin}(\kappa_\tau,\tau)
+            +2(\beta_D/L+3x^{34}) &&\text{来自两个测试配对}.
+\end{align*}
+第一项估计把未扭提升与同秩的零次提升相比较。Fock 单项式贡献行阶乘。在关于平坦范数的商中，第~\ref{sec:inputs}~节的公共目标公式贡献两个绝对尺度之积。由 \eqref{eq:paired-scales}，它在每个标记处（包括水平）的均值对数为 $\log M-\log\Omega_j$。最后一项估计用到 \eqref{eq:lower-budget}，其中零次的类和因子在 CM 提升估计中每个测试至多花费 $3x^{34}$。由于 $l_\tau\ge\kappa_\tau$ 且 $M>\Omega_j$，三个界之和至多为 $6\beta_D-D_\kappa$，这对大的 $x$ 成立。于是把 $k_D/2$ 个主因子平方就给出
+\[
+ h\bigl((r_i(\vartheta_\iota^i)^{-1})_\iota\bigr)
+       \le k_D(6\beta_D-D_\kappa)+10mx_1 .
+\]
+
+剩下的任务是界定各压缩行列式。在平凡扭处，粘合算子的共轭范数估计把 $B_i(1)$ 的均值对数模界定为 $3d_T fmbL^2$。在有限读数处，该算子与清除后的投影相继作用，在提升范围上保持整格。其行列式在那里是整的，因此 $\log|\iota B_i(\vartheta_\iota^i)|_\ell\le d_T R\beta_{i,\ell}$。把两个压缩恒等式相除，并以 $B_i(1)$ 作为族 $B_i(\vartheta_\iota^i)/B_i(1)$ 的乘子，得到
+\begin{align*}
+ h\bigl((Z_i(1)/Z_i(\vartheta_\iota^i))_\iota\bigr)
+ &\le d_T\{3fmbL^2+R\beta_D+k_D(6\beta_D-D_\kappa)+10mx_1\}\\
+ &\le d_T(V/m-k_DD_\kappa).
+\end{align*}
+事实上，$V/m=k_DL\beta_D$，$R/k_D\to1$，$m^2/x\le4$，且 $x_1=\exp(O(L^{1/6}))$。
+
+对整条链，把一个伴随算子穿过一个提升，会交换提升三角阵列中某个区间的两个端块。依次这样做，就剩下 $m$ 个单提升 Rallis 算子的乘积。每一对 $1\le i<i'\le m$ 出现一次，并贡献一个标量 $q_{ii'}(\vartheta)$，它来自相应提升特征之商并扭以 $\vartheta^{i'-i}$。其表达式含 $t$ 个临界比。单提升内积在辅助位点处的有限因子对前 $m$ 次幂是相同的。在取行列式并除以各单提升行列式时它们相互抵消。于是，对固定的整数 $e$ 与范数为 $N_\vartheta$ 的辅助模，
+\begin{equation}\label{eq:chain-exchange}
+ \frac{Z(1)}{Z(\vartheta)}
+   =\left(N_\vartheta^{e/2}\prod_{i<i'}q_{ii'}(\vartheta)\right)^{-d_T}
+       \prod_{i=1}^m\frac{Z_i(1)}{Z_i(\vartheta^i)} .
+\end{equation}
+三角交换还表明：由链在每行中第一个提升的单射性可推出整条链的单射性。范数幂在 $\iota$ 处代价为零。括号中的逆标量的高至多为 $m^2t x_1\le b$。把 $m$ 个单提升界相加，即证得断言。
+\end{proof}
+
+\subsection{所选列上的比较}
+
+本小节的第一个命题把所选列的行列式的上界与下界相比较。第二个命题由它推出光滑化素数和的一个单侧估计。
+
+\begin{proposition}\label{prop:det-comparison}
+设 $S_P$ 为第~\ref{sec:inputs}~节所固定的本原带标记导数的剖面。对每个充分大的整数 $x$，存在数据 $D$，其长度为 $x$ 且具有该剖面，使得
+\begin{equation}\label{eq:star-estimate}
+ m\Delta_D\le faL^5,\qquad
+ L\le 2\exp\!\left(6\sqrt{100Qd+2}\sqrt{\log x\log\log x}\right).
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+证明分若干阶段。我们首先固定数据并定义列映射，其中涉及一个由闵可夫斯基箱定理构造的标量。然后我们在无穷位点处界定所选列，并在有限读数处把它们清除。在借助辅助形式把各列补成基之后，我们对提升的 Gram 行列式应用乘积公式。最后我们界定有限指数，并把它与阿基米德界一起消去。
+
+\emph{第 1 步：数据与列映射。}
+我们取引理~\ref{lem:admissible-choice} 所提供的数据。若共轭估计从阶段 $j_0(P)$ 开始，则取 $x$ 充分大，使 $\log x\ge j_0(P)$。于是 \eqref{eq:data-scales} 把该数据置于这些估计的范围内，且仍在同一剖面 $S_P$ 上。
+
+按 \eqref{eq:period-selection} 选取 $\mathcal T$。对每个允许的扭 $\vartheta$ 与每个 $\phi\in V_{\rm src}$，跷跷板恒等式具有形式
+\[
+    \Theta_{\vartheta}^{\rm low}(\mathcal P\phi)
+       = H_{\rm ss}\,\Theta_{\vartheta}^{\rm comp}(\Psi_\vartheta,\phi).
+\]
+这里 $\Psi_\vartheta$ 是复合提升中平移的有限线性组合，标量 $H_{\rm ss}$ 与 $\phi,\vartheta$ 无关。该标量非零。事实上，若它为零，则由等变性，未扭下提升会杀死每个投影平移。但该提升在 $V_T$ 上是单射，而由 \eqref{eq:period-selection}，投影平移张成一个正维数的空间。因此 $H_{\rm ss}\ne0$。对 $s\in\mathcal T$，我们取列映射
+\[
+     N_s\phi=c_{\rm loc}\,|\bar G|\, e_0 s\,
+                           \mathcal P(H_{\rm ss}^{-1}\phi).
+\]
+这里 $c_{\rm loc}$ 是一个标量，把有限位点处的整除性转化为无穷位点处的界。
+
+\emph{第 2 步：标量的构造。}
+为构造 $c_{\rm loc}$，置 $K_0=(F^{\rm nor})^+$，即 $F$ 的正规闭包的极大实域。由第~\ref{sec:inputs}~节中的弗罗贝尼乌斯陪集计算，一个读数处的预期增益下移到它的位点 $w$（该位点属于 $K_0$）。我们记 $g_w$ 为该增益，其中 $v_w(p)=1$。整除性估计给出一个单一误差 $\varepsilon_p$，它位于 $p$ 处，并且包含固定非分裂素数 $p\mid q_1$ 处的全部损失 \eqref{eq:fixed-column-error}。对每个读数 $\iota$（位于 $w$ 上方），它还给出一个源子格 $S_\iota$，其在例外素数与终端素数处具有引理~\ref{lem:source-index} 的余长度界。在 $S_\iota$ 上，界 $g_w-\varepsilon_p$ 对每个支撑链张量都成立，其中扭取遍所有允许的扭，这些扭的导子与 $p$ 互素。
+
+我们取 $t_w=\lfloor g_w-\varepsilon_p\rfloor$。作为支撑，我们取 $x_1$ 以下、在 $F$ 中不完全分裂的素数，再加上 $N$。在此支撑之外，$g_w$ 与 $\varepsilon_p$ 都消失，因此那里 $t_w=0$。我们构造分式理想 $\mathfrak a=\prod_{w\mid p}\mathfrak p_w^{-e_w t_w}$，其中乘积遍历此支撑。在实嵌入下，其余体积为 $|\operatorname{disc}K_0|^{1/2}N\mathfrak a$。因此闵可夫斯基箱定理给出 $0\ne c_{\rm loc}\in\mathfrak a$，满足
+\begin{equation}\label{eq:gain-scalar}
+ v_w(c_{\rm loc})\ge-t_w,\qquad
+ \log|\sigma c_{\rm loc}|\le
+ \tfrac12\log\operatorname{rd}(K_0)
+      -\sum_p\langle t_w\rangle_p\log p
+ \quad(\sigma:K_0\hookrightarrow\mathbb R).
+\end{equation}
+对边界情形，我们取半径为 $(1+\epsilon)$ 乘以余体积的 $1/[K_0:\mathbb Q]$ 次幂的箱。闵可夫斯基定理对每个 $\epsilon>0$ 在此类箱中给出一个非零的理想点。第一个闭箱中的有限性给出一个在 $\epsilon\downarrow0$ 时仍存留的点。
+
+对一个被测试的条目 $z$（它在 $S_\iota$ 上），该读数处的赋值限制到 $v_w$（在 $K_0$ 上）。于是 $v_\iota(c_{\rm loc}z)\ge g_w-\varepsilon_p-t_w\ge0$，并且当 $g_w-\varepsilon_p<0$ 时这也成立。理想范数给出 \eqref{eq:gain-scalar} 中的和，并带有局部分次数 $e_w f_w$。取整损失至多 $\sum_{p<x_1}\log p+\log N\le b$，这对大的 $x$ 成立。同一个 $c_{\rm loc}$ 作用于所有所选列，适用于所有允许的平移与扭，包括局部增益消失的那些读数。
+
+这一构造中的域在 $p\mid q_1$ 处就已起作用。若一个标量位于 $k$ 的正规闭包中，则其归一化赋值在该域的每个素上方为常数。因此，为属于 $\mathfrak a$，这样的标量必须在其纤维上满足最严格的不等式。每个这样的纤维都含有一个读数，使得所区分的标记没有出口，如 \eqref{eq:fixed-mean} 之后所示。那里 $g_w=0$，因为所有被截断的项都涉及该标记。因此收缩后的理想对整个纤维强加 $v_w(c_{\rm loc})\ge-\lfloor-\varepsilon_p\rfloor$。另一方面，在 $K_0$ 中工作则在理想范数中保留了其它读数处的正贡献。
+
+现在我们给出一个例子，其中该标量生成读数域。取 \(k=\mathbf Q(\zeta_7)^+\) 并固定一个可容许参数。素数 \(7\) 在 \(k\) 中完全分歧，并在二次扩张 \(F/k\) 中于其上唯一位点处分裂。\(K_0\) 中 \(7\) 上方的四个素对应于三个共轭根式之符号，模去同时反号。相对符号群在这四个素上正则作用。三阶循环群置换根坐标，并轮换三个非恒等的相对符号变号。因此 \(\operatorname{Gal}(K_0/\mathbf Q)\) 在四个素上的作用如 \(A_4\)。
+
+在每个正向的弗罗贝尼乌斯步处，三个基嵌入都以权 \(1/3\) 出现。相对于所区分的标记，相反符号的个数在四个素处为 \(0,1,1,2\)。记 \(C\) 为每个相反符号的截断增益，并记 \(A=\#\Phi_a\)。仅第一步处的长行就给出
+\[
+  C\ \ge\ \frac{m A}{3}\left(\frac a7-\frac a{x_1}\right)_+ .
+\]
+事实上，把一个单位的分圆坐标乘以 \(-7\) 会得到非单位，因此伙伴测试选取权 \(a/x_1\)。四个取整指数为 \(t_0,t_1,t_1,t_2\)，其中 \(t_j=\lfloor jC-\varepsilon_7\rfloor\)。相邻水平之差至少为 \(\lfloor C\rfloor\)。
+
+对子域 \(B\subsetneq K_0\)，其固定子群至少移动两个极端素中的一个，因为四个字母上唯一同时固定两者的偶置换是恒等置换。收缩把每个指数替换为其轨道上的最小值。这四个素有相等的局部分次数。因此，仅在此素处，收缩就把绝对理想范数的对数除以域次数后至少增加 \(\lfloor C\rfloor\log(7)/4\)。在其它每个素处，它只能增大这个量。对收缩后的理想中任一非零标量，由乘积公式，其最大阿基米德绝对值的对数至少为该归一化对数范数。\(K_0\) 上的闵可夫斯基箱界只超出原来的归一化对数范数一个依赖于 \(K_0\) 的常数。由于沿所选数据 \(C\) 趋于无穷，对该箱中满足所给有限不等式的每个标量，只要 \(x\) 充分大，它就生成 \(K_0\)。
+
+\emph{第 3 步：所选列在无穷位点与有限位点处。}
+对 $m$ 重扭 $\vartheta$，记 $\widetilde t_\vartheta$ 为 $t\in\bar G$ 在终端群处的第一块提升，并记 $\rho$ 为其代数形式上的右平移。展开投影算子并让平移穿过下链，在 $V_{\rm src}$ 上得到
+\[
+ \Theta_\vartheta(N_s\phi)
+ =c_{\rm loc}|\bar G|\sum_{t\in\bar G}e_0(t)\,
+   \rho(\widetilde t_\vartheta)\rho(\widetilde s_\vartheta)
+   \Theta^{\rm comp}_\vartheta(\Psi_\vartheta,\phi).
+\]
+这里 $H_{\rm ss}$ 与 $N_s$ 中的逆相消。右平移保持整规范，且由投影算子的特征公式，$|\bar G|e_0(t)$ 是代数整数。由于标量因子非零，$N_s$ 的值域为 $e_0s\mathcal P(V_{\rm src})$。
+
+共轭真空与射流估计给出一个由整体上为整的源形式 $\phi$ 组成的生成集、一个数域 $K$，以及以其复嵌入为指标的实数 $A_\tau$。对每个这样的 $\phi$、每个 $s\in\mathcal T$ 以及每个自同构 $\sigma$（作用于 $\mathbb C$），未扭提升列满足
+\[
+ \|\Theta_1(N_s\phi)\|_\sigma^2\le \exp(A_{\sigma|K}),\qquad
+ [K:\mathbb Q]^{-1}\sum_{\tau:K\hookrightarrow\mathbb C} A_\tau
+          \le \mathcal A-m\Delta_D+V .
+\]
+从这些像中，我们选取各值域之和的一组基。
+
+我们现在在有限位点处清除这组基。固定一个有限读数 $\iota$（位于 $p$ 上方），并按平移 $s$ 把所选列分组。平移公式把 $S_\iota$ 送入由在导子与 $p$ 互素的每个提升下为整的向量构成的目标格。在每个非空组中，\eqref{eq:list-clearing-index} 给出一个整矩阵，把它前像的列表送入 $S_\iota$，其行列式的赋值至多为源界。对行的组合施加 $N_s$ 就清除了该组的各列。因此分块对角矩阵清除所选基的代价至多为源界的 $|\mathcal T|$ 倍。同一矩阵适用于 $\iota$ 处的每个允许扭。
+
+也可以从提升列中读出公共清除代价的精确下确界。记 $h$ 为它们的数目。我们构造一个行集合 $\mathcal R$，其中每行长度为 $h$：取恒等行，并对每个允许的扭，取它的 $h$ 个提升列在 $p$ 上方为整的类代表元处的坐标，每个类与 Weyl 坐标一行。在这些代表元处，规范是坐标最大值，而有理等变性以及单位值水平特征在每个点处恢复该规范。因此矩阵 $C$ 清除所有列当且仅当 $rC$ 为整，且这对每个 $r\in\mathcal R$ 都成立；其中恒等行给出 $C$ 本身的整性。若 $H$ 取遍由 $h$ 个这样的行构成的非奇异矩阵，则
+\[
+ \inf_C v(\det C)=\sup_H\bigl(-v(\det H)\bigr)=:\gamma .
+\]
+事实上 $HC$ 是整的，且上面的分块矩阵给出 $\gamma$ 的一个有限上界。对值群中任一正 $\epsilon$，选取 $H$ 使 $v(\det H)<-\gamma+\epsilon$。按克拉默法则，对每个非零元素有 $v((rH^{-1})_j)>-\epsilon$，因为每个分子都是另一个行行列式。若 $v(t)=\epsilon$，则矩阵 $tH^{-1}$ 清除每一行的代价至多 $\gamma+h\epsilon$。该读数容许任意小的正赋值。因此任何严格小于 $\gamma$ 的预算至多在 $h$ 个扭上就会失效。若 $-v(\det H)=\gamma$，则矩阵 $H^{-1}$ 达到该下确界。
+
+\emph{第 4 步：无穷位点处的上界。}
+记 $r'$ 为所选列的数目。公共主项 $\mathcal A$ 在所选尺度上非负。事实上，$s_{\rm fin}(y,\tau)\le 2y(\log x_1+1)$ 对 $y\le a$ 成立，这由对 $\Lambda(u)/u$ 求和到 $x_1$ 得到。此外两个水平素数给出 $\log M\ge20L$，而 $\log\Omega_j$ 可用 $P$ 给出上界。
+
+设 $C_\infty$ 为所选列的平方余体积的对数的阿基米德界，$I_{\rm fin}$ 为它们以对数单位计的有限指数界。在上界一侧，$h$ 阶阿基米德射流贡献 $s_\infty(h)$，这由 \eqref{eq:marked-mean} 与 Fock 单项式的范数给出。长行上的有限增益为 $s_{\rm fin}(a,\tau)$。在减去其期望值 $s_{\rm main}$ 时，由斯特林公式，常数 $\Re G_0(1)=-1-\gamma+n^{-1}L'_k(1,\eta)/L_k(1,\eta)$ 与 $s_\infty(a)$ 中的周期常数相消。其余 $m$ 项涉及权的几何平均、水平 $M$ 与根判别式，它们决定了 $N$ 的对数窗口。
+
+更具体地说，置 $J=\sum_p\langle g\rangle_p\log p$。在乘以 $c_{\rm loc}$ 并投影之前，复合提升值的平方范数具有对数优函数 $\mathcal A-m\Delta_D+2J+2U+E_\tau$，在嵌入 $\tau$ 处。一个 $U$ 界定源向量，另一个界定链误差。由 \eqref{eq:marked-mean}，$E_\tau$ 中的带标记偏差均值为零，其真空项均值非正。方程~\eqref{eq:gain-scalar} 以对数单位对平方范数至多贡献 $-2J+2U+2b+\log\operatorname{rd}(K_0)$，因为 $\sum_p\varepsilon_p\log p\le U$。投影算子、平移与终端类之和至多花费 $x^{99}$。在所选尺度上 $x^{99}+4U+2b+\log\operatorname{rd}(K_0)\le V$。在每个嵌入处应用阿达马不等式，然后取平均，即得 $C_\infty\le r'(\mathcal A-m\Delta_D+V)$。
+
+\emph{第 5 步：辅助形式。}
+我们把 $r'$ 个列用 $n'=d_T-r'$ 个辅助形式补成一组基。辅助生成形式由沿其提升阵列的两条边界路径配对得到。每条边有单个剩余指示子。其导数可由引理~\ref{lem:marked-clearer} 在本原轴上清除。在无穷位点处，其范数的界包含行次数之和的一半乘以带标记尺度对数的平方。我们在取平均之前沿路径把这些项相加。它们与 \eqref{eq:marked-mean} 的偏差在每条边处均值为零。结合第~\ref{sec:inputs}~节的真空界，每个未扭辅助提升的对数平方范数的所得优函数均值至多为 $2x_1^2b^2$。
+
+扭辅助提升在每个与 $N_\vartheta$ 互素的读数处为整，只要乘以一个公共的 $\gamma_\vartheta$。该乘子的模是 $N_\vartheta$ 的半整幂乘以该阵列 $m^2$ 个转折的临界比之积，每个转折有 $t$ 个因子。因此 $h((|\gamma_{\vartheta_\iota}|^{-2})_\iota)\le2m^2t x_1\le b$。
+
+\emph{第 6 步：Gram 行列式的乘积公式。}
+设 $G(\vartheta)$ 为补全基的各提升的 Gram 行列式。链是单射的，且由于源上基的 Gram 行列式相消，有 $G(1)/G(\vartheta)=Z(1)/Z(\vartheta)$。在一个读数处，我们对前 $r'$ 个列应用局部清除矩阵，并对剩余的列应用 $\gamma_\vartheta$，这样的列共有 $n'$ 个，同时在配对的两个槽中都取 $\vartheta=\vartheta_\iota$。记 $w$ 为由 $\iota$ 诱导的指数界域的位点，并把该域按其复共轭扩大；记 $w^c$ 为由 $\iota\circ c$ 诱导的位点。若行列式赋值的相应界为 $b_w$ 与 $b_{w^c}$，则配对行的整性给出
+\[
+ v_\iota\!\left(|\gamma_\vartheta|^{2n'}G(\vartheta)\right)
+             \ge -b_w-b_{w^c}.
+\]
+共轭置换 $p$ 上方的位点并保持其局部分次数，故右端的平均为 $-2\langle b\rangle_p$。因此 $h((|\gamma_{\vartheta_\iota}|^{2n'}G(\vartheta_\iota))_\iota)\le2I_{\rm fin}$。在无穷处，第~\ref{sec:inputs}~节的外幂柯西–施瓦茨不等式与辅助范数估计把 $G(1)$ 的各共轭的均值对数模界定为 $C_\infty+2n'x_1^2b^2$。
+
+这两个界按下述方式结合。对一个非零常数 $z$（它具有这种界 $c'$），常值族 $z^{-1}$ 的高至多为 $c'$，这是以 $z$ 作为其乘子得到的。若 $z$ 的高至多为 $C$，则相乘给出高界 $c'+C$，这适用于 $1$。其乘子在所有固定界域的复自同构下绝对值有界，因此是代数的：超越乘子可通过把它延拓到超越基而映到它的每个正整数倍。我们添加该乘子，并在其无穷位点与支撑中的有限素处应用乘积公式。这给出 $0\le c'+C$。
+
+把三个族 $|\gamma_\vartheta|^{2n'}G(\vartheta)$、$|\gamma_\vartheta|^{-2n'}$ 与 $Z(1)/Z(\vartheta)$ 相乘，就得到这个常数 $G(1)$。引理~\ref{lem:chain-height} 现在给出
+\[
+ 0\le C_\infty+2I_{\rm fin}+n'(2x_1^2b^2+b)+d_T(b+V-\mathcal A).
+\]
+由于 $n'\le4d_T/b^2$ 且 $8x_1^2+4/b\le b$，补充形式至多花费 $d_T b$。利用 $b\le V$，我们得到 $d_T(\mathcal A-3V)\le C_\infty+2I_{\rm fin}$。
+
+\emph{第 7 步：有限指数与结论。}
+在 $p<x_1$ 上方的一个例外读数处，把 \eqref{eq:cycle-colength} 除以全维数 $d_X$。由于首次回归 $h$ 与链长 $m$ 都至少为 1，其右端至多为 $2fa/p+1/m^2\le4fa/p+1/m$。在终端素数处，引理~\ref{lem:source-index} 给出每个全源维数 $mfb$。它们以 $\log p$ 加权的和至多为
+\[
+  4fa(\log x_1+1)+x_1\log(x_1)/m+120faL\ \le\ 126faL .
+\]
+对终端项我们用了 $\log N\le30mL$ 与 $m^2\le4x$。由终端迹条件截出的源至少保留全源维数的一半，因此过渡到其维数至多引入因子 2。于是
+\[
+ 2I_{\rm fin}\le 4|\mathcal T|\dim V_{\rm src}\,(126faL)
+   \le 1512\,d_T faL^2\le d_T U
+\]
+这对大的 $x$ 成立。消去 $C_\infty$ 与 $I_{\rm fin}$ 得到
+\begin{equation}\label{eq:same-det}
+ d_T(\mathcal A-3V-U)
+       \le r'(\mathcal A-m\Delta_D+V),
+ \qquad (1-4/b^2)d_T\le r'\le d_T .
+\end{equation}
+由于 $d_T/r'\le2$ 且 $r'\le d_T$，重排得
+\[
+ m\Delta_D
+ \le (1-d_T/r')\mathcal A+V+(d_T/r')(3V+U)
+ \le 7V+2U .
+\]
+$L$ 的可容许大小给出 $7L^4+2L^3\le L^5$，这就证明了 \eqref{eq:star-estimate}。
+\end{proof}
+
+通过光滑化素数和的余项来表达这一比较，就得到 $R_Q$ 的单侧界，它是 \eqref{eq:overview-rat-onesided} 在 $k$ 上的类似物。
+
+\begin{proposition}\label{prop:one-sided}
+对固定的 $P$ 与每个 $\varepsilon>0$，所有充分大的实数 $y$ 都满足 $R_Q(y)\le y^{-1/2+\varepsilon}$。
+\end{proposition}
+
+\begin{proof}
+我们首先推导一个恒等式，用两个光滑化素数和来表达前一命题中所界定的量。然后我们代入该界以及第二个截断处的尾部估计，这给出整数处的断言。最后我们从整数过渡到实变量。
+
+对固定的 $p^r$，默认权 $a/x_1$ 出现在每一行项中，直到某个伙伴属于 $\Phi_b$ 为止。在 $A$ 个位点（属于 $\Phi_a$）中，恰有 $B$ 个这样的替换，当 $p^r\equiv1\bmod Q$ 且 $f_v\mid r$ 时如此，否则没有。在前一情形中，乘以 $-p^r$ 置换相应的分圆标号。对默认项 $2w_v(r)\log p$ 取平均得到 $\lambda_0(p^r)$，因为 $\sum_{v\mid p}e_vf_v=n$。在刚才所述的两个限制下，替换项的平均为 $\lambda_Q(p^r)/n$；这里 $p\nmid Q$，故 $p$ 在 $k$ 中非分歧且 $e_v=1$。对素数幂求和，利用 $b=a/x$，并减去 $A s_{\rm main}$，我们得到
+\begin{equation}\label{eq:rem-id}
+ \Delta_D=a\left\{\frac Bn(R_Q(x)-R_Q(x_1))+A R_0(x_1)\right\}.
+\end{equation}
+事实上，每个正部 $(a/u-a/z)_+$ 贡献核 $a(1/u-1/z)$，直到 $u=z$ 为止，并且 $\sum_\tau\log\kappa_\tau=f\log(a/x_1)-B\log(x/x_1)$。结合 $f=nAh_Q$，这消去了 \eqref{eq:prime-rem} 中的对数主项。
+
+在 \eqref{eq:tail} 中取 $c=1/33$，可使每个尾部至多为 $x^{-2}$（在 $x_1$ 处）。对 $R_Q(x)$ 解 \eqref{eq:rem-id}，并利用 \eqref{eq:data-scales} 与 \eqref{eq:star-estimate}，得到
+\[
+ R_Q(x)\le n[k:k^{\rm ab}]\varphi(Q)\frac{L^6}{m}
+                  +(1+nL)x^{-2}.
+\]
+特别地，取 $C=\sqrt{100Qd+2}$，在整数处有
+\begin{equation}\label{eq:integer-rem}
+ R_Q(x)\le
+ \bigl(64n[k:k^{\rm ab}]\varphi(Q)+2n+1\bigr)
+ e^{36C\sqrt{\log x\log\log x}}x^{-1/2}.
+\end{equation}
+要从实数 $y$ 过渡到 $x=\lfloor y\rfloor$，我们用到 $0\le\lambda_Q(u)\le2n\Lambda(u)$ 与 $\sum_{u\le x}\Lambda(u)\ll x$。在 \eqref{eq:prime-rem} 中，倒数权的变化为 $1/x-1/y\le1/(xy)$，而对数项递减。因此 $R_Q(y)-R_Q(x)\ll n/y$。\eqref{eq:integer-rem} 中的指数因子为 $x^{o(1)}$，故常数与取整误差都被吸收进 $y^\varepsilon$。
+\end{proof}
+
+\subsection{变换的极点}
+
+下面的论证解释命题~\ref{prop:one-sided} 中的符号。我们把余项的变换作为亚纯函数计算出来，并以零点阶数的形式记录其留数。对 $\Re s>1$，$(\mathbb Z/Q\mathbb Z)^\times$ 上的特征正交性给出
+\[
+ \sum_{u\ge1}\lambda_Q(u)u^{-s}
+    =G_Q(s)+\frac{s}{h_Q(s-1)}.
+\]
+$g_Q$ 个主范数特征贡献极点项。分别对光滑化核中的两项积分，或对 $(1/u-e^{-v})e^{(1-s)v}$ 在 $v\ge\log u$ 上积分，给出
+\begin{equation}\label{eq:transform}
+ \int_0^\infty R_Q(e^v)e^{(1-s)v}\,dv
+       =\frac{G_Q(s)/s-\Re G_Q(1)}{s-1}.
+\end{equation}
+特征和在实轴上对复共轭不变，故 $1$ 处的点可去。该恒等式的右端是亚纯的，在 $\Re s>0$ 中至多有单极点。若 $u(s)$ 与 $t_\delta(s)$ 分别是 $\psi\bmod Q$ 上 $\mathcal L_{\xi_\psi}$ 与 $\mathcal L_{\xi_\psi\eta}$ 的零点阶数之和，则它在远离 $1$ 处的留数为
+\begin{equation}\label{eq:orders}
+ \frac{u(s)-t_\delta(s)}{\varphi(Q)s(1-s)}.
+\end{equation}
+
+\subsection{二次特征的选取}
+
+我们记录一个零点密度估计，它使 \eqref{eq:orders} 中的符号可在实区间上得到控制。为此，$Q$ 固定，而 $\delta$ 从而 $\eta$ 变化。我们称具有有理素数范数的素理想 $\mathfrak d$ 为\emph{坏}的，如果它在类 $Q/2-1\bmod Q$ 中有一个全正生成元，使得某个 $\mathcal L_{\xi_\psi\eta}$ 在箱 $\sigma_0\le\Re s\le1$、$|\Im s|\le H$ 中消失。
+
+\begin{lemma}\label{lem:aux-twist-count}
+对固定的 $\sigma_0>1/2$、$H\ge0$ 与 $0<\theta<(\sigma_0-1/2)/2$，范数至多为 $X$ 的坏素数个数为 $O_{k,Q,\sigma_0,H,\theta}(X^{1-\theta})$。
+\end{lemma}
+
+\begin{proof}
+证明分为两部分。箱中的一个零点首先由 theta 函数的一个积分的大小来检测，然后对该积分在族上的均方进行界定。我们给出检测估计与平均估计及其导子尺度。
+
+过渡到本原诱导特征会保持箱中的零点，因为缺失的欧拉因子的零点都在 $\Re s=0$ 上。对具有理想系数 $c(\mathfrak n)$ 与实奇偶性 $a=(a_v)$ 的本原特征，设 $W_a$ 为 $n$ 个权 $u^{a_v}e^{-\pi u^2}$（定义在 $\mathbb R_{>0}$ 上）的乘性卷积。记 $\Gamma_a$ 为其梅林变换，$\mu_k$ 为理想莫比乌斯函数。置
+\[
+ \vartheta_c(u)=\sqrt u\sum_{\mathfrak n\ne0}
+         c(\mathfrak n)W_a(N\mathfrak n\,u),\qquad
+ J(c,T)=\int_{1/T}^\infty
+       (|\vartheta_c(u)|+|\vartheta_{\mu_k c}(u)|)\,\frac{du}{u}.
+\]
+理想格上的赫克泊松公式给出 $|\vartheta_c((D u)^{-1})|=|\vartheta_c(u)|$，其中 $D=D_kN\mathfrak f_c\ll_{k,Q}N\mathfrak d$。这里阿基米德符号在每个实位点处选取高斯函数或其第一个奇数倍。本原特征的有限傅里叶变换产生其高斯和，而对偶格包含逆微分理想；这解释了 $D$ 的两个因子。
+
+取 $T^2=C_{k,Q}X$ 充分大，使 $D\le T^2$。若 $\theta<\alpha<(\sigma_0-1/2)/2$，则箱中的一个零点蕴含 $J(c,T)>T^\alpha$，这对一切充分大的 $T$ 成立。为看出这一点，设 $\mathcal M(s)$ 为定义 $\vartheta_{\mu_k c}(u)u^{-1/2}$ 的梅林变换的积分在 $1/T$ 处截断所得的积分。在 $\Re s=1/2$ 上，刚给出的反射把 $|\Gamma_a(s)L(s,c)|$ 界定为 $2J(c,T)$，把 $|\mathcal M(s)|$ 界定为 $J(c,T)$。在直线 $\Re s=B\ge2$ 上，莫比乌斯反演与 $W_a$ 的幂界给出
+\[
+ |\Gamma_a(s)L(s,c)\mathcal M(s)-\Gamma_a(s)^2|
+                 \ll_{k,a,B} T^{-(B-7/6)} .
+\]
+事实上，系数为 $\mu_k c$ 的完整梅林变换是 $\Gamma_a(s)/L(s,c)$，而略去的积分可用 $\sum_{\mathfrak n} |c(\mathfrak n)|W_a(N\mathfrak n u)\ll u^{-7/6}$ 来界定。若 $J(c,T)\le T^\alpha$，则在此带上的三线不等式把箱中零点处的同一差界定为 $O(T^{-(\sigma_0-1/2-2\alpha)/2})$，只要取 $B$ 充分大。然而在零点处，其模为 $|\Gamma_a(s)|^2$，它在固定箱上有下界。
+
+对均方，二次互反律把系数在有限多个族中写成 $c_{\mathfrak d}(\mathfrak n)=b(\mathfrak n)X(\mathfrak n,\mathfrak d)$，其中 $|b|\le1$，而在一个固定有限素理想集 $S$ 之外它是二次剩余符号。有限种选择保留单位的平方类以及 $S$ 处的射线类特征；特别地，该估计计数容许任一坏生成元的素数。在 theta 和的平方中，与 $\mathfrak n\mathfrak m$ 相联系的族变量中的特征是非主的，除非该乘积在 $S$ 之外为平方。当特征非主时，其 $W_{\boldsymbol0}$ 光滑化的理想和在尺度 $T^2$ 上为 $O_\varepsilon((N\mathfrak n N\mathfrak m)^{1/2+\varepsilon})$，这由本原 theta 反射、再对被略去的因子作容斥得到。当乘积在 $S$ 之外为平方时，这两个理想在 $S$ 之外有公共的无平方因子部分。对平方部分与公共部分求和，给出配对权 $(N\mathfrak n N\mathfrak m)^{-1/2-\varepsilon}$ 下绝对收敛的优函数。于是对 $u\ge1/T$，$\vartheta_c(u)$ 的加权二阶矩为 $\ll_\epsilon (T^2)^{1+\epsilon/4}u^{-2\epsilon}$，对任一充分小的 $\epsilon>0$ 成立。对额外系数 $\mu_k$，同样的界成立，这由相同的展开得到。以权 $u^{-\epsilon}du/u$ 应用柯西–施瓦茨，现给出
+\[
+ \sum_{\mathfrak d} W_{\boldsymbol0}(N\mathfrak d/T^2)
+              J(c_{\mathfrak d},T)^2
+       \ll_\epsilon T^{2+5\epsilon/2}
+\]
+对所考虑的每个有限族成立。对 $0<N\mathfrak d\le X$，该权有一个正常数下界。取 $5\epsilon/2<2(\alpha-\theta)$，被检测到的素数个数为 $O(T^{2-2\theta})$，如所断言。
+\end{proof}
+
+我们现在可以证明主定理：每个范数特征的 $L$-函数在 $1/2$ 的右侧非零。
+
+\begin{theorem}\label{thm:technical-endpoint}
+设 $k$ 为全实域。对每个 $q\ge1$、每个狄利克雷特征 $\chi$（模 $q$）以及每个 $\rho$（满足 $\Re\rho>1/2$），我们有 $\mathcal L_k(\rho,\chi\circ N_{k/\mathbb Q})\ne0$。特别地，$\zeta_k$ 在 $0<\Re s<1$ 中的每个零点的实部为 $1/2$。
+\end{theorem}
+
+\begin{proof}
+我们首先借助前一个引理选取二次特征。然后我们固定给定点左侧的一个实点，最后把兰道定理应用于余项的变换。
+
+导入的半平面定理覆盖 $\Re\rho\ge1$。否则置 $Q=18480\,\operatorname{rad}(D_k) f_{\rm ab} q$ 与 $x_0=\Re\rho$。我们在 $\sigma_0=x_0$、$H=|\Im\rho|$ 处应用引理~\ref{lem:aux-twist-count}。剩余次数为一且具有全正生成元 $\delta\equiv Q/2-1\bmod Q\mathcal O_k$ 的素理想，由窄射线类中的素理想定理具有正狄利克雷密度。剩余次数至少为二的素理想密度为零，由部分求和，引理的例外集也如此。我们还可以略去有限多个分歧的有理素数。对任何剩余的好素数，其生成元满足
+\[
+ t_\delta(\rho)=0,\qquad
+ t_\delta(x)\le u(x)\quad(x_0\le x<1).
+\]
+该剩余类给出 $2(\delta+1)\in Q\mathcal O_k$。$\delta$ 在 $\mathcal O_k/Q$ 上诱导的乘法，其行列式为 $(Q/2-1)^n\bmod Q$。由于 $16\mid Q$，这等于 $1$ 或 $Q/2-1$，且 $Q\nmid d+1$。因此这个 $\delta$ 是第~\ref{sec:inputs}~节构造中的一个参数。
+
+这有限多个扭函数是整函数且在 $1$ 处非零，它们的零点孤立。因此可以选取 $1/2<\beta<x_0$，使它足够接近 $x_0$，使得没有扭在实区间 $(\beta,x_0)$ 中消失。由 \eqref{eq:orders}，在实轴上 $\beta$ 右侧的所有留数都非负，其中 $1$ 处的留数取零，并对 $x>1$ 使用导入的半平面定理。
+
+由命题~\ref{prop:one-sided}，函数 $e^{(\beta-1)v}-R_Q(e^v)$ 最终非负。由 \eqref{eq:prime-rem}，它在每个有界区间上连续，因为那里只出现有限多项，且每个新的求和项在其进入点处消失。因此它在该区间上有界且黎曼可积。在 $\Re s>1$ 上，其变换等于 $1/(s-\beta)$ 减去 \eqref{eq:transform}。截断一个有界的初始区间只把该变换改变一个整函数，故所显示的亚纯表达式连同该整修正延拓了截断后的变换。
+
+非负拉普拉斯变换的兰道定理给出在某个有限实收敛横坐标处的奇点。若该横坐标超过 $\beta$，则由在其右侧实轴上的非负性，该奇点将是一个具有正留数的单极点。但其在该处的留数是 \eqref{eq:orders} 的负值（在 $1$ 处为零）。因此积分在 $\Re s>\beta$ 中全纯。由恒等定理，其亚纯延拓在 $\rho$ 处的留数为零。与 \eqref{eq:orders} 比较得到 $u(\rho)=t_\delta(\rho)=0$。$u$ 的每个求和项都非负，故从 $\chi$ 诱导到水平 $Q$ 的特征在 $\rho$ 处的值非零。撤销有限的欧拉因子改变就证明了第一个断言。取 $q=1$、$\chi=1$ 并在开带中应用 $\zeta_k$ 的函数方程即证明第二个断言。
+\end{proof}

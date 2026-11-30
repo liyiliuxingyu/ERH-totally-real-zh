@@ -1,0 +1,59 @@
+\section{Lean 证书}\label{sec:verification}
+
+从第~\ref{sec:literature}~节的三条结果推出主定理的推导已在 Lean~4 中检查。本附录说明形式化证明所在之处、假设了哪些陈述，以及该证明覆盖论文的哪些陈述。我们力求精确刻画证明助手已验证的内容与依赖文献的内容之间的界限。
+
+\subsection{仓库}
+
+该形式化开发把狄利克雷 $L$-函数的广义黎曼假设的 Lean 证明 \cite{AlpogeGRH} 从 $\Q$ 推广到全实域，并引入半平面 $\Rea s>31/32$ 的 Lean 证明 \cite{CuretonThorner}。以下陈述指公开仓库 \cite{ERHLiteratureInputs} 的提交 \texttt{c578e9b}。它是一个自足的 Lean~4.36 项目，其唯一依赖是固定版本的 Mathlib 以及 \cite{CuretonThorner} 的公开形式化；它用标准构建工具构建。它包含 $2{,}613$ 个 Lean 文件，总共约 $1.33$ 百万行：全实域上的证明、三条文献输入的形式陈述、把它们与证明连接起来的适配器，以及最终的定理。
+
+\subsection{所假设的陈述}
+
+第~\ref{sec:literature}~节的三条结果作为公理进入形式化证明。它们在一个文件 \texttt{external.lean} 中声明，该文件是开发中唯一允许出现 Lean 的三条标准公理之外的公理的地方（没有其他文件声明公理），每条公理都附有其确切出处与定理编号。每条公理转录一条印刷陈述，并特殊化到证明使用它的那些域。设 $k$ 取遍全实域。\emph{参数}是如第~\ref{sec:inputs}~节中的三元组 $P=(\varsigma_0,q_0,\delta)$；它确定 CM 域 $F=k(\sqrt{-\delta})$ 与各阶段 $E_j$。
+
+公理 \texttt{averagedColmez} 是 Yuan 与 Zhang 的定理~\ref{thm:lit-colmez} \cite[Theorem~1.1]{YuanZhang} 应用于扩张 $F/k$ 的情形。它断言：对每个参数 $P$ 以及每个族——该族由对每个 CM 型 $\Phi$（$F$ 的）给出的一个定义在某个整数环上、带 $\OO_F$ 作用、型为 $\Phi$ 的阿贝尔概形组成——族中各成员的法尔廷斯高的平均值为
+\[
+ -\frac12\,\Rea\frac{\mathcal L_k'(0,\eta)}{\mathcal L_k(0,\eta)}-\frac14\log\frac{|\operatorname{disc}F|}{|\operatorname{disc}k|},
+\]
+这正是定理~\ref{thm:lit-colmez} 的公式，因为 $|\operatorname{disc}F|/|\operatorname{disc}k|=d_{F/k}\,d_k$。法尔廷斯高在形式化开发中用第~\ref{subsec:lit-colmez}~节的度量定义，它是阿贝尔概形的性质，而不是随概形提供的一个数。高度的伽罗瓦不变性是证明的，不是假设的。
+
+公理 \texttt{dasguptaKakde} 是 Dasgupta 与 Kakde 的定理~\ref{thm:lit-dk} \cite[Theorem~1.3, equation~(6)]{DasguptaKakde} 对每个奇素数 $\ell$ 与每层 $H=E(\mu_{\ell^b})$ 的情形，其中该层属于阶段 $E=E_j$（在 $E^+$ 之上），取 $S$ 为无穷位点与 $\ell$ 上方的位点，取 $T=\{\frakq\}$，其中 $\frakq$ 是一个容许的光滑化素数。它按来源中的方式陈述：在整个环 $\Z[\tfrac12][G]/(1+c)$ 上，对带第~\ref{subsec:lit-dk}~节作用的射线类群的完整 Pontryagin 对偶，并对光滑化 Stickelberger 元素在对合 $x\mapsto x^{\#}$ 下的像。从这个陈述到有限深度处的 $\ell$-主部分以及到命题~\ref{prop:odd-length} 证明中使用的循环呈现的过渡，在形式化开发中被证明，不属于假设的一部分。
+
+公理 \texttt{dkswDyadicUnits} 是 Dasgupta、Kakde、Silliman 与 Wang 的定理~\ref{thm:lit-dksw-unit} \cite[Theorem~1.1, equation~(3)]{DKSW} 对层 $H=E(\mu_{2^b})$（在 $E^+$ 上）的情形，取 $S$ 为无穷位点与二进的位点，$T=\{\frakq\}$。它断言该定理中的单位对 $E^+$ 的每个在 $H$ 中完全分裂的素数存在，并具有其全部三条性质。如第~\ref{subsec:lit-dksw}~节末尾所解释，形式化证明通过这个单位而非通过定理~\ref{thm:lit-dksw-fitting} 处理素数 $2$；该单位的除子给出命题~\ref{prop:odd-length} 的证明所需的、完全分裂素数上方的素数之间的关系。定理适用的域与 $\frakq$ 的条件在每次应用时分别验证。
+
+\noindent 从这些陈述到命题~\ref{prop:odd-length} 的证明所用形式的过渡，本身在 Lean 中证明：Stickelberger 元素与部分 zeta 值的显式组合的等同、从完整对偶到其在有限深度处的 $\ell$-主部分的过渡、Fitting 理想到附着于某一层的循环商的搬运，以及在素数 $2$ 处从定理~\ref{thm:lit-dksw-unit} 的单位推出负类群的零化。因此形式化证明不需要定理~\ref{thm:lit-dksw-fitting}。命题~\ref{prop:odd-length} 的正文使用它，是因为论证写起来更短。
+
+\subsection{已检查的定理}
+
+\cite{ERHLiteratureInputs} 的文件 \texttt{main.lean} 包含七个定理，其陈述除表中的假设外没有其他假设。用 $\mathcal L_K(s,\xi)$ 表示 \eqref{eq:intro-entire-hecke} 的整 $L$-函数；在 Lean 中它名为 \texttt{entireRayHeckeL}。
+
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Lean 定理 & 结论（对 $\Rea s>1/2$） & 在本文中 \\
+\midrule
+\texttt{totallyReal\_normTwist} & $\mathcal L_k(s,\chi\circ\N_{k/\Q})\ne0$，$k$ 全实 & 定理~\ref{thm:intro-main} \\
+\texttt{totallyReal\_poleRemovedZeta} & $(s-1)\zeta_k(s)\ne0$，$k$ 全实 & 推论~\ref{cor:intro-dedekind} \\
+\texttt{totallyReal\_uniformSign} & $\mathcal L_k(s,\xi)\ne0$，$\xi$ 为一致符号 & 定理~\ref{thm:intro-uniform} \\
+\texttt{cm\_normTwist} & $\mathcal L_K(s,\chi\circ\N_{K/\Q})\ne0$，$K$ 为 CM 域 & 定理~\ref{thm:intro-cm} \\
+\texttt{cm\_poleRemovedZeta} & $(s-1)\zeta_K(s)\ne0$，$K$ 为 CM 域 & 定理~\ref{thm:intro-cm} \\
+\texttt{centralConj\_normTwist} & 同上，$K$ 带中心共轭 & 定理~\ref{thm:intro-cm} \\
+\texttt{centralConj\_poleRemovedZeta} & 同上，对 $(s-1)\zeta_K(s)$ & 定理~\ref{thm:intro-cm} \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\noindent 这七个定理连同它们依赖的 $2{,}612$ 个模一起编译。每个定理恰好依赖六条公理：Lean 的三条标准公理（\texttt{propext}、\texttt{Classical.choice}、\texttt{Quot.sound}）以及上文描述的三条公理 \texttt{averagedColmez}、\texttt{dasguptaKakde} 与 \texttt{dkswDyadicUnits}。没有 \texttt{sorry}，也没有使用其他公理。
+
+在公理与主定理之间是连接印刷陈述与证明对象的适配器。它们把来源中的法尔廷斯高与由构造的阿贝尔概形定义的高度等同；它们识别伽罗瓦群在射线类群对偶上的作用，比较标量扩张下的 Fitting 理想，并过渡到有限深度处的 $\ell$-主部分；它们把 Stickelberger 元素与部分 zeta 值的显式组合相匹配，并把它所用的对合与这里的对合相匹配；它们把二进单位的除子翻译成分裂素数处的赋值；并把所有这些特殊化到域 $E_j$ 及其各层。所有这些步骤都被证明。
+
+\subsection{证书未覆盖的内容}
+
+定理~\ref{thm:lit-colmez}、\ref{thm:lit-dk} 与~\ref{thm:lit-dksw-unit} 的证明没有形式化。它们是深刻的定理，我们取自文献。三条声明对上述命名的域断言它们；这些声明是否说出了印刷定理所说的内容，属于阅读的问题，而仓库逐行记录了比较，包括法尔廷斯高与 $L$-函数在 $s=0$ 处的归一化。
+
+第一，定理~\ref{thm:lit-colmez}、\ref{thm:lit-dk} 与~\ref{thm:lit-dksw-unit} 本身的证明。它们是深刻的定理，我们取自文献。
+
+第二，三条公理对印刷定理的忠实性。每条公理都已与其来源比较过，但证明助手无法检查形式陈述是否说出了论文所说的内容。
+
+第三，引言中由半平面内的非消没推出的初等推论：由函数方程对零点的反射，它把临界带中的零点放到直线 $\Rea s=1/2$ 上；以及素理想定理中的误差项。命题~\ref{prop:abelian-norm} 同样不在七个定理之列；它由其证明中给出的分解从 \cite{AlpogeGRH} 的定理推出。
+
+第~\ref{sec:inputs}--\ref{sec:scope}~节中的其他一切都被覆盖：七个定理在 Lean 中由三条公理推出，而这些章节的正文是用通常语言对该推导的记述。

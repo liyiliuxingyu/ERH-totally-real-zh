@@ -1,0 +1,239 @@
+\section{从 theta 行列式到无零点半平面}\label{sec:reduction}
+
+固定如第~\ref{sec:inputs}~节所述的参数 $P$。本节中我们记 $Q=q_0$ 与 $\eta=\eta_{F/k}$，并置 $\xi_\psi=\psi\circ N_{k/\mathbb Q}$，其中 $\psi$ 为模 $Q$ 的特征。我们以 $\mathcal L_\xi(s)$ 表示整 $L$-函数（在 $k$ 上定义，并已除去极点）。置
+\[
+ g_Q=[k\cap\mathbb Q(\zeta_Q):\mathbb Q],\qquad
+ h_Q=[k(\zeta_Q):k]=\varphi(Q)/g_Q .
+\]
+有 $g_Q$ 个特征 $\psi$ 使 $\xi_\psi$ 为主特征。事实上，由理想范数的弗罗贝尼乌斯描述，这些正是分圆伽罗瓦群中在 $\operatorname{Gal}(k(\zeta_Q)/k)$ 上平凡的特征。另一方面，没有 $\xi_\psi\eta$ 是主特征，因为该二次特征在 $(\delta)$ 处分歧，而该理想位于素数 $d$ 上方，且 $d$ 与 $Q$ 互素。
+
+\subsection{两个光滑化素数和}
+
+我们在素数幂上定义两个权，对二者各构造一个已去掉主项的光滑化和，并证明两个余项都按截断的幂次衰减。
+
+对特征 $\xi$ 置 $\Lambda_{k,\xi}(u)=\sum_{(N\mathfrak p)^r=u}\xi(\mathfrak p)^r\log N\mathfrak p$，其中 $r\ge1$；并以 $\Lambda_{k,1}$ 表示完整的无扭和。我们用 $\Lambda$ 表示有理 von Mangoldt 函数。定义
+\[
+ \lambda_Q(u)={\bf1}_{u\equiv1\bmod Q}
+  \bigl(\Lambda_{k,1}(u)-\Re\Lambda_{k,\eta}(u)\bigr),
+ \qquad
+ \lambda_0(u)=\Lambda(u)-n^{-1}\Re\Lambda_{k,\eta}(u).
+\]
+第二个权将 $k$ 上的素数幂与有理素数幂作比较，其中心化方式与第一个权不同。以 $\mathcal D_\xi=\mathcal L'_\xi/\mathcal L_\xi$ 表示对数导数，我们置
+\begin{align}
+ G_Q(s)&=\frac{1}{\varphi(Q)}
+   \left(\sum_{\psi\bmod Q}
+       \bigl(\mathcal D_{\xi_\psi\eta}(s)-\mathcal D_{\xi_\psi}(s)\bigr)
+        -g_Q\right),\label{eq:mean-deriv}\\
+ G_0(s)&=\frac{\mathcal D_\eta(s)}n
+   -\frac{((s-1)\zeta(s))'}{(s-1)\zeta(s)}-1 .\nonumber
+\end{align}
+在 $1$ 处，这些比值按解析延拓理解。对 $i=Q,0$，令 $H_Q=h_Q$、$H_0=1$，并置
+\begin{equation}\label{eq:prime-rem}
+ R_i(y)=\sum_{u\le y}\lambda_i(u)\left(\frac1u-\frac1y\right)
+             -\frac{\log y}{H_i}-\Re G_i(1),\qquad y\ge1 .
+\end{equation}
+Cureton--Thorner 的严格半平面 \cite[Corollary~1.2]{CuretonThorner} 通过 Mellin 反演，对固定的 $P$ 与 $0<c<1/32$ 给出如下估计。
+\begin{equation}\label{eq:tail}
+ |R_Q(y)|,\ |R_0(y)|\le y^{-c}\qquad(y\text{充分大}).
+\end{equation}
+事实上，$\lambda_i$ 的狄利克雷级数等于 $G_i(s)+s/(H_i(s-1))$（对 $\Re s>1$）。我们将其乘以 $y^{s-1}/(s(s-1))$，并沿该半平面内的一条竖直线积分，测度为 $ds/(2\pi i)$。在 $u$ 处的逆 Mellin 核为 $(1/u-1/y)_+$。我们随后将积分线移到 $\Re s=\sigma$，其中 $31/32<\sigma<1-c$。在 1 处的极点贡献 $H_i^{-1}\log y+G_i(1)$，由共轭对称性它是实的。在新积分线上，对数导数为 $O_{P,\sigma}(\log(2+|\Im s|))$，这由固定赫克 $L$-函数的局部零点计数公式以及到其零点的正距离得到。因此剩余积分为 $O_{P,\sigma}(y^{\sigma-1})$，由此得到式~\eqref{eq:tail}。我们将在第二个截断 $x_1$ 处使用该估计，其中 $x_1\ge x^{10^6}$。
+
+\subsection{辅助数据及其素数和}
+
+我们记录归约中使用的行列式估计。我们先描述辅助数据及其尺度，然后证明这样的数据存在，最后定义依附于它们的素数和。
+
+长度为 $x$ 的可容许数据尤其包含：塔的阶段 $j$、由 $m$ 个 theta 提升组成的链、权 $b$，以及位点集合 $\Phi_b\subset\Phi_j$，它由指定实行中分圆坐标为 $-1$（模 $Q$）的位点组成。令 $\Phi_a$ 为该行中坐标为 $1$（模 $Q$）的位点集合。记 $A=|\Phi_a|$、$B=|\Phi_b|$、$f=|\Phi_j|$、$a=xb$、$L=\log b$。对 $\tau\in\Phi_j$，令 $\kappa_\tau=b$ 在 $\Phi_b$ 上，其余处令 $\kappa_\tau=a/x_1$。这些参数满足
+\begin{equation}\label{eq:data-scales}
+ m\ge\sqrt x,\qquad j\ge\log x,\qquad
+ A\le B L,\qquad f=[k:k^{\rm ab}]\,A\,\varphi(Q)=n A h_Q.
+\end{equation}
+该次数恒等式如下得到。$k^{\rm ab}$ 的导子整除 $Q$，故 $k\cap\mathbb Q(\zeta_{q_1})=k^{\rm ab}$。素理想 $(\delta)$ 在 $F/k$ 中分歧且与 $q_1$ 互素，因此 $F\cap k(\zeta_{q_1})=k$。在指定的实嵌入上方，分圆坐标是固定 $k^{\rm ab}$ 的自同构，而 $F$ 的嵌入由 CM 型固定。在选取稀疏子集之前，$+1$ 与 $-1$（模 $Q$）处的纤维大小均为 $A=\varphi(q_1)/\varphi(Q)=q_1/Q$。这里我们用到复共轭固定实域 $k^{\rm ab}$，以及 $q_1,Q$ 具有相同的素因子。
+
+\begin{lemma}\label{lem:admissible-choice}
+对固定的 $P$ 与 $S_P$，每个充分大的整数 $x$ 都存在一个数据，其源剖面为 $S_P$，尺度如式~\eqref{eq:data-scales} 所示。这里 $x_1=\lfloor e^W\rfloor$，其中 $W=\exp(\sqrt{100Qd+2}\sqrt{\log x\log\log x})$。该数据包含互不相同的水平素数 $p_0,p_1$，满足 $10\log b\le\log p_i\le11\log b$；包含一个半水平 $\pi\in\mathcal O_F$，满足 $\pi\bar\pi=M=p_0p_1$；还包含一个分裂的终端素数 $N=\pi_N\bar\pi_N$，其中 $\pi_N\in\mathbb Z[i]$。该数据的重位点可以取成对所有不超过 $5Rk_D$ 的素数都稀疏，其中 $R$ 是目标秩，$k_D=R+1-m$ 是源秩。此外
+\[
+ \log b\le2\exp\!\left(6\sqrt{100Qd+2}\sqrt{\log x\log\log x}\right).
+\]
+\end{lemma}
+
+\begin{proof}
+我们先固定尺度、构造重位点的稀疏集，并验证其稀疏性。随后我们通过在射线类域中分裂素数的加权计数来选取两个素数，最后选取第三个分裂素数。
+
+\emph{第 1 步：尺度与稀疏集。}
+令 $m$ 为不小于 $\sqrt x$ 的最小 2 的幂，令 $R$ 为不小于 $x^5$ 的最小 3 的幂（故 $R$ 为奇数），并置 $2^j=m^{22}$、$k_D=R+1-m$。它们分别是链的长度、目标秩、塔的阶段与源秩。记
+\[
+ W=\exp\!\bigl(\sqrt{100Qd+2}\sqrt{\log x\log\log x}\bigr).
+\]
+取 $x_1=\lfloor e^W\rfloor$，并令 $b$ 为 $q_1x_1$ 的倍数中超过 $\exp(W^6)$ 的最小者。于是 $W^6\le L\le W^6+1$，只要 $x$ 充分大。记 $\ell_0=q_1/(3Q2^j)$，故 $\ell_0\asymp j$。我们需要有 $B\ge A/W^6$ 个标号位于 $-1$ 的纤维中，并且不存在三个标号，使得后两者与第一个之比分别等于 $\pm p^i,\pm p^{i'}$（即模 $p$ 之外的 $q_1$ 部分），其中 $0<i<i'<\ell_0$ 且 $p\le5Rk_D$。
+
+对稀疏集，我们取标号 $-(1+3\ell_0 Q)^e$，其中指数按如下方式选取。令 $h=\lceil99Qd\log x/\log W\rceil+1$。由定义，$W\le 2^j\le W^h$、$(2\ell_0)^h\le W$ 与 $3\ell_0 h2^h\le W^3$ 对大的 $x$ 都成立。中间的不等式成立，因为 $h\log(2\ell_0)/\log W\to99Qd/(100Qd+2)<1$。取最大的 2 的幂 $D_0$，使得 $D_0^h\le2^j/W$，于是 $D_0\le W$。在 $\{0,\ldots,D_0-1\}^h$ 中，某个以零为中心的球面至少含 $D_0^h/(hD_0^2)$ 个点，这可通过计算可能的平方范数看出。我们将这些点的各位数字按基 $2\ell_0 D_0$ 读出，作为指数 $e$。这些指数小于 $2^j$，并给出互不相同的标号，因为 $1+3\ell_0 Q$ 的阶为 $2^j$（模 $2^{j+v_2(Q)}$）。它们的数目至少为 $A/W^6$，这由 $2^j<W(2D_0)^h$ 与 $A=3\ell_0 2^j$ 得到。
+
+\emph{第 2 步：稀疏性。}
+对奇素数 $p$，将两个假定的比值分别取 $2i'$ 与 $2i$ 次幂，得到 $2i'e_2\equiv2(i'-i)e_1+2i e_3\bmod 2^j$。这里没有数字进位，且两端都小于 $2^j$。于是中间的数字向量是同一球面上另外两个向量的凸组合，从而三者重合。这将给出 $p^{2i}\equiv1\bmod 2^{j+1}$，而 $2^j\le2i(p+1)$ 由 $p^{2i}-1$ 的赋值给出。但 $2\ell_0(5Rk_D+1)<2^j=m^{22}$ 对大的 $x$ 成立，矛盾。对 $p=2$，所有标号都约化为 $-1\bmod 3\ell_0$。第一个比将给出 $4^i\equiv1\bmod 3\ell_0$，而 $4$ 在该处的阶为 $\ell_0$。这就证明了命题~\ref{prop:lower-coefficient} 中所用的稀疏性。
+
+\emph{第 3 步：射线类域及其单位根。}
+为选取 $p_0,p_1$，令 $B_0$ 为 $F$ 的固定正规闭包，令 $q_2=(Qd)^{j+6}$，并令 $H$ 为 $B_0$ 的模 $\mathfrak q=q_2^2\mathcal O_{B_0}$ 的射线类域。置 $g_H=|\mu(H)|$ 与 $V_0=21L/2$。射线正合序列与导子--判别式公式给出
+\[
+ [H:B_0]\le h_{B_0}N\mathfrak q,\qquad
+ \operatorname{rd}(H)\le\operatorname{rd}(B_0)q_2^2 .
+\]
+两个素前驱被迫共享的公因子可以在原域上计算。令 $K$ 为 $k$ 的正规闭包，并令 $t_k>0$ 生成 $\operatorname{Tr}_{K/\mathbb Q}(\mathcal O_K)$。则
+\[
+                  g_H=q_2^2 t_k .
+\]
+事实上，对 $\ell\mid Q$，由 Hensel 引理与式~\eqref{eq:radicand}，$-\delta$ 的每个共轭在每个 $K$ 的、$\ell$ 上方的完备化中都是平方（在 2 处，$-\delta\equiv1\bmod 8$）。因此 $B_0$ 在这些处的完备化与 $K$ 的相同。在 $d$ 处，域 $K$ 非分歧且 $B_0/K$ 是多二次的，故分歧是驯顺的。在 $Qd$ 之外，$F$ 的所有共轭都非分歧。由于整迹在驯顺分歧的局部扩张上是满射，由此得到 $\operatorname{Tr}_{B_0/\mathbb Q}(\mathcal O_{B_0})=t_k\mathbb Z$。
+
+对 $\ell\mid Qd$，置 $a=v_\ell(q_2^2)$。对数将 $1+\ell^a\mathcal O_{B_{0,v}}$ 与 $\ell^a\mathcal O_{B_{0,v}}$ 等同（在 $v\mid\ell$ 的每个位点处），因为 $a>1/(\ell-1)$，并且它将范数变为迹。于是局部范数像的乘积为 $1+\ell^{a+v_\ell(t_k)}\mathbb Z_\ell$。在 $Qd$ 之外，非分歧局部单位的范数给出整个 $\mathbb Z_\ell^\times$。由互反律，这些正是射线单位的分圆像。每个局部单位在阶与其剩余特征互素的单位根上作用平凡，因此这些像独立变化。从而 $H\cap\mathbb Q^{\rm cyc}=\mathbb Q(\mu_{q_2^2t_k})$，这给出所述的阶数，因为 $4\mid q_2^2$。
+
+\emph{第 4 步：分裂素数的加权计数。}
+令 $S_0$ 为整除 $Qd$ 的素数集合。对一个 $S_0$ 的子集，可以再添上一个素数 $\ell\le\exp(V_0/1024)$（在 $S_0$ 之外），置 $h=g_H$ 乘以其各元素之积，$J=H(\mu_h)$。在 $J$ 中完全分裂可对同一个素数同时检验射线条件与 $p\equiv1\bmod h$。我们给 $p$ 以权 $(1-8|\log p-V_0-1/8|)_+\log p$。固定底 $B_0$\footnote{带有此帐篷函数与此域大小条件的相对误差陈述见 \nolinkurl{SplitPrimeWindows.lean} 第 3094--3104 行，位于修订版 \texttt{79dc3cfd5ebb} 的 \nolinkurl{grh/src/New/Reduction/Zeros} 中。}上的射线类分裂素数估计给出在 $J$ 中分裂的素数的总权为
+\[
+ \frac{c_{\rm tent}e^{V_0}}{[J:\mathbb Q]}
+           \bigl(1+O(e^{-V_0/72})\bigr),\qquad
+ c_{\rm tent}=\int_0^{1/4}(1-8|z-1/8|)e^z\,dz .
+\]
+事实上，$B_0$ 上的射线特征正交性给出主密度 $[B_0:\mathbb Q]/[J:\mathbb Q]$，且每个分裂的有理素数给出 $[B_0:\mathbb Q]$ 个次数为 1 的素理想。围道估计使用该固定底上特征的一致半平面 \cite[Corollary~1.2]{CuretonThorner}。这里的导子与次数容许量为 $[J:\mathbb Q](1+V_0+\log(N\mathfrak q\, h))\le e^{V_0/1000}$。事实上 $g_H=q_2^2t_k$，射线次数界给出 $\log g_H,\log[H:\mathbb Q]=O_P(\log x)$、$\log h\le V_0/1024+O_P(\log x)$，以及 $L/\log x\to\infty$。
+
+对分裂素数置 $r_p=(p-1)/g_H$。在 $\ell\in S_0$ 处，$r_p$ 被 $\ell$ 整除会额外强加一个分圆层，其相对次数为 $\ell$。于是对 $S_0$ 做容斥，保留了主项的比例 $\prod_{\ell\mid Qd}(1-1/\ell)=\varphi(Qd)/(Qd)$，即满足 $(r_p,Qd)=1$ 的那部分，从而权为 $\gg_P e^{V_0}/[H:\mathbb Q]$。在 $S_0$ 之外，额外的次数为 $\ell-1$。同样的计数再加上一个素数表明，在归一化后的剩余权中，$\ell\mid r_p$ 的概率至多为 $9/(8(\ell-1))$，直到上述指数截断为止。
+
+\emph{第 5 步：两个素数。}
+我们以该权独立地抽取两个素数。它们具有低于截断的公因子的概率至多为 $\sum_{n\ge5}(9/(8(n-1)))^2<1/2$。对每个第一个素数，高于截断的素因子至多有 $O(1)$ 个，因为 $\log r_p\le V_0+1$。对每个这样的 $\ell$，等差数列 $p'\equiv1\bmod\ell$ 在窗口中含有 $O(e^{V_0}/\ell+1)$ 个整数，每个的权为 $O(V_0)$。由剩余权的下界，其比例一致地为 $o(1)$。由同样的概率界，期望和 $\sum_{\ell\mid p-1}\log\ell/(\ell-1)$ 为 $O_P(1)$，并用到 $\sum_{\ell}\log\ell/(\ell-1)^2$ 的收敛性。Markov 不等式使我们能对两个素数同时控制这个和，同时保留一对互素的 $r_p$。由于 $r_p>1$ 处处成立，这两个素数互不相同。它们的对数落在 $[10L,11L]$ 中，且 $\gcd(p_0-1,p_1-1)=g_H$。
+
+\emph{第 6 步：两个素数之上的元素，以及第三个素数。}
+对任一个素数，取 $\beta\equiv1\bmod\mathfrak q$，使它在 $B_0$ 中生成该素数上方的一个素理想，这里用到在 $H$ 中的完全分裂。令 $\operatorname{Gal}(B_0/F)$ 通过左乘作用在 $\operatorname{Gal}(B_0/\mathbb Q)$ 上。$F$ 上 CM 共轭的一个提升正规化该子群，且其平方属于它。它成对地交换所得的轨道，因为若它固定某个轨道，该提升就会属于该子群。将每一对中一个轨道上的 $\sigma(\beta)$ 相乘，得到 $F$ 的一个整元素，它模 $q_2^2$ 同余于 1。它与自身的共轭之积为 $N_{B_0/\mathbb Q}\beta=p$。将由此得到的两个元素（每个素数对应一个）相乘，得到 $\bar\pi$，满足 $p_0p_1=\pi\bar\pi$。
+
+在固定 $M=p_0p_1$ 与各权之后，置
+\[
+ Z=m f^{-1}\sum_{\tau}\log\kappa_\tau
+        +(m-1)\log\!\left(M\operatorname{rd}(E_j)/(2\pi)\right)
+        -\tfrac{15}{2}L .
+\]
+这里 $mL\le Z\le24mL$。在该中心处，分裂素数估计连同强加的同余 $N\equiv1\bmod q_2^2$，给出 $B_0$ 中一个分裂素数，满足 $Z\le\log N\le Z+W$。模的对数为 $O_P(\log x)$，且 $W\le\sqrt L$。由于 $q_1$ 整除 $q_2^2$，$N$ 在 $E_j$ 中分裂。又 $N\equiv1\bmod4$，故 $N$ 是两个平方之和，从而 $N=\pi_N\bar\pi_N$（其中 $\mathbb Z[i]\subset\mathcal O_{E_j}$）。尺度、权与水平的选取与带标记导数的标量无关。给它们配上指定的 $s_{j,\tau}$ 就得到所述的源剖面 $S_P$。
+\end{proof}
+
+我们现在定义行列式计算中的有限位点项。对素理想 $v\mid p$（它属于 $k$），以 $e_v,f_v$ 表示其分歧指数与剩余次数。对 $u=p^r$（$r\ge1$），置
+\[
+ w_v(r)=\tfrac12\left(1-
+     {\bf1}_{f_v\mid r}\,\Re(\eta(v)^{r/f_v})/e_v\right),
+\]
+其中若 $f_v\nmid r$，则被减去的项为零。在指定实行中定义 $\kappa^*_{v,u}(\tau)=b$，若 $f_v\mid r$ 且 $\Phi_b$ 中存在位点，其坐标等于 $-u$ 乘以 $\tau$ 的坐标后模 $q_1$。在其余情形（包括其他行），置 $\kappa^*_{v,u}(\tau)=a/x_1$。以 $z_+=\max(z,0)$ 记，素数和为
+\[
+ s_{\rm fin}(y,\tau)=
+   \sum_{p^r\le a}\log p\,
+       \left\langle 2w_v(r)
+       \left(\frac{y}{p^r}-\kappa^*_{v,p^r}(\tau)\right)_+
+       \right\rangle_p ,
+\]
+其中平均取遍 $k$ 的各位点。最后，置
+\begin{align*}
+ s_{\rm main}&=a\left(\log a-\frac1f\sum_{\tau\in\Phi_j}\log\kappa_\tau
+                          +\Re G_0(1)\right),\\
+ \Delta_D&=\sum_{\tau\in\Phi_a}\bigl(s_{\rm fin}(a,\tau)-s_{\rm main}\bigr).
+\end{align*}
+
+\subsection{两条链与列的选择}
+
+$\mathbb Q$ 上的行列式方法在 \cite{AlpogeGRH} 中发展。我们描述 $k$ 上的构造，并完整给出与有理情形不同的论证；那些原封不动沿用的论证则引自该文。本小节中我们引入两条埃尔米特空间链及其端点上的形式空间，固定庞加莱映射的归一化，陈述该归一化下的 Petersson 估计，并完成选择论证。
+
+置 $t=5R$。上链经过标准正定空间 $X_i$，其秩为 $k_D+i(t+1)$。下链经过空间 $Y_i$，秩为 $R+it$，负指数为 $\lfloor(m-i)/2\rfloor$（在 $E_j^+$ 的每个实位点处）。特别地，$Y_0$ 的负指数为 $m/2$，而 $Y_m$ 是正定的。对 $i<m$，$Y_i$ 的一个 Gram 矩阵是 $X_i$ 上的恒等与一个大小为 $m-1-i$ 的反对角块的正交和，配对元素为一，且当块的大小为奇数时中间元素为 $-N$。在 $i=m$ 处，$Y_m$ 是 $X_m$ 的余维一子空间。
+
+令 $V_X$ 为正定源群 $U(X_0)$ 上的形式空间（采用其类坐标与 Bessel 坐标），并令 $V_{\rm src}\subset V_X$ 为终端素数处迹算子的公共核。水平变化的有限群 $\bar G$（在 $p_0,p_1$ 处变化）酉地作用在 $U(Y_0)$ 上的主水平形式空间上。其中心正交投影子 $e_0$ 选出允许的局部类型。以 $V_T$ 表示该投影子的像，并置 $d_X=\dim V_X$、$u=\dim V_{\rm src}$、$d_T=\dim V_T$。
+
+我们指定庞加莱映射 $\mathcal P\colon V_X\to V_{\rm prin}(Y_0)$ 的归一化。在有限位点处，我们选取一个斜伊代尔 $\delta_f$，它在局部生成 $E_j$ 的绝对不同。对整体斜元素 $\varpi$，比值 $\varpi/\delta_f$ 由 CM 共轭固定。我们按此比值在简单根坐标上膨胀有限 Bessel 格。这使得整格上的加性特征可以在 $\delta_f$ 的自对偶坐标中读出。在无穷处，我们在指定的离散序列型处使用完整的 Bessel 函数。
+以 $v$ 记主水平的体积，$w$ 记其与有限 Bessel 子群交的体积，$\nu$ 记有理单幂格在实单幂格中的余体积。
+
+在庞加莱级数中，我们在每个类代表处、经过逆中心平移之后表示源形式。对主水平测试形式 $y$，展开其与级数的 Petersson 配对给出 $v$ 乘以一个轨道积分之和。实 Bessel 函数在相应点与余向量处的 Bessel 周期给出 $w$ 乘以同一个和。有限陪集分别给出 $v$ 与 $w$，而由这些函数的积分公式，实积分是一致的。单幂截断在每个轨道上的和为 1，且级数绝对收敛。于是由 Petersson 配对非退化，将余向量乘以 $v/w$ 就把周期映射等同于整个源上的原始级数 $\mathcal P$。用正规化主水平的整 $k_f$ 作有限标架变换，会把一个测试函数按 $y(g)\mapsto y(k_f g k_f^{-1})$ 拉回，并把一个剩余平移 $s$ 变为 $k_f^{-1}s k_f$。回到原标架，每一列都给出相同的周期。特别地，余向量在任何扭、源形式或平移被选取之前就已固定。
+
+置 $P_*=(v\nu)^{-1/2}\mathcal P$。在这些坐标下，$k$ 上该数据的 Petersson 估计为
+\begin{align}
+ \|e_0P_*|_Z\|_{\rm HS}^2
+     &\ge \dim Z-5d_X/b^4
+                         &&(Z\subset V_{\rm src}),\nonumber\\
+ \frac{d_T}{|\bar G|}\sum_{s\in\bar G}
+        \|P_*^*sP_*\|_{\rm HS}^2
+     &\le (1+9/b^4)d_X^2. \label{eq:period-moments}
+\end{align}
+这里 $\|\cdot\|_{\rm HS}$ 是 Hilbert--Schmidt 范数。这些估计如下得到。在展开后的 Gram 算子中，Bessel 子群贡献恒等。其补的 Hilbert--Schmidt 范数平方至多为 $d_X/b^{12}$。两个被省略的局部类型集合的总 Plancherel 份额至多为 $b^{-8}$，它们在周期上的投影质量至多为 $4d_X/b^4$。这些界给出限制到 $Z$ 上的第一个估计。对第二个估计，函数 $s\mapsto\|P_*^*sP_*\|_{\rm HS}^2$ 是正型的，因为它是 $P_*P_*^*$ 在共轭下的矩阵系数。其展开后的主项对 $\bar G$ 求和后，等于 $d_X^2$ 除以形式度与质量之积。$V_T$ 的维数估计界定 $d_T$ 不超过该乘积乘以 $|\bar G|$。两个计算都用到膨胀后格的单幂余体积。终端迹估计给出 $u\ge(1-b^{-8})d_X$。
+
+我们给出选择论证，因为整列将来自这个特定的源子空间。该论证贪心地选取平移，并界定每次选取后目标中仍然缺失的比例。置 $A_0=e_0P_*|_{V_{\rm src}}$，并把 $A_0A_0^*$ 的特征值截断为不超过 1，得到正压缩 $J_0$。记 $t_0=\operatorname{tr}J_0$。把第一个估计应用于 $A_0^*A_0$ 的特征值小于 1 的源特征空间，得到 $u-5d_X/b^4\le t_0\le\min(u,d_T)$。令 $K$ 为 $sJ_0s^*$ 在 $\bar G$ 上的平均。对 $J_0\le e_0P_*P_*^*e_0$ 取平均，把 $K$ 界定为到 $V_T$ 的压缩，也就是平均 $sP_*P_*^*s^*$ 的压缩。平方的迹在正序下增大，而正交压缩减小 Hilbert--Schmidt 范数。于是展开最后一个平均的平方并利用式~\eqref{eq:period-moments}，得到
+\[
+ 0\le v_0:=d_T\operatorname{tr}(K^2)/t_0^2-1
+         \le (1+9/b^4)d_X^2/t_0^2-1=O(b^{-4}).
+\]
+
+若所选像的正交补投影子 $Q'$ 的秩为 $q'd_T$，则下一个平移至少能增加 $\operatorname{tr}(Q'K)$ 个维数。事实上，$Q'sJ_0s^*Q'$ 的秩支配其迹，且其像落在新列的投影中。减去 $Q'$ 与 $K$ 的标量部分并应用柯西--施瓦茨不等式，得到 $\operatorname{tr}(Q'K)\ge t_0(q'-\sqrt{q'(1-q')v_0})$。于是对缺失比例 $q_j$（在 $j$ 次贪心选择后），
+\[
+ \sqrt{q_j}\le \sqrt{v_0}+
+        (1-\sqrt{v_0})(1-t_0/(2d_T))^j.
+\]
+为看出单步不等式，当 $q_j>v_0$ 时，把 $q_j-q_{j+1}$ 的界除以 $\sqrt{q_j}+\sqrt{q_{j+1}}\le2\sqrt{q_j}$。当 $q_j\le v_0$ 时利用单调性。现在取 $j=\lfloor(d_T/u)\log(1+2b^2)\rfloor$。由于 $t_0/u=1-O(b^{-4})$ 且 $t_0\le d_T$，最后一个幂的指数界给出 $\sqrt{q_j}\le(\sqrt{\mathrm e/2}+o(1))/b<2/b$。
+去掉重复的平移，得到一个集合 $\mathcal T$，满足
+\begin{equation}\label{eq:period-selection}
+ |\mathcal T|u\le d_T\log(1+2b^2),\qquad
+ \dim\sum_{s\in\mathcal T} e_0s\mathcal P(V_{\rm src})
+       \ge(1-4/b^2)d_T .
+\end{equation}
+谱截断只选取了群元素。\eqref{eq:period-selection} 中的每个像都由原始源格基的像张成。
+
+\subsection{整源的指数}
+
+本小节定义在有限读数下一个格在另一个格中的指数，并记录把一个列列表清入子格所需代价的公式。下面的引理随后界定在例外读数处所用的整源子格的指数，以及终端整性条件的代价。
+
+在 $p$ 上方的一个有限读数处，令 $O$ 为其赋值环，赋值归一化使 $v(p)=1$。对满秩格 $S\subset M$，置 $\ell_p(M/S)=v(\det H)$，其中 $H$ 的列给出 $S$ 的一组基在 $M$ 的一组基下的坐标。在离散赋值环上，这等于商模的长度除以绝对分歧指数。用行列式给出的定义在非离散读数处也适用，且它在赋值域扩张下不变。令 $M_0$ 为 $V_X$ 中的整格，并置 $M_{\rm src}=M_0\cap V_{\rm src}$。
+
+我们记录该指数如何作用于一个特定的列列表。令 $B$ 为它们在 $M$ 中的坐标矩阵。我们说整方阵 $C$ 把该列表清入 $S$，若 $BC$ 的列属于 $S$。以 $I_d(H,B)$ 表示增广矩阵 $[H\ B]$ 的极大子式理想，其中 $d=\operatorname{rank}M$。则
+\begin{equation}\label{eq:list-clearing-index}
+ \min_C v(\det C)=v(\det H)-v\bigl(I_d(H,B)\bigr)
+                  \le \ell_p(M/S).
+\end{equation}
+为证明这一点，我们用整可逆的行变换与列变换把 $H^{-1}B$ 对角化，这是可行的，因为每一步中赋值最小的元素整除其余所有元素。对每个非零对角元素 $s$，列组合的相应系数必须落在 $O\cap s^{-1}O$ 中。这些允许组合的一组基达到最小值 $\sum_s\max(0,-v(s))$，且对线性相关的列表也如此。另一方面，$[1_d\ H^{-1}B]$ 的极大子式生成 $H^{-1}B$ 的全部子式理想，包括空子式 $1$。该理想的赋值为 $\sum_s\min(0,v(s))$。乘以 $H$ 便证明了该公式。
+
+\begin{lemma}\label{lem:source-index}
+在首次回归为 $h$ 的例外读数处，第~\ref{sec:inputs}~节的子格 $S_p=Y^mM_{\rm src}+p^{z_p}M_{\rm src}$ 满足
+\begin{equation}\label{eq:cycle-colength}
+ \ell_p(M_{\rm src}/S_p)
+     \le \frac{d_X}{h}\left(\frac{2fa}{p}+\frac1{m^2}\right).
+\end{equation}
+在 $p=N$ 处，施加终端整性条件的代价至多为 $d_Xmfb$。
+\end{lemma}
+
+\begin{proof}
+证明分三部分。我们先对每个 Frobenius 循环应用分裂赫克初等因子估计，再把各算子相乘，从而证明满秩整格上的余长度界。随后借助终端标量平移过渡到源格。最后处理终端整性条件。
+
+对选定的素数 $w$，令 $s_w=d_w/h$、$P_h=p^h$。若 $\tau$ 是 $w$ 处的一个长行，则 $s_w$ 个行（位于 $w,\bar w$ 处）为 $(c g^h)^i\tau$，其中 $g$ 是算术 Frobenius，$c$ 是共轭。
+我们在自变量上把奇指标嵌入与 $c$ 复合。所得的 $\mathcal O_{E,w}$ 的映射都诱导 $w$，且每个都是其前一个的 $P_h$ 次幂，模 $p$。该同余在扩系数之前就模 $p$ 成立，因为 $E_w$ 非分歧。剩余域的大小为 $P_h^{s_w}$。每侧有 $s_w/2$ 个行，这些行上的源表示是次数为 $a$ 的对称幂（在 $k_D$ 个变量中）的张量积，对侧取对偶作用。
+
+我们现在为该 Frobenius 循环建立分裂赫克初等因子估计。该估计中，令 $A$ 为从整的类坐标与权坐标重构形式的映射。在 $p$ 上方的整类代表将它的像与 $M_0$ 等同。在这些坐标中，相邻者给出边算子 $T_{\rm edge}$（包括缩放），使得 $Y_w A=A T_{\rm edge}$。
+循环长度为 $s_w$，在其剩余嵌入上的步长是 $P_h$ 次幂映射，且只有 $w$ 处的水平必须包含极大紧子群。
+在归一化 $Y_w=p^{a s_w/2}T_w$\footnote{单循环长度估计见 \nolinkurl{ElementaryDivisorTheorem.lean} 第 1420 行，位于 \nolinkurl{grh/src/New/UpperBound/ElementaryDivisors}。整赫克实现及其乘积见 \nolinkurl{grh/src/New/UpperBound/Divisibility/HeckeEdges.lean} 第 841 与 989 行，修订版 \texttt{79dc3cfd5ebb}。}下，估计对 $\theta=(m^2 f)^{-1}$ 与 $r=r_p$ 给出，
+\[
+ \frac{\ell_p(M_0/(Y_wM_0+p^{z_p}M_0))}{d_X}
+ \le (1+\theta/60)s_w a
+       \left(\frac1{2 P_h^{2r}}+\frac{r}{k_D P_h}\right)+\theta z_p .
+\]
+这里，位于该对之外的张量因子贡献整的可逆基变换。
+
+我们检验该估计的假设。要把它应用于类坐标，需要一个自由的源水平，它在 $w$ 处包含极大紧子群。
+至于自由性，两个主约化具有不同的剩余特征。
+同时属于两个同余核的有限稳定化子，对这两个特征中的每一个都是素数幂阶群，从而是平凡的。
+至于紧子群，定义它的同余集中在 $p_0,p_1,N$ 处，这些素数都大于 $x_1$，故该水平包含所需的紧子群。
+该估计所需的大次数不等式一致成立：$2r\le k_D$、$(2s_w^2 k_D a)^2\le p^m$ 以及 $18s_w^3k_D^3h P_h^{2r}/\theta\le a$ 对大的 $x$ 成立。
+事实上，$h\le r$、$r=O(\log m)$、$\log a=o(m)$。当 $r=1$ 时有 $P_h^{2r}=p^2\le x_1^2$。当 $r>1$ 时有 $p<m$ 与 $p^r<mp$，因此 $\log(P_h^{2r})=O((\log m)^2)$。两种情形下都有 $P_h^{2r}\le\sqrt b$ 对大的 $x$ 成立，而其余因子是 $x$ 的多项式。
+
+由于 $m\le p^r$ 且 $rm\le k_D$，括号中的项至多为 $3/(2mp)$。接下来我们把各算子相乘。假设一个列表已经位于 $F M_0+p^{z_p}M_0$ 中（对某个前缀 $F$）。取它们在 $F$ 下的原像，模 $p^{z_p}M_0$。把这些原像组成的列表清入 $Y_wM_0+p^{z_p}M_0$，就用同一个矩阵把给定的列表清入 $F Y_w M_0+p^{z_p}M_0$。于是行列式赋值在各因子间相加。我们把它应用于 $M_0$ 的一组基，以及 $Y^m$ 的乘积。以 $e_w'=a s_w/2$ 记，每维的归一化余长度至多为
+\[
+ (1+\theta/60)\frac{3}{p}\sum_{w\in\mathscr W} e_w'
+              +m|\mathscr W|\theta z_p .
+\]
+互不相交的素数对至多使用 $2f$ 个嵌入，故 $\sum_w d_w\le f$ 且 $h\sum_w e_w'\le af/2$。此外 $m\mid d_w$ 且 $h$ 为奇数，于是 $m\mid s_w$ 且 $hm|\mathscr W|\le f$。利用 $z_p\le2mfa/p+1$ 便证明了 $M_0$ 上的式~\eqref{eq:cycle-colength}：$fa/(hp)$ 的系数至多为 $61/40+2/m\le2$。
+
+对整迹条件，令 $C_v$ 为 $v\mid\pi_N$ 处终端标量平移的循环群，其生成元 $z_v$ 的阶为 $N-1$（模源水平）。由于它们的支撑互不相交，这些群给出 $C=\prod_v C_v$ 在源类上的作用。去掉终端行条件后仍保留两个主约化，故较大的水平仍有平凡稳定化子。由此 $C$ 自由作用：固定一个类的标量将给出较大的水平中的一个有理稳定化子，从而它已在源水平中。沿每个轨道用这些平移取代表，就把该轨道的格与 $O[C]$ 与整权格的张量积的一个副本等同，其中 $O$ 是系数环。
+在 $O[C_v]$ 上，迹 $\sum_i z_v^i$ 的核是增广理想 $(1-z_v)O[C_v]$。增广在 $O$ 上分裂，故张量这些分解得到
+\[
+ M_{\rm src}=\prod_{v\mid\pi_N}(1-z_v)M_0 .
+\]
+该乘积与 $Y$ 交换，并把满格商映满 $M_{\rm src}/S_p$。这就证明了式~\eqref{eq:cycle-colength}，包括 $p\mid N-1$ 的情形。
+
+剩下处理终端整性条件。在 $N$ 处，令 $L$ 与 $L^\vee$ 分别表示在终端行格及其对偶上为整的源形式模。所需的子格为 $S_N=M_{\rm src}\cap(U_N^{m/2})^{-1}L$。
+在适配该格及其对偶的代表中，从对偶过渡到行格会把每个权坐标乘以 $N$ 的幂，幂次等于它在最后一个变量中的次数。$k_D$ 个变量的置换保持这些次数之和，故对取遍所有类的基，最后一个变量中的和为 $d_X|\Phi_a|a/k_D$。由于 $M_0\subset L^\vee$ 且 $U_N L\subset L^\vee$，我们可以把一个列表从 $M_{\rm src}$ 清入 $L$，施加 $U_N$，并在 $m/2$ 次应用中的每一次之后再次清入。由线性性，这些清入矩阵之积把原列表送入 $S_N$。该乘积的行列式代价至多为 $(1+m/2)d_X|\Phi_a|a/k_D\le d_X mfb$，因为 $a=xb$、$x\le k_D$ 且 $|\Phi_a|\le f$。
+\end{proof}

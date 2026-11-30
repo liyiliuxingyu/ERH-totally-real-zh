@@ -1,0 +1,2890 @@
+\section{Theta sections, marked derivatives and odd classes}\label{sec:inputs}
+
+This section constructs the arithmetic and geometric objects attached
+to $k$ and proves the local estimates on which the comparison of
+Section~\ref{sec:reduction} rests. As explained in
+Section~\ref{sec:overview-passage}, we fix a CM extension
+$F=k(\sqrt{-\delta})$ and a cyclotomic tower $E_j$ above it, and we
+realize the theta kernel on CM abelian varieties with multiplication
+by the rings of integers of the $E_j$. We first construct the theta
+line and a primitive section whose torsion values are integral, and
+we determine its archimedean size. We then compute the heights of the
+marked derivatives, which supply the archimedean main term, and show
+that Galois conjugation transports marked Taylor coefficients from
+one CM type to another. The remaining subsections treat the finite
+places: three local facts about the formal groups of the CM abelian
+schemes, a denominator for jets independent of the stage and the
+divisibility of jets place by place, the bound for the odd Selmer
+groups, and a coefficient showing that the finite bounds are attained.
+
+We begin by fixing the data. Let $n=[k:\mathbb Q]$, let $D_k$ denote the absolute discriminant of $k$,
+and let $f_{\rm ab}$ be the conductor of the maximal abelian subfield
+$k^{\rm ab}$ of $k$. A parameter $P$ consists of a real place of $k$,
+an integer $q_0>0$ divisible by $18480\,\operatorname{rad}(D_k) f_{\rm ab}$,
+and a totally positive $\delta\in\mathcal O_k$ for which
+\begin{equation}\label{eq:radicand}
+ d=N((\delta))\text{ is prime},\qquad
+ 2(\delta+1)\in q_0\mathcal O_k,\qquad q_0\nmid d+1 .
+\end{equation}
+The last condition is tested in $\mathbb Z$. If $p\mid q_0$,
+then $\delta\equiv-1$ at every prime above $p$; this holds also above two,
+since $16\mid q_0$. Thus $d$ is coprime to $q_0D_k$, and is
+unramified in the normal closure of $k$.
+
+Put $F=k(\sqrt{-\delta})$ and let $\eta$ be the quadratic ray
+character of $F/k$. The field at stage $j\ge0$ is
+$E_j=F(\zeta_{q_1})$, where
+\[
+ q_1=q_1(j)=q_0\,3^{\lfloor\log_3 j\rfloor+5}\,2^j
+ \quad(j\ge1),\qquad q_1(0)=3^5 q_0 .
+\]
+Let $\Phi_j$ consist of one embedding $\tau$ at each complex place of $E_j$,
+the choice being characterized by $\Im\tau(\sqrt{-\delta})>0$. A source profile
+$S_P$ gives a nonzero complex scalar $s_{j,\tau}$ for each $j$ and
+$\tau\in\Phi_j$. In analytic coordinates $y_\tau$ the marked
+differentiation is $s_{j,\tau}\partial/\partial y_\tau$. A single family
+$S=(S_P)_P$ of source profiles occurs on both sides of the determinant estimate.
+
+For a coefficient field $K\subset\mathbb C$, we use the averages
+\[
+ \langle a\rangle_\infty=\frac1{[K:\mathbb Q]}
+       \sum_{\sigma:K\hookrightarrow\mathbb C}a_\sigma,\qquad
+ \langle h\rangle_p=\frac1{[K:\mathbb Q]}
+       \sum_{w\mid p}e_w f_w h_w .
+\]
+The $p$-adic absolute value is the one extending $|p|_p=p^{-1}$. Both averages
+are unchanged when $K$ is replaced by a finite extension and the
+function on places is pulled back. This convention permits us to compare a finite
+jet valuation with the logarithmic size of all complex conjugates.
+
+\subsection{The theta line and its integral readings}\label{subsec:theta-integral-readings}
+
+In this subsection we construct, at each stage, a principally polarized
+abelian variety with multiplication by the ring of integers of the stage
+field, together with a symmetric rigidified line on it, and we extend both
+to a model with good reduction. We then show that a suitable generator of
+the global sections of this line has integral torsion values, we compute
+its size at the infinite places, and we prove that its undifferentiated
+readings become algebraic after multiplication by a single scalar.
+
+Fix a stage and abbreviate $E_j,\Phi_j$ by $E,\Phi$. Put $g=|\Phi|$,
+$r=\sqrt{-\delta}$ and $u_0=-1/r$. We specify the period ideal explicitly,
+because its local generators also enter the torsion translations. Let
+$\epsilon=(1+r)/2$ and put
+\[
+ \mathfrak C=\mathfrak D_{E/F}\mathfrak D_{k/\mathbb Q}\mathcal O_E,
+ \qquad
+ I=\prod_{\substack{w\mid\mathfrak C\\ \epsilon\in w}}
+               w^{-\operatorname{ord}_w\mathfrak C}.
+\]
+Every $w$ in this product lies above a prime dividing $q_1D_k$.
+At such a prime the element $\epsilon\bar\epsilon=(1+\delta)/4$ vanishes in the
+residue field; in residue characteristic two this holds by
+$8\mid1+\delta$. As $\epsilon+\bar\epsilon=1$, precisely one member
+of each pair $w,\bar w$ contains $\epsilon$. Thus
+$I\bar I=\mathfrak C^{-1}$. The relative different of $F/k$ is
+$(r)$, by the quadratic discriminant formula and dyadic splitting.
+Transitivity of the different then gives
+\[
+ (u_0)I\bar I=\mathfrak D_{E/\mathbb Q}^{-1}.
+\]
+In particular the pairing
+$(x,y)\mapsto\operatorname{Tr}_{E/\mathbb Q}(u_0x\bar y)$
+is perfect on $I$. In finite adelic coordinates its lattice is
+$\alpha\widehat{\mathcal O}_E$, where $\alpha$ has the ideal orders
+specified above.
+The choice of $\Phi$ makes the corresponding Hermitian form positive.
+Thus $A=\mathbb C^\Phi/\Phi(I)$ has a principal polarization with
+Rosati involution $a\mapsto\bar a$ on $\mathcal O_E$.
+
+On $A$ we take the
+symmetric rigidified line $\mathscr L$ with the norm-form
+semicharacter
+\[
+ \lambda\longmapsto
+  (-1)^{\operatorname{Tr}_{E/\mathbb Q}(\lambda\bar\lambda)/2}
+ \qquad(\lambda\in I).
+\]
+To see the sign explicitly, write $q(\lambda)$ for the exponent.
+Since $\epsilon+\bar\epsilon=1$, this exponent equals
+$\operatorname{Tr}_{E/\mathbb Q}(\epsilon\lambda\bar\lambda)$,
+which is an integer by trace duality and the integrality of $u_0^{-1}$.
+The polar form of $q$ is $\operatorname{Tr}_{E/\mathbb Q}(\lambda\bar\mu)$.
+This polar form is congruent modulo two to the alternating form above, since
+$(u_0^{-1}-1)/2=-\epsilon$ is integral. In particular, for every
+$a\in\mathcal O_E$ with $a\bar a=N\in\mathbb Z_{>0}$ both the
+Hermitian form and $q$ scale by $N$ under multiplication by $a$.
+The Appell--Humbert multiplier gives the rigidified identity
+$[a]^*\mathscr L\simeq\mathscr L^N$, including its sign at two.
+
+The CM torus and the rigidified line descend
+to a number field. The theorem on potential good reduction of CM abelian
+varieties applies at each finite place
+\cite[Propositions~7.9 and~7.12]{MilneCM}. A single extension giving
+good reduction everywhere is obtained by adjoining the $12$-torsion. Indeed,
+the finite inertia
+image on $T_3 A$ at places away from $3$, and on $T_2 A$ at places
+above $3$, then lies in a torsion-free principal congruence subgroup,
+and good reduction follows from the Néron--Ogg--Shafarevich criterion
+\cite[Theorem~1, p.~493]{SerreTate}. The line extends to
+the good model by taking the closure of a divisor and rigidifying along zero.
+An ambiguity supported on fibers is pulled back from the base, and
+is removed by that rigidification. The multiplication and cube
+identities therefore extend with their specified trivializations.
+
+The next lemma produces the primitive section $S_j$ used throughout
+the paper and records its readings.
+
+\begin{lemma}\label{lem:primitive-readings}
+After a finite extension of the coefficient field there is a generator
+$S_j$ of the line of global sections of $\mathscr L$ whose cubically
+normalized torsion values are integral at every finite place. At each
+finite place at least one value on $A[2]\cup A[3]$ is a unit. If the
+rank-one Weil vacuum has analytic scalar $c_j$ for this section, the
+scalar for its external product on $h$ copies is $c_j^h$.
+\end{lemma}
+
+\begin{proof}
+We first produce the generator, then prove the integrality of its torsion
+values, then find a unit value at each finite place, and finally treat the
+analytic scalar.
+
+\emph{The generator.}
+The ample line of a principal polarization has one section on each
+geometric fiber and vanishing higher cohomology. Base change therefore gives an
+invertible module of sections. To trivialize an ideal $\mathfrak a$
+representing this module, we write $\mathfrak a^h=(a)$ and adjoin an $h$th root of
+$a$. Equality of valuations shows that the root generates the
+extended ideal. A generator $S_j$ has nonzero reduction on every fiber.
+
+\emph{Integrality.}
+For a point $T$ of order $N$, we evaluate the rigidified isomorphism
+$[N]^*\mathscr L\simeq\mathscr L^{N^2}$ at $T$. The $N^2$th power of
+the normalized reading is the integral fiber value of $S_j(T)^{N^2}$
+up to the norm-form sign. This proves integrality, also at places above
+$N$.
+
+\emph{A unit value.}
+To find a unit value in residue characteristic $p$, take $n_0=2$
+if $p$ is odd and $n_0=3$ otherwise. The nonzero section
+$\overline S_j^{\,n_0}$ spans $H^0(\mathscr L^{n_0})$ under the action
+of the theta group, by Mumford's irreducibility theorem
+\cite[\S1, Theorem~2]{MumfordTheta}. This power of the line is
+globally generated, so some translate of $\overline S_j^{\,n_0}$ is
+nonzero at the origin. Its translation point lifts through the
+finite étale $n_0$-torsion, and this gives a unit reading.
+
+\emph{The analytic scalar.}
+The
+Appell--Humbert transformation law identifies $S_j$ with a scalar
+multiple of the standard vacuum. Rational translations on the torus
+give its finite adelic readings, including the phases of the
+semicharacter. Tensoring the section then proves the last assertion.
+\end{proof}
+
+We next determine the size of the generator $S_j$ at the infinite places.
+After a finite extension we choose the cubical Moret--Bailly model
+\cite[Theorem~3.4(i), (iv)]{Pazuki}. Its rigidification identifies
+its line with the extension just constructed. We give the section line
+the metric $\|S\|_2^2=\int_{A(\mathbb C)}\|S(z)\|_{\rm cub}^2\,d\mu(z)$,
+where $\mu$ is the Haar probability measure, and we use the
+Faltings metric with squared norm
+$(2\pi)^{-g}\int|\omega\wedge\bar\omega|$.
+The finite index of the generator $S_j$ in the section line is one.
+The normalized Arakelov degree of the section line is therefore
+$-\langle\log\|S_j^\sigma\|_2\rangle_\infty$. Bost's slope formula
+for this metrized direct image, whose rank is $\chi(\mathscr L)=1$, gives
+\begin{equation}\label{eq:section-slope}
+ \big\langle\log\|S_j^\sigma\|_2\big\rangle_\infty
+       =\tfrac12 h_{\mathrm F}(A)+\tfrac g4\log(2\pi)
+ \qquad\text{\cite[Theorem~3.4(v)]{Pazuki}} .
+\end{equation}
+This is also the normalization of the analytic scalar, for the following
+reason. The absolute
+square of the adelic vacuum descends through the compact finite period
+lattice, on which its multiplier is unitary. On the quotient by
+rational displacements the resulting measure on $\mathbb C^\Phi/\Phi(I)$
+is the Haar probability measure. The Weil inner product of the vacuum with itself
+is one, so at each embedding the scalar representing the section there
+has absolute value $\|S_j^\sigma\|_2$.
+
+When a simultaneous bound at every embedding is needed, we may choose
+the generator so that every logarithmic norm lies within one of this mean. Indeed,
+the desired corrections have weighted sum zero on the infinite places.
+Dirichlet's unit theorem approximates $N$ times their vector by the
+logarithm of a unit, with a bounded error independent of $N$. Multiplying
+the generator by an $N$th root of that unit, after a finite extension,
+divides the error
+by $N$ and preserves every finite valuation. We fix the generator
+before taking any translate, jet or tensor power.
+
+We now show that the undifferentiated readings are algebraic
+after multiplication by a single scalar. Fix one stage and let \(f\) be its rank-one vacuum function. We show that
+there is a
+single \(a\in\mathbb C^\times\) for which
+\[
+                  a(T_u f)(0)\in\overline{\mathbb Q}
+       \qquad (u\in\Lambda\otimes_{\mathbb Z}\mathbb Q).
+\]
+Here \(\Lambda\) is the real image of the stage ideal lattice and \(T_u\)
+is its Fock translation. The argument has three parts: we descend the
+torus, its line and a section to \(\overline{\mathbb Q}\); we show that
+each rational translation is, up to an algebraic scalar, defined over
+\(\overline{\mathbb Q}\); and we then read off the value at zero.
+
+Put \(A=V/\Lambda\) and let \(L\)
+be the line defined by the signed Appell--Humbert multiplier. The positive
+integral Riemann form makes \(A\) projective. Multiplication on the
+fractional ideal gives \(E\subset\operatorname{End}^0(A)\), where
+\([E:\mathbb Q]=2\dim A\). Thus \(A\) has a model over
+\(K=\overline{\mathbb Q}\) \cite[Proposition~7.9]{MilneCM}.
+The semicharacter is sign-valued on \(\Lambda\), so \([-1]^*L\simeq L\).
+The fixed locus of \([-1]^*\) on the Picard scheme of this model is
+locally of finite type and zero-dimensional. Indeed, any two fixed
+classes on one geometric component differ by a point of \(A^\vee[2]\),
+since \([-1]^*\) acts by inversion on \(A^\vee=\operatorname{Pic}^0(A)\).
+The complex points of this fixed locus therefore come from \(K\), and
+among them is the class of
+\(L\). We use the origin to rigidify a representative over \(K\).
+The space of sections has dimension one, by unimodularity of the lattice.
+We choose a generator \(s\) over \(K\) and a \(K\)-basis \(e\) of \(L_0\).
+
+Suppose that \(Nu\in\Lambda\) with \(N>0\), and put \(m=2N\). Translation by \(u\) on
+\(L^m\) has an analytic lift \(U\) given by the Fock translation for
+the form multiplied by \(m\). The commutator of \(U\) with translation by a
+period \(\ell\) is \(\exp(2\pi i m E_{\mathrm R}(\ell,u))=1\), where
+\(E_{\mathrm R}\) is the integral Riemann form. Hence the lift descends
+to \(A\). The composition law and \(E_{\mathrm R}(u,u)=0\) give
+\(U^N=\chi(Nu)^m=1\), where \(\chi\) is the semicharacter.
+The point of \(A[N]\) represented by \(u\) is \(K\)-rational. GAGA
+\cite[\S12, Theorem~2]{SerreGAGA} and field extension for global
+sections show that the line isomorphism defining \(U\) is a scalar
+multiple of an isomorphism \(U_0\) over \(K\). Indeed, the space of
+homomorphisms becomes one-dimensional over \(\mathbb C\), generated
+by \(U\). Writing \(U=bU_0\), we have \(b^NU_0^N=1\) with
+\(U_0^N\in K^\times\). Thus \(b\in K\).
+
+In the Appell--Humbert frame on \(V\), write \(s=df\) and write
+\(e=e_0\) in the frame at zero, with \(d,e_0\in\mathbb C^\times\).
+The value of \(U(s^m)\) at zero in the basis \(e^{\otimes m}\) is
+\(((d/e_0)(T_u f)(0))^m\), by the power law for Fock translation.
+This value belongs to \(K\), which gives the assertion with \(a=d/e_0\) for every
+\(u\). This choice also works when \(f(0)=0\).
+
+Applying the one-stage propagation theorem to these algebraic
+readings gives a scaling at every stage for which all readings are
+integral and at least one at each finite place is a unit.%
+\footnote{See \nolinkurl{VacuumFromOneStage.lean}, lines 95 and 169,
+in the formal source \nolinkurl{grh/src/New/Derivatives/Vacuum}
+at revision \texttt{79dc3cfd5ebb}. The first result propagates an
+integral stage, and the second obtains that stage from algebraicity.}
+All conjugates of the scaled readings satisfy the common bound
+\(\exp(Cq_1^2)\). Comparing the differentiated
+readings still requires the marked tangent scales.
+
+\subsection{Heights of the marked derivatives}
+
+In this subsection we normalize the derivative in each marked direction
+by a primitive integral tangent vector, and we compute the mean over
+the conjugates of the logarithm of its length
+(Lemma~\ref{lem:individual-height}). Lemma~\ref{lem:marked-isogeny}
+shows that this mean is unchanged by an isogeny, and
+Lemma~\ref{lem:algebraic-germ} describes the conjugates of the Taylor
+coefficients taken along these vectors. The last part of the
+subsection applies these results to the conjugates of the columns.
+
+We work over a field of definition containing all embeddings of $E$,
+and we let $\omega_A$ be the cotangent module along zero. For
+$\tau\in\Phi$ put
+\[
+ W_\tau=
+ \left(\omega_A/\sum_{a\in\mathcal O_E}(a-\tau(a))\omega_A
+ \right)_{\rm torsion\text{-}free}.
+\]
+At a finite place of the field of definition, write $R$ for its
+completed valuation ring. On the good model with full
+$\mathcal O_E$-action, the module $H^1_{\rm dR}$ is free of rank one
+over $R\otimes_{\mathbb Z}\mathcal O_E$ \cite[Lemma~II.1.2]{Colmez}.
+We split this algebra according to the places $v$ of $E$ and the
+embeddings of their maximal unramified subfields. On one factor, take
+a uniformizer $a$ of $E_v$ and let $B$ be the set of marked embeddings
+in that factor. The Hodge filtration gives the cotangent module
+$R[T]/\prod_{\phi\in B}(T-\phi(a))$
+\cite[Lemma~2.4 and Corollary~2.5]{YuanZhang}.
+For $\tau\in B$, evaluation at $T=\tau(a)$ gives $W_\tau\otimes R=R$,
+and this holds also at a wildly ramified prime. The dual of this
+module consists precisely of the integral tangent vectors $D$ with
+$aD=\tau(a)D$. As above, we pass to a finite extension over which
+these finitely many lines become principal. A generator $D_\tau$ of
+the dual is primitive in the full tangent module, since it pairs to
+$1$ with a lift of a generator of $W_\tau$.
+
+For the polarized Hermitian metric, we write
+$D_\tau=s_\tau\partial_{y_\tau}$ in orthonormal Fock coordinates. At a
+conjugate embedding $\sigma$, we write $s_{\sigma,\tau}$ for the
+coordinate of the transported algebraic vector on the conjugate torus.
+We fix these primitive generators for every parameter and every stage.
+Their coordinates give the profile $S_P=(s_{j,\tau})$ used below. In
+particular, the upper and lower jets use the same tangent vectors
+before either level element is inserted.
+
+There is a finite-index test for this normalization on a prescribed
+chart. Write $\Lambda=\operatorname{Lie}(A)(\mathcal O_L)$ over a
+splitting field of definition $L$, and let $\Lambda_{\rm eig}$ be the
+sum of its intersections with the individual generic eigenlines.
+Suppose that the chart sends its scaled coordinate axes to
+$L$-rational nonzero vectors $w_\tau\in\Lambda$ on those lines. At a
+finite place $v$, write $w_\tau=a_{v,\tau}D_{v,\tau}$ for a generator
+$D_{v,\tau}$ of the local intersection. Multiplicativity of indices
+gives
+\[
+ \log[\Lambda:\textstyle\sum_\tau\mathcal O_L w_\tau]
+ -\log[\Lambda:\Lambda_{\rm eig}]
+ =\sum_{v,\tau}\operatorname{ord}_v(a_{v,\tau})\log N v .
+\]
+Indeed, the intermediate quotient is locally the direct sum of the
+modules $\mathcal O_{L,v}/(a_{v,\tau})$. Every summand on the right is
+nonnegative. Therefore the prescribed chart has the primitive index
+precisely when each of these local scalars is a unit.
+
+\begin{lemma}\label{lem:marked-isogeny}
+Let $f:A_1\to A_2$ be an $\mathcal O_E$-linear isogeny of
+principally polarized CM abelian varieties of the same type, with
+good models over the ring of integers of a number field $L$.
+Suppose that the polarizations induce complex conjugation on $E$.
+For a mark $\tau:E\hookrightarrow L$, let $D_{i,\tau}$ generate
+the intersection of the integral Lie lattice with its $\tau$-line.
+Then, for the Hermitian metrics of the two polarizations,
+\[
+ \frac{1}{[L:\mathbb Q]}\sum_{\eta:L\hookrightarrow\mathbb C}
+       \log\|D_{1,\tau}^{\eta}\|^2
+ =
+ \frac{1}{[L:\mathbb Q]}\sum_{\eta:L\hookrightarrow\mathbb C}
+       \log\|D_{2,\tau}^{\eta}\|^2 .
+\]
+After one finite extension, the generators may be chosen for all the
+marks.
+\end{lemma}
+
+\begin{proof}
+We first show that the generators exist after a finite extension. We
+then determine the ideal generated by the scalar relating the two
+generators under the differential of the isogeny, and finally we
+compare the two metrics.
+
+The saturated eigenlines are invertible modules. For each associated
+fractional ideal $I$, choose $h$ with $I^h=(a)$ and adjoin an
+$h$th root of $a$. By equality of valuations, the extended ideal is
+principal. Extension of scalars preserves the intersections, because
+they are kernels of maps to the complementary generic eigenspaces and
+the extension of rings of integers is flat. We may use a normal
+field containing all these generators, since extending a field
+repeats each archimedean reading equally often.
+
+Identify the rational Betti spaces by $f$. Their integral lattices
+are projective of rank one over $\mathcal O_E$, so
+$f_*\Lambda_1=\mathfrak a\Lambda_2$ for an integral ideal
+$\mathfrak a$, and $\deg f=N\mathfrak a$. In this description the
+target is the Serre tensor $A_1\otimes_{\mathcal O_E}\mathfrak a^{-1}$
+and $f$ is induced by the inclusion of $\mathcal O_E$. The complex
+identification descends over a finite extension by rigidity of
+homomorphisms of abelian varieties, and it extends over the good
+models by the N\'eron mapping property. Write
+$df(D_{1,\tau})=u_\tau D_{2,\tau}$. Locally at a rational prime,
+choose a generator $a_p$ of $\mathfrak a\otimes\mathbb Z_p$.
+The tensor identification sends the inclusion to multiplication by
+$a_p$ on the Lie lattice. The two chosen vectors are primitive, so
+$(u_\tau)=\tau(\mathfrak a)\mathcal O_L$.
+
+Let $b=f^\dagger f$, where the adjoint is taken using the
+polarizations. It commutes with $E$ and hence belongs to $E$, since
+its rational Betti module has $E$-rank one. It is totally positive in
+$E^+$. At $\eta$ the pullback metric on the $\tau$-line is multiplied
+by $\eta(\tau(b))$. Thus the difference of the two logarithms in the
+statement is
+\[
+       2\log|\eta(u_\tau)|-\log\eta(\tau(b)).
+\]
+The mean of the first term is $2\log N\mathfrak a/[E:\mathbb Q]$.
+The principal polarizations give
+$N_{E/\mathbb Q}(b)=\deg(f^\dagger f)=(\deg f)^2$,
+so the second term has the same mean.
+\end{proof}
+
+We can now compute the height of each marked derivative separately.
+
+\begin{lemma}\label{lem:individual-height}
+For each $\tau$ separately,
+\begin{equation}\label{eq:marked-mean}
+ \big\langle\log|s_{\sigma,\tau}|^2\big\rangle_\infty
+ =-\log\Omega_j,\qquad
+ \Omega_j=\frac{2\pi}{\operatorname{rd}(E_j)}
+   \exp\!\left(\gamma-\frac1n\frac{L'_k}{L_k}(1,\eta)\right).
+\end{equation}
+Here $\operatorname{rd}$ denotes the root discriminant. Replacing
+$D_\tau$ by $\tau(\pi)D_\tau$ for $\pi\bar\pi=M$ adds $\log M$
+to the mean logarithm of the squared norm in \eqref{eq:marked-mean}.
+\end{lemma}
+
+\begin{proof}
+The proof has four parts. We show that conjugation does not change
+the mean attached to a marked line, and we deduce that all marked CM
+types of the bottom field have the same height. We then compute this
+common height from Theorem~\ref{thm:lit-colmez} and
+Proposition~\ref{prop:lit-decomposition}. Finally we pass up the tower
+by a Serre tensor product and identify the resulting degree with the
+mean in \eqref{eq:marked-mean}.
+
+We first explain the effect of conjugating a marked line. Suppose
+that an automorphism $\alpha$ of the coefficient field preserves
+the CM type and carries one label to another, after an automorphism
+of the stage field fixing $F$. The conjugate abelian variety and
+the variety with this twisted action have the same CM type.
+Identifying their rational Betti modules as $E$-lines identifies
+their complex structures, and clearing the denominators of the two
+lattices gives an $E$-linear isogeny over a finite extension.
+We apply Lemma~\ref{lem:marked-isogeny} with these labels.
+The archimedean readings on the conjugate model are permuted by
+$\eta\mapsto\eta\circ\alpha$, so the resulting equality is one
+between the means on the original two marks. At an induced stage
+the automorphisms over $F$ are transitive within each bottom row,
+and the type-preserving lifts of bottom permutations act transitively
+on the rows, as we now show.
+
+On the bottom field $F$ all marked CM types have the same height $H$.
+To see this, work in the normal closure of $k$. The degree-one
+prime $(\delta)$ lies over a rational prime which is unramified
+there. At a prime of that closure at most one conjugate $\tau(\delta)$
+has positive valuation, and its valuation is one. Indeed, the
+embeddings of $k$ inducing the given prime of $k$ are counted by its
+local degree, which is one. By the valuation test, the conjugate
+radicals are consequently independent square classes. The Galois
+action thus gives all sign changes on the types and is transitive on
+the underlying real places. Since the marked height is invariant
+under this action, the assertion follows.
+
+The marked height is defined using the paired line
+$W(A,\tau)\otimes W(A^t,\tau c)$ and the factor $1/2$ in its
+normalized degree. The principal polarization identifies the second
+factor with the first by Rosati adjunction. With $D_k=|\operatorname{disc} k|$ the norm of the relative
+discriminant of $F/k$ is $d$. The only ramification is tame at
+$(\delta)$, since $8\mid\delta+1$ gives dyadic splitting by Hensel's
+lemma. We apply Theorem~\ref{thm:lit-colmez} and
+Proposition~\ref{prop:lit-decomposition} to the CM extension $F/k$,
+so that $g=n$, $d_F$ there is $D_k$ and $d_{E/F}$ there is $d$.
+All CM types of $F$ have the same height $h_{\rm tot}$, being
+conjugate, and we obtain
+\[
+ h_{\rm tot}=nH-\tfrac14\log D_k
+    =-\tfrac12\frac{L'_k}{L_k}(0,\eta)-\tfrac14\log(D_k d).
+\]
+In Proposition~\ref{prop:lit-decomposition} each of the $n2^n$ pairs
+$(\Phi,\tau)$ contributes $H$. The completed quadratic $L$-function has
+factor $(D_k d)^{s/2}\Gamma_{\mathbb R}(s+1)^n$. Reflection at zero
+contributes $\tfrac12\log(D_k d)$ to $-\tfrac12(L'_k/L_k)(0,\eta)$.
+The resulting discriminant term in $nH$ is
+$\tfrac14\log(D_k^2d)$. Using
+$(\Gamma'_{\mathbb R}/\Gamma_{\mathbb R})(1)
++(\Gamma'_{\mathbb R}/\Gamma_{\mathbb R})(2)=-\gamma-\log(2\pi)$,
+we obtain
+\[
+ 2H=\log\frac{\operatorname{rd}(F)}{2\pi}-\gamma
+                 +\frac1n\frac{L'_k}{L_k}(1,\eta).
+\]
+
+To pass up the tower, let $I_F$ be the half ideal obtained by
+the same $\epsilon$-test for $\mathfrak D_{k/\mathbb Q}\mathcal O_F$,
+and put $J=I(I_F\mathcal O_E)^{-1}$. The bottom torus of period
+ideal $I_F$ is principally polarized by $u_0$. The Serre tensor
+product of this torus with $J$ has period ideal $I$, the induced
+type, and the polarization given by the relative trace. In particular
+$I_F\bar I_F=\mathfrak D_{k/\mathbb Q}^{-1}\mathcal O_F$.
+Dividing $I\bar I=\mathfrak C^{-1}$ by $(I_F\bar I_F)\mathcal O_E$ gives $J\bar J=\mathfrak D_{E/F}^{-1}$.
+Hence the trace dual of $J$ is $\mathfrak D_{E/F}^{-1}J^{-1}=\bar J$.
+Indeed, $\operatorname{Tr}_{E/F}(xJ)\subseteq\mathcal O_F$ is
+equivalent to $xJ\subseteq\mathfrak D_{E/F}^{-1}$, since $J$ is
+an $\mathcal O_E$-ideal.
+
+We realize the projective $\mathcal O_F$-module
+$J$ by an idempotent on a finite free module. The Serre tensor is the
+corresponding summand of a power of the bottom abelian scheme,
+and its cotangent module uses the dual idempotent. After a common good
+base change, the generic identification extends to the abelian models
+by the N\'eron mapping property. Taking the $\tau$-quotient is
+right exact and preserves this split summand. Its torsion-free
+line is consequently the bottom quotient at $\tau|_F$ tensored with
+$\tau(\bar J)$. The unnormalized relative
+trace gives each summand coefficient one in the Hermitian form, so
+the ideal carries its ordinary absolute-value metric.
+Its normalized degree is
+$-\log N_{E/\mathbb Q}(\bar J)/[E:\mathbb Q]
+ =\tfrac12\log(\operatorname{rd}(E)/\operatorname{rd}(F))$.
+It follows that the degree of the marked quotient at stage $j$ is
+$H+\tfrac12\log(\operatorname{rd}(E)/\operatorname{rd}(F))$.
+
+This normalized degree equals the mean log norm of its primitive
+dual generator. For a diagonal Hermitian coefficient $h_\tau$ the
+cotangent metric has $\|dz_\tau\|^2=(\pi h_\tau)^{-1}$, giving
+$y_\tau=\sqrt{\pi h_\tau}\,z_\tau$ and $\|D_\tau\|^2=|s_\tau|^2$.
+This proves \eqref{eq:marked-mean}. Finally, every conjugate of
+$\tau(\pi)$ has squared absolute value $M$, which gives the level
+correction.
+\end{proof}
+
+The next lemma shows that marked Taylor coefficients are algebraic
+and describes how Galois conjugation acts on them.
+
+\begin{lemma}\label{lem:algebraic-germ}
+Use Lie coordinates $Z_\tau$ associated with the primitive vectors
+$D_\tau$. For any finite family of torsion translates of the
+section, with the signed theta-group action, the coefficients of
+their Hermitian representatives belong to a number field. Here the
+representative is the germ in the Appell--Humbert frame on the Lie
+space, normalized by the rigidification at zero. At a conjugate
+embedding, we use the frame of the conjugate polarized torus and the
+transported vectors. For $Nu\in\Lambda$, the transported displacement
+is $4N$ times any lift of $\sigma(u/(4N)\bmod\Lambda)$ to that Lie
+space. With these choices, transport commutes with taking coefficients. The choice of the $D_\tau$
+is independent of the translate and the degree.
+\end{lemma}
+
+\begin{proof}
+The proof has two parts. In the first, a functional equation under a
+similitude shows that the germ of the frame has coefficients in a
+number field and that transport commutes with taking these
+coefficients. The second part treats the sign of a translation.
+
+Take a number field containing the algebraic data and the CM labels.
+Choose a rational local frame with rigidified value one, and write
+$f(Z)$ for its Hermitian representative. The characteristic-zero
+formal exponential in the algebraic Lie coordinates is defined over
+this field. For $a\bar a=N$, the rigidified similitude comparison
+proved above is the identity in the Hermitian coordinates. Thus
+$U_a(Z)=f(aZ)/f(Z)^N$ is the expansion of an algebraic unit, and
+$U_a(0)=1$.
+
+The same similitude works at every stage. Take
+$v=(1+r)/(1-r)\in F$, where $r=\sqrt{-\delta}$. Its norm is one.
+At every marked embedding $r$ has value $it$ with $t>0$, and
+$(1+it)/(1-it)$ lies on the open upper semicircle. Thus
+$\tau(v)\tau'(v)\ne1$ for every pair of marks, including a repeated
+mark. Take an integer $b_0>1$ clearing the denominators of $v$,
+and set $a=b_0v$, $N=b_0^2$. For a nonzero
+multi-index $\nu$ the formal logarithm gives
+\[
+ [Z^\nu]\log f=
+ \frac{[Z^\nu]\log U_a}
+      {\prod_{\tau\in\Phi}\tau(a)^{\nu_\tau}-b_0^2}.
+\]
+The product in the denominator has modulus $b_0^{|\nu|}$, and in
+degree two the choice of $v$ excludes equality. This determines the
+entire germ over the same field.
+
+On the conjugate torus the transported Rosati involution
+still gives $H^\sigma(az,aw)=N H^\sigma(z,w)$. We transport the
+rigidified isomorphism $[a]^*\mathscr L\simeq\mathscr L^N$.
+Uniqueness of Appell--Humbert data identifies the two semicharacters
+on the conjugate lattice as well. Thus, by rigidification, the
+identity of the two Hermitian frames is the transported isomorphism.
+Its functional equation has algebraic unit $U_a^\sigma$ and the
+conjugate of each nonzero denominator above. This proves coefficient
+transport in every degree. An algebraic
+section of $\mathscr L^d$ is its local algebraic coefficient times
+$f^d$ in these coordinates. This argument applies also when the
+section vanishes at the origin.
+
+For the sign of a translation, let $U_w$ be the normalized
+Heisenberg operator over a rational displacement $w$, and let
+$\iota$ be the action on the theta group induced by $[-1]$.
+For any lift $G$ above $w$ one has $G\iota(G)^{-1}=U_{2w}$:
+the central scalar cancels, and the alternating commutator is
+trivial on a multiple of the same point. To translate by $u$
+with $Nu$ a period, pull the section back by $[2N]$ and use
+$w=u/(4N)$. Here $(2N)^2w$ is a period, so the lift is defined
+on the pullback line, and $2N(2w)=u$. The resulting identity
+descends coefficient by coefficient, since pullback scales degree
+$d$ by $(2N)^d$. On the conjugate pullback the normalized lift is
+$U_{2w_\sigma}$, where $w_\sigma$ is any lift of the transported
+division point. Its displacement downstairs is $4Nw_\sigma$.
+Changing the lift adds $4N\Lambda^\sigma$ to that displacement.
+Both the semicharacter on this multiple and its commutator phase
+with an $N$-division point are trivial. For the whole family, it
+suffices to adjoin the $4N^2$-torsion for a common multiple $N$ of
+the orders. This proves the assertion with the signed action on that
+family.
+\end{proof}
+
+We now describe the conjugates of the columns. We first identify the
+conjugate polarized torus by CM reciprocity and bound its transport
+ideal. We then bound the conjugate vacuum readings by a lattice
+count, average the scale factors of the marked axes over the
+embeddings, and finally compare the lifts obtained from $\sigma$ and
+$c\sigma c$.
+
+CM reciprocity transports the labelled lattice, its alternating
+pairing and its torsion action together \cite[Theorems~4.1--4.2]{MilneFundamentalCM}.
+Let $f_\sigma$ be the finite transport idele on the bottom torus
+of lattice $\mathcal O_F$, and let $\chi_{\rm cyc}(\sigma)$ denote
+the action on roots of unity. Compatibility with the Weil pairing gives
+$f_\sigma\bar f_\sigma=\chi_{\rm cyc}(\sigma)t_\sigma$ for a
+$t_\sigma\in k^\times$, in coordinates in which the conjugate
+skew element is $u_0/t_\sigma$. The lattice $I$ is projective over
+$\mathcal O_F$. We realize it as an idempotent summand of a finite
+free module. Applying the same idempotent to a power of the bottom
+torus identifies its tensor construction with $A$, and transports the
+Tate module by $f_\sigma$ at every stage. The trace pairing on the
+tensor construction has the required cyclotomic multiplier, and hence
+it is the conjugate polarization, by faithfulness on Tate modules.
+
+In this conjugate class one may take the
+transport ideal $\mathfrak b$ prime to $2$, with
+$\mathfrak b\bar{\mathfrak b}=(\pi_\sigma)$,
+$\pi_\sigma\equiv1\bmod4$, and
+$\max_\tau|\tau(\pi_\sigma)|\le16n^2|\operatorname{disc}F|$.
+For the bound, first multiply $f_\sigma$ by a scalar of $F^\times$
+so that its dyadic components agree modulo $4$ with units of norm
+$\chi_{\rm cyc}(\sigma)$. Such units exist since the dyadic places
+split over $k$, and weak approximation supplies the scalar. The
+resulting ideal $\mathfrak a$ is prime to $2$ and
+$\mathfrak a\bar{\mathfrak a}=(t)$ with $t\equiv1\bmod4$.
+In the congruence coset of
+$4\mathfrak a^{-1}$ choose $x\equiv1\bmod4$ so that
+$\mathfrak b=x\mathfrak a$ is integral. Use the product of complex
+discs of radii $(N(\mathfrak a)^{1/n}/|\tau(t)|)^{1/2}$.
+Their squared product is one. The norm of a nonzero lattice vector
+bounds its first minimum from below by $N(4\mathfrak a^{-1})^{1/(2n)}$.
+Minkowski's second theorem bounds the last minimum by
+$|\operatorname{disc}F|^{1/2}N(4\mathfrak a^{-1})^{1/(2n)}$.
+Rounding in $2n$ independent lattice vectors gives the stated
+bound for $\pi_\sigma=tx\bar x$.
+
+The transported ideal and skew element are $I\mathfrak b$ and
+$u_0/\pi_\sigma$. Their product in the trace-duality identity is
+unchanged. More precisely, the adjusted finite transport $f'_\sigma$
+satisfies $f'_\sigma\bar f'_\sigma=\chi_{\rm cyc}(\sigma)\pi_\sigma$.
+For a finite lattice vector $\lambda$ the phase discrepancy is the
+finite additive character evaluated at
+$-\chi_{\rm cyc}(\sigma)(\pi_\sigma-1)\lambda\bar\lambda/4$.
+This lies in the adelic codifferent, since $\pi_\sigma-1$ is divisible
+by four and $I\bar I=u_0^{-1}\mathfrak D_{E/\mathbb Q}^{-1}$.
+The discrepancy is consequently one. Relative to finite generators
+of the two period ideals, the transport is a unit, so it preserves
+the congruence submodules indexing the translated sections.
+Lemma~\ref{lem:algebraic-germ} now applies to the translated jet
+and to each of its marked vectors.
+
+Under a
+change of orthonormal presentation each axis acquires a phase of
+modulus one. A Schur component of multidegree $(b_\tau)_\tau$ is
+homogeneous in each axis. Its scale contribution at $\sigma$ is
+$\prod_\tau s_{\sigma,\tau}^{b_\tau}$, in addition to the transported
+finite vector. By \eqref{eq:marked-mean}, the mean log squared norm
+from these factors after level scaling is
+$\sum_\tau b_\tau(\log M-\log\Omega_j)$.
+
+We now give the lattice count for the archimedean vacuum bound.
+At the embedding $\sigma$ put $J=I\mathfrak b$ and write $H$ for
+the conjugate Hermitian form. In field coordinates put
+$|v|_0^2=\sum_{\tau}|v_\tau|^2$. For $\lambda\in J$ one has
+\[
+ |\Phi(\lambda)|_0^2
+ =\tfrac12\operatorname{Tr}_{E/\mathbb Q}(\lambda\bar\lambda)
+ =\operatorname{Tr}_{E/\mathbb Q}(\epsilon\lambda\bar\lambda)
+ \in\mathbb Z .
+\]
+Indeed, $\mathfrak b$ is integral and $\epsilon I\bar I$ lies in the
+codifferent. This identity applies to differences as well, with
+strictly positive value for distinct vectors. The bound on
+$\pi_\sigma$ gives $\pi H(v,v)/2\ge a_*|v|_0^2$, where
+$a_*=\pi/(16n^2|\operatorname{disc}F|\sqrt{\max_\tau\tau(\delta)})$.
+
+For a section $S$ of a principal theta line the Fourier coefficients
+of $\|S(z)\|^2/\|S\|_2^2$ on the period torus have absolute values
+$\exp(-\pi H(\lambda,\lambda)/2)$, indexed by the period lattice
+via the polarization. To check the normalization, take a symplectic
+period matrix $X+iY$ and coordinates $z=x+(X+iY)y$. Integrating the
+squared theta series against the $k$th character in $x$ leaves the
+pairs of indices differing by $k$. Completing the square and
+integrating against the $l$th character in $y$ gives the Gaussian
+Fourier transform. Its modulus divided by the constant coefficient is
+\[
+ \exp\!\left[-\tfrac\pi2
+ \big(k^tYk+(Xk-l)^tY^{-1}(Xk-l)\big)\right],
+\]
+as claimed for the period $(X+iY)k-l$. A theta characteristic
+changes only the phases of these coefficients, since it translates
+the norm on the torus.
+
+On the shell $|v|_0^2=m$ in real dimension $D$, the polynomial
+$\prod_{j=1}^{4m}(2m-2\langle v,X\rangle-j)$ vanishes at every
+other shell point and is nonzero at $v$. Indeed, the squared
+distances are integers between $1$ and $4m$. These evaluation
+polynomials are independent, so the shell has at most
+$\binom{D+4m}{D}$ points. With $r=e^{-a_*/4}$, summing the terms
+of degrees $4m$ in $(1-r)^{-D-1}$ bounds the Gaussian sum.
+We apply this with $D=2g$ and take a square root. Every normalized
+torsion reading of $S_j^\sigma$ is bounded by $e^{V_\sigma}$, where
+\[
+ \Gamma_*=-\log(1-e^{-a_*/4}),\qquad
+ V_\sigma=\log\|S_j^\sigma\|_2+(g+1/2)\Gamma_* .
+\]
+
+For rank $h$ the finite readings before the Weil move are products
+of $h$ such readings. The transport takes the vacuum line to the
+target vacuum line up to a unitary finite translation. Its scalar
+has modulus at most $e^{hV_\sigma}$: the squared norm is the Haar
+mean, and the bound on finite readings extends to the adelic quotient
+by rational translations and continuity. For the moved unit vacuum
+the squared evaluation is a sum of matrix coefficients over rational
+vectors with integral finite component. At such a vector the finite
+phase is trivial on the trace defining the squared archimedean length,
+so this length is an integer, also on differences. The archimedean
+coefficient has modulus at most $e^{-a_*|v|_0^2}$. The same shell
+count with $D=2gh$ bounds the logarithm of the moved reading by
+$hV_\sigma+(gh+1/2)\Gamma_*$.
+
+The mean of this logarithmic majorant is $O_P(gh+1)$. Indeed,
+$I$ is projective over $\mathcal O_F$ of rank $[E:F]$. Taking the
+direct sum of a number of copies that is a multiple of the class
+number makes its Steinitz class, and that of the corresponding sum of
+bottom lattices, trivial. The resulting products of unpolarized CM
+varieties are isomorphic, since their complex structures are induced.
+Thus $h_{\rm F}(A)=[E:F]h_{\rm F}(A_F)$ by additivity. We apply
+\eqref{eq:section-slope}. Since $g\le n q_1$, the resulting bound
+fits the quadratic allowance in $q_1h+1$ for all $h\ge1$ once
+the stage is sufficiently large in terms of $P$.
+
+Let $Y$ be the matrix of algebraic columns in a rational metric $W$,
+and let $c$ denote complex conjugation. Then
+\[
+ \sigma\det(\bar Y^{\,t}WY)
+   =\det\!\left(\overline{(c\sigma c)(Y)}^{\,t}W\sigma(Y)\right).
+\]
+The exterior-power Cauchy--Schwarz inequality bounds this mixed
+determinant by the product of two covolumes in the given coordinates.
+
+To average the
+scale factors, take a normal coefficient field $K$, enlarge it to
+contain the algebraic marked data, and put
+$\mu(\eta,\tau)=\log\|D_\tau^\eta\|^2$ for $\eta:K\hookrightarrow\mathbb C$.
+For each $\eta$ take the period lattice $\Lambda_\eta$ of the
+conjugate polarized fiber in its own Weil coordinates, indexed by
+the conjugate CM type. Write $g=\dim A$. In these coordinates the
+alternating form of the principal polarization is
+$\omega=\pi^{-1}\sum_{j=1}^g dx_j\wedge dy_j$. Its top divided
+power integrates to one on a fundamental domain by unimodularity,
+so $\operatorname{covol}(\Lambda_\eta)=\pi^g$ at every embedding.
+Reindex the coordinates by the transported labels. CM equivariance
+makes the derivative of the algebraic eigenparameters diagonal,
+because an off-diagonal entry intertwines two distinct characters of
+$E$. If $t_{\eta,\tau}$ is its inverse diagonal entry, the primitive
+tangent dual to that parameter has squared length
+\[
+  |t_{\eta,\tau}|^2
+     =\pi\,\omega_\eta(D_\tau^\eta,iD_\tau^\eta).
+\]
+Here $\omega_\eta$ is the pullback of the displayed form to the
+algebraic Lie space. Thus the period determinant uses the same
+scale as the polarized tangent at this reading, with covolume
+factor $\pi^g/\operatorname{covol}(\Lambda_\eta)=1$.
+The second embedding for $\eta=\sigma|_K$ is
+$\eta'=c\circ\eta\circ(c|_K)$. This operation permutes the embeddings.
+Thus the product of the two absolute scale factors at a mark has logarithm
+\begin{equation}\label{eq:paired-scales}
+ \nu(\eta,\tau)=\tfrac12\bigl(\mu(\eta,\tau)+\mu(\eta',\tau)\bigr),
+ \qquad \langle\nu(\cdot,\tau)\rangle_\infty=-\log\Omega_j .
+\end{equation}
+
+For the lower bound in Lemma~\ref{lem:chain-height} we also need the
+positive norm of the untwisted lift. Write $f_i,\pi_i$ for the adjusted
+transport ideles and real generators for $\sigma$ and $c\sigma c$.
+These automorphisms agree on the labelled CM field and on roots of
+unity. Indeed, complex conjugation commutes with all embeddings of a
+CM field into its normal closure. Thus
+$(f_1/f_2)\overline{(f_1/f_2)}=\pi_1/\pi_2$, and this ratio is
+positive at every real place because the two polarizers induce the
+same type. By the Hasse norm theorem for $F/k$ there is $r\in F^\times$
+with $r\bar r=\pi_1/\pi_2$. On the rational diagonal, multiplication by
+$r$ changes the normalized real coordinates by $\tau(r)/|\tau(r)|$
+and the normalized finite coordinates by $u=f_1^{-1}rf_2$ with
+$u\bar u=1$. The change preserves the signed characteristic. For
+a period $z$ of the second torus the phase discrepancy is evaluated at
+$(1-r\bar r)z\bar z/4$. This belongs to the codifferent, since
+$(u_0/\pi_2)z\bar z$ does and
+$(\pi_2-\pi_1)/(4u_0)$ is integral.
+
+The scalar in the comparison of the two rank-one vacua can be
+read from the translated Taylor series. Write
+\(\sigma_1=\sigma,\ \sigma_2=c\sigma c\). In each of the two target
+Weil data let \(F_i\) be the vector in the finite part giving the
+\(\sigma_i\)-image of the source jets for every finite translate,
+with the marked axes scaled as above. At an integral translation
+the source vacuum transforms by the inverse lattice semicharacter.
+Comparing those jets with the jets at translation zero shows that
+the target Heisenberg operator, including its semicharacter, fixes
+\(F_i\): the full Taylor series determines a vector in the finite
+part, and each marked scale is nonzero. The fixed line is the
+vacuum line. Thus \(F_i=b_i\vartheta_i\) with \(b_i\ne0\), since the
+source vacuum has a nonzero Taylor series. Put
+\(\gamma=\sigma_2\sigma_1^{-1}\). Applying \(\gamma\) to the first
+target's translated coefficients and using the second target's
+identity gives the factor \(b_2/\gamma(b_1)\) from the first vacuum
+to the second. The same factor works at every translate and in
+every Taylor degree.
+
+The theta functional is consequently carried to the first one up to
+a scalar independent of the derivative degree. Indeed, the change
+preserves the Heisenberg pairing and bijects the two rational
+diagonals. In the finite theta kernel it acts by the unitary
+translation $u$. On summing over the compact $U(1)$ classes one may
+translate the summation variable, leaving its character value as a
+scalar. Thus the two transforms of the untwisted character lift give
+the same target lift with the two marked monomials. Write $v_l$ for
+the source lift of marginal $l$ in the unscaled level convention,
+and $v'_l$ for the common target lift of the same marginal in unit axes.
+The finite Weil multipliers cancel in the pairing. Taking absolute
+values gives
+\[
+ |\sigma\langle v_l,v_l\rangle|
+   = C_\sigma\,\exp\!\left(\sum_\tau l_\tau\nu(\sigma|_K,\tau)\right)
+                     \langle v'_l,v'_l\rangle .
+\]
+Level scaling adds $\log M$ to each $\nu$ in this formula.
+Here $C_\sigma>0$ is the modulus of the comparison scalar, including
+the character values. At fixed rank and level it cancels on division
+by the zero-degree formula. The positive inner product on the right
+is taken in one target. This comparison uses the local
+unitary translation even when the two transported period ideals
+represent different ideal classes.
+
+\subsection{Local formal groups and marked exponentials}\label{subsec:local-formal-groups}
+
+The estimates at the finite places in the rest of this section rest on
+three local facts about the formal groups of the CM abelian schemes at
+a prime $p$. We collect them here, before they are used. They concern a
+$p$-divisible group with an action of the ring of integers of a
+$p$-adic field whose Tate module is free of rank one. The first
+computes the differential of a generating character on the primitive
+marked tangents, at ramified and unramified primes alike.
+
+\begin{lemma}\label{lem:ramified-cm-character}
+Let $C=\mathbf C_p$, let $L/\mathbf Q_p$ have ramification index $e$,
+and let $G/\mathcal O_C$ be a $p$-divisible group with
+$\mathcal O_L$-action and rank-one $\mathcal O_L$-Tate lattice.
+Write $S$ for the set of embeddings that occur in its Lie algebra. For $\tau\in S$
+let $D_\tau$ generate the intersection of its $\tau$-line with
+$\operatorname{Lie}G$. If $\chi$ generates $T_pG^\vee$ over
+$\mathcal O_L$, then
+\[
+ v_p(d\log\chi(D_\tau))=
+ \sum_{n\ge1}\frac{\#\{\sigma\notin S:
+             \bar\sigma=\mathrm{Fr}^n\bar\tau\}}{e p^n}.
+\]
+Here $\bar\tau$ denotes the residue embedding and
+$\mathrm{Fr}(x)=x^p$. For a residue embedding $s$, put
+$d_s=\#\{\sigma\in S:\bar\sigma=s\}$ and
+$\rho_\tau=\sum_{n\ge1}d_{\mathrm{Fr}^n\bar\tau}/(e p^n)$.
+Each residue embedding has $e$ lifts, of which exactly $d_s$
+are marked. The displayed sum is therefore $1/(p-1)-\rho_\tau$.
+\end{lemma}
+
+\begin{proof}
+The proof has four steps. We first factor a generator of the kernel
+of the specialization map into elements indexed by the embeddings. We use this
+factorization to write down the prismatic Dieudonn\'e module of the
+dual group. The differential of the character is then expressed, up
+to a unit, as the value of a solution of a Frobenius equation, and
+the valuation of that value is computed by iterating the equation.
+
+\emph{Step 1: a factorization.}
+Put $R=A_{\inf}(\mathcal O_C)$, $A=\mathcal O_L\otimes_{\mathbf Z_p}R$
+and $\varphi=1\otimes\varphi_R$. Write $\xi$ for a generator of
+$\ker(\theta:R\to\mathcal O_C)$. The factors of $A$ are indexed by
+the embeddings of the maximal unramified subfield. Fix a uniformizer
+$\pi$ of $L$. For each embedding $\sigma:L\to C$ let $\xi_\sigma$
+be the element that has component $\pi-[\sigma(\pi)^\flat]$
+in the factor $\bar\sigma$ and component $1$ elsewhere; here we
+choose compatible $p$-power roots. The product of these elements
+over all embeddings generates $(\xi)$ in $A$
+\cite[arXiv version, Lemma~4.4]{AnschutzCM}. Indeed, evaluation
+at the distinct uniformizer roots embeds each residue factor of
+$A/(\xi)$ into the product of its copies of $\mathcal O_C$, by
+division by the monic polynomial. Thus $(\xi)$ is the intersection
+of the evaluation kernels. On each factor these kernels are
+distinct principal prime ideals, and their intersection is equal
+to their product. Put
+$P=\prod_{\sigma\notin S}\xi_\sigma$,
+$Q=\prod_{\sigma\in S}\xi_\sigma$.
+
+\emph{Step 2: the module of the dual group.}
+We use the contravariant prismatic Dieudonn\'e functor over
+$\mathcal O_C$, with prism ideal $(\varphi(\xi))$. For a module
+$(M,F)$ it identifies the Lie algebra of the dual group with
+$M/F^{-1}(\varphi(\xi)M)$, functorially. The module of
+$\mathbf Q_p/\mathbf Z_p$ is $(R,\varphi_R)$
+\cite[Remark~1.14, Corollary~4.49 and Lemma~4.75]{AnschutzLeBras}.
+We take $M=A$ with $F(x)=\varphi(P)\varphi(x)$. The linearized
+Frobenius of this module has cokernel killed by $\varphi(\xi)$, and
+its Lie quotient is $A/(Q)$. On a residue factor this last ring is
+\[
+ \mathcal O_C[T]/Q_s(T),\qquad
+ Q_s(T)=\prod_{\sigma\in S,\,\bar\sigma=s}(T-\sigma\pi).
+\]
+Indeed $\xi\in(Q)$, so one may first specialize by $\theta$.
+The dual of the group represented by $M$ therefore has Lie type
+$S$ and height $[L:\mathbf Q_p]$. Its rational Tate module has
+rank one over $L$. An isomorphism of its integral Tate lattice
+with that of $G$ identifies the Hodge--Tate subspaces, because in
+this multiplicity-one representation each of them is the sum of the
+Lie eigenspaces indexed by $S$. The integral classification
+\cite[Theorem~5.2.1]{ScholzeWeinstein} now identifies $M$ with
+the module of $G^\vee$, using the dual $\mathcal O_L$-action.
+
+\emph{Step 3: the character.}
+Let $\ell:\mathcal O_L\to\mathbf Z_p$ be the map that extracts the
+coefficient at $\pi^{e-1}$ in the relative power basis and then
+applies the unramified trace. It generates the integral dual,
+because the power-basis pairing has unit antidiagonal and the
+unramified trace is perfect.
+We extend $\ell$ over $R$. The morphism dual to $\chi$ is represented
+contravariantly by $x\mapsto\ell(bx):M\to R$. The condition that
+this map commute with Frobenius is equivalent to
+$\varphi(b)=\varphi(P)b$. The integral solutions form a free
+rank-one $\mathcal O_L$-module \cite[arXiv version, Lemma~4.7]{AnschutzCM}:
+modulo $\pi$, each component of $\varphi(P)$ becomes a unit over the
+fraction field of the tilt. Thus
+$\chi$ selects a generator. Put $u=\varphi^{-1}(b)$, so that $b=Pu$.
+
+After $\theta$ is applied, $P$ on factor $s$ becomes the product of the
+unmarked linear factors. For $s=\bar\tau$ the primitive vector in
+$A/(Q)$ is represented by $Q_s(T)/(T-\tau\pi)$, which spans the
+eigenline and is monic. Multiplication by $P$ changes it to the
+monic quotient of the full uniformizer polynomial by $T-\tau\pi$.
+Multiplication by $u$ scales this vector by
+$\theta_\tau(u)$, where $\theta_\tau(a\otimes r)=\tau(a)\theta(r)$.
+On this factor $\ell$ extracts the leading coefficient. Thus the
+map on the two Lie quotients gives $d\log\chi(D_\tau)$ equal to
+$\theta_\tau(u)$ up to a unit.
+
+\emph{Step 4: the valuation.}
+We iterate the relation $u=\varphi^{-1}(P)\varphi^{-1}(u)$. The valuation of
+$\theta_\tau(\varphi^{-n}\xi_\sigma)$ is zero
+unless $\bar\sigma=\mathrm{Fr}^n\bar\tau$. In that case the two
+terms have distinct valuations $1/e$ and $1/(ep^n)$, so the
+valuation is $1/(ep^n)$. It remains to control the terminal
+factor $\theta_\tau(\varphi^{-N}u)$. The reduction of $b$ modulo
+$\pi$ is nonzero on every residue factor. Indeed, the Frobenius
+equation propagates vanishing around the cycle, since each factor
+of $\varphi(P)$ reduces to a nonzero element of the tilt, and vanishing
+everywhere would make $b/\pi$ another integral solution. The
+same holds for $u$. On each factor we write its ramified Witt
+expansion as $[x_0]+\pi[x_1]+\cdots$, with $x_0\ne0$. After inverse
+Frobenius and evaluation the leading term has valuation
+$v^\flat(x_0)/p^N$, which is eventually less than $1/e$ on all the
+finitely many factors. All higher terms have valuation at least $1/e$.
+The terminal valuation therefore tends to zero. Summing the other
+terms proves the formula.
+\end{proof}
+
+The lemma determines the polydisc on which the formal exponential
+of $G$ has integral coordinates.
+
+\begin{corollary}\label{cor:cm-character-disk}
+In any integral smooth parameters at the origin, the formal
+exponential of $G$ in the variables $\sum_{\tau\in S}D_\tau z_\tau$
+has bounded coefficients on the polydisc of radii $p^{-\rho_\tau}$.
+More precisely, every coefficient $a_\nu$ in each parameter
+satisfies $|a_\nu|\prod_\tau p^{-\nu_\tau\rho_\tau}\le1$.
+Each nonempty marked axis has the stated radius as the largest
+one on which all smooth parameters have this bound.
+\end{corollary}
+
+\begin{proof}
+We first realize the exponential on every strictly smaller closed
+polydisc as a section of a division torsor, which gives the
+coefficient inequalities. We then show that the bound cannot hold
+on a larger radius on any axis.
+
+Assume the marked set is nonempty. Then $G$ is connected on the
+special fiber. Indeed, its height is
+$[L:\mathbf Q_p]$, and any nonzero étale quotient already has
+at least this height by its $L$-action. Let $h$ be the height,
+and choose a $\mathbf Z_p$-basis $\chi_1,\ldots,\chi_h$ of the
+dual Tate module. Write $\ell_i(z)=d\log\chi_i(\sum D_\tau z_\tau)$.
+The preceding lemma bounds the coefficient at $\tau$ in every
+$\ell_i$, because an integral multiple by $a\in\mathcal O_L$ multiplies
+that coefficient by $\tau(a)$. Hence on any strictly smaller
+closed polydisc $B$ the functions $v_i(z)=\exp(\ell_i(z))$ are
+analytic and have $|v_i-1|<1$.
+
+Choose $N$ large enough that $y_0(z)=\exp_G(p^Nz)$ is defined
+on $B$ by the local logarithm and its inverse. On the rigid generic
+fiber of the connected formal group,
+$[p^N]$ is a finite étale isogeny. Pulling it back along $y_0$
+gives a torsor on $B$ under $G[p^N]$. On the torsor, with
+division point $y$, the $h$ functions
+\[
+                  \chi_i(y)/v_i(z)
+\]
+take values in $\mu_{p^N}$, since their $p^N$th powers are one.
+Cartier duality identifies $G[p^N]_C$ with
+$(\mu_{p^N})_C^h$ by these characters. The ratios thus identify
+the division torsor with the trivial torsor under this group,
+because on translating $y$ they are multiplied by precisely the
+corresponding character values. Their common identity selects an
+analytic section on all of $B$. Near zero this section is $\exp_G(z)$ by
+the local exponential identity, so its smooth parameters have
+the prescribed Taylor expansions. They take values in the open
+unit ball. The Gauss bound on $B$, followed by passage to the
+indicated radii from below, gives the coefficient inequalities.
+
+Suppose now that all smooth parameters had this bound on a larger
+radius on one axis. Since their constant terms are zero, they would
+map its open disc into
+the formal group. Composing with a generating character would
+extend $\exp(d\log\chi(D_\tau)z_\tau)$ to that disc. The linear
+coefficient given by the lemma and the radius $p^{-1/(p-1)}$
+of the ordinary exponential exclude such an extension.
+\end{proof}
+
+At an unramified prime the formal group can be written down
+explicitly. The next lemma gives its logarithm in coordinates indexed
+cyclically by the marks.
+
+\begin{lemma}\label{lem:unramified-cyclic-log}
+Let $L/\mathbb Q_p$ be unramified of degree $f$, and let $G$ be
+as in Lemma~\ref{lem:ramified-cm-character}, with nonempty marked
+set $S$. Index the marks cyclically in Frobenius order. Let $g_i$
+be the positive distance from $i-1$ to $i$. In smooth integral
+parameters on $G$, with linear terms dual to the prescribed primitive
+tangents, its marked logarithm has the following form. Put
+$E(i,0)=0$ and $E(i,k)=g_i+\cdots+g_{i-k+1}$ for $k\ge1$.
+Up to multiplication of each parameter and its Lie coordinate by
+the same unit, the $i$th logarithm is
+\[
+       L_i(T)=\sum_{k\ge0}p^{-k}T_{i-k}^{\,p^{E(i,k)}} .
+\]
+In particular, choose any $t_i$ with $v_p(t_i)=\rho_i$. In the
+coordinates $T_i=t_iY_i$, $z_i=t_iZ_i$ this gives
+\[
+ Z_i=Y_i+u_iY_{i-1}^{p^{g_i}}+\Delta_i(Y),
+ \qquad u_i\in\mathcal O_{\mathbf C_p}^{\times}.
+\]
+Each term of $\Delta_i$ is a pure $p$-power with coefficient of
+valuation at least $p-1$.
+\end{lemma}
+
+\begin{proof}
+The proof has four steps. We construct an integral formal group
+with the displayed logarithm and show that it is connected of
+the correct finite height. We then equip it with the required
+action and identify it with the given group. Finally we
+compute the valuations of the terms of the logarithm after scaling.
+
+\emph{Step 1: an integral formal group.}
+We first construct the formal group over $\mathbb Z_p$ with the
+displayed logarithm. Write $q_i=p^{g_i}$. The logarithm satisfies
+$L_i(T)=T_i+p^{-1}L_{i-1}(T^{q_i})$, where the power on a tuple
+acts coordinatewise. Set $F(X,Y)=L^{-1}(L(X)+L(Y))$.
+To prove integrality, observe that
+\[
+ p(F_i-X_i-Y_i)=
+ L_{i-1}\bigl(F(X^{q_i},Y^{q_i})\bigr)-
+ L_{i-1}\bigl(F(X,Y)^{q_i}\bigr).
+\]
+In degree $d\ge2$ only coefficients of $F$ of degrees less than $d$
+enter the right side. If these are integral, the two arguments
+agree modulo $p$ through degree $d$, by Frobenius over $\mathbb F_p$.
+For integral series congruent modulo $p$, raising them to $p^e$
+makes their difference divisible by $p^{e+1}$, by the binomial
+theorem. Since $E(i,k)\ge k$, each summand of the logarithmic
+difference is divisible by $p$ even after division by $p^k$.
+This proves the induction. The group identities follow by applying $L$.
+
+\emph{Step 2: multiplication by a power of the prime.}
+Put $S_i(T)=T_{i-1}^{q_i}$. Then $L(S(T))=p(L(T)-T)$.
+The tuple $L(pT)/p$ is integral with identity linear term, so
+$L^{-1}(pT)$ is divisible by $p$. Thus
+$[p](T)=F(S(T),L^{-1}(pT))$ reduces to $S(T)$.
+Modulo $p$, the coordinates of $[p^n]$ are therefore powers of distinct
+variables, with product of exponents $p^{nf}$.
+They form a regular sequence. Lifting to $\mathbb Z_p[[T]]$ shows
+that the quotient by the coordinates of $[p^n]$ is $p$-torsion-free
+and finite free of this rank: one permutes $p$ to the end of the lifted
+regular sequence and lifts the special-fiber monomial basis by
+completeness. The same argument with target variables adjoined
+shows that $[p]$ is finite flat. This gives a connected
+$p$-divisible formal group of height $f$.
+
+\emph{Step 3: the action and the comparison.}
+Teichm\"uller units $a\in\mathcal O_L$ act by
+$T_i\mapsto i(a)T_i$, writing $i$ also for its embedding.
+Indeed $i-k$ carried forward by $E(i,k)$ is $i$, so these
+diagonal substitutions intertwine $L$ with the same scalings in
+the Lie algebra. The Teichm\"uller units span $\mathcal O_L$
+over $\mathbb Z_p$. Addition in $F$ and coefficientwise limits of
+integer multiples extend the action to $\mathcal O_L$.
+The ring laws hold in logarithm coordinates. The Tate lattice has
+rank one over $\mathcal O_L$, by its height. Its Lie type is $S$.
+Scholze--Weinstein's integral classification identifies this group
+over $\mathcal O_{\mathbf C_p}$ with the given $G$: an isomorphism
+of the rank-one lattices carries the marked Hodge--Tate subspace
+to the other by multiplicity one \cite[Theorem~5.2.1]{ScholzeWeinstein}.
+This identification scales each integral marked axis by a unit because the
+unramified idempotents split the Lie lattice.
+
+\emph{Step 4: the scaled coordinates.}
+Finally $q_i\rho_{i-1}=1+\rho_i$. Iteration shows that the
+valuation of term $k\ge1$ after scaling is
+\[
+ p^{E(i,k)}\rho_{i-k}-\rho_i-k
+        =\sum_{j=0}^{k-1}\bigl(p^{E(i,j)}-1\bigr).
+\]
+This vanishes for $k=1$ and is at least $p-1$ for $k\ge2$.
+Unit changes of the primitive tangents preserve the inequalities.
+\end{proof}
+
+\subsection{Finite denominators}\label{subsec:finite-denominators}
+
+With the local facts of Section~\ref{subsec:local-formal-groups} in
+hand, this subsection bounds the jets at the finite places. We first prove
+a denominator that is independent of the stage, and then treat in
+turn the unramified primes, the auxiliary prime and the fixed primes.
+
+We normalize valuations by $v_p(p)=1$. For a nonzero level
+$u\in\mathcal O_F$ the
+variables in the translated jet are $\tau(\bar u)s_\tau Z_{\tau i}$,
+where $i$ indexes the copies of the line. The upper estimate uses integral
+linear combinations of the finite translates whose displacement is
+cleared by $u$ at every place above the rational prime under
+consideration. Equivalently, a rational integer prime to $p$ can
+clear the remaining displacements.
+
+The next lemma gives a denominator for all such jets that is
+independent of the stage.
+
+\begin{lemma}\label{lem:marked-clearer}
+Put
+\[
+ C_F=\prod_{p\mid\operatorname{disc}F}
+        p^{\lceil v_p(|\operatorname{disc}F|)/4\rceil}.
+\]
+At each finite place, every integral polynomial differential operator
+on a standard jet has integral value at the origin after all variables
+are multiplied by $C_F$. Moreover, $C_F=d\,c$ with $c\mid D_k$.
+\end{lemma}
+
+\begin{proof}
+We bound the derivatives at the origin of the logarithm of a local
+frame: first those of order at least three, then those of order one,
+and then the constant Hessian. We then pass to the translates and
+end with the divisibility.
+
+Let $f(0)=1$ be the Hermitian representative of a local rigidified
+frame, and put $G=\log f$ in characteristic-zero Lie coordinates.
+Integral invariant derivatives preserve the formal ring of the smooth
+model. The cube identity says that the alternating third difference of
+$f$, in multiplicative notation, is an integral formal unit.
+We differentiate it logarithmically in the second and third variables
+along $D_i,D_j$ and then set these two variables to zero. This gives
+$D_iD_jG(z)-D_iD_jG(0)$ in the integral formal ring.
+All derivatives of $G$ of order at least three at zero are therefore
+integral.
+
+Inversion gives integrality of first derivatives at odd
+primes. At a dyadic place the factors of $F$ occur in conjugate pairs.
+We choose an integral CM element $a$ with $a\bar a$ a rational integer
+and $a-a\bar a$ a unit on the marked component being tested. This can
+be done explicitly. For the marked prime $w$ choose $b\in\mathcal O_F$
+having order $\operatorname{ord}_{\bar w}(2)$ at $\bar w$ and order
+zero at every other dyadic prime. Then $2b/\bar b$ is dyadically
+integral and a unit at $w$. We clear its remaining denominators by an
+odd integer $t$ and take $a=2tb/\bar b$. The identity $[a]^*\mathscr L\simeq
+\mathscr L^{a\bar a}$ gives the first derivative after multiplication
+by this unit.
+
+For the constant Hessian $H_{\sigma\tau}$, we apply Rosati adjunction
+to the two variables of the rigidified Poincaré biextension. The
+ratio of its pullbacks by $(b,1)$ and $(1,\bar b)$ is an integral
+unit. Taking a mixed logarithmic derivative gives
+\[
+  (\sigma(b)-\bar\tau(b))H_{\sigma\tau}\ \text{integral}
+                    \qquad(b\in\mathcal O_F).
+\]
+Within one rank-one factor, $\sigma$ and $\bar\tau$ restrict to
+different embeddings of $F$, since the type is induced. Between
+independent factors the mixed Hessian is zero. In the embedding
+matrix of an integral basis of $F$, we subtract the two corresponding
+columns and multiply the difference by $H_{\sigma\tau}$. The new
+matrix is integral and its determinant is $H_{\sigma\tau}$ times
+the old determinant. Hence
+$v_p(H_{\sigma\tau})\ge-\tfrac12v_p(|\operatorname{disc}F|)$.
+The two factors of $C_F$ on a second derivative suffice. A derivative
+of $e^G$ is the sum, over the partitions of its labelled
+differentiations, of products of derivatives of $G$. The coefficients
+in this formula are integers, even in residue characteristic two.
+
+We turn to the translates.
+For a rational displacement $y$ in a level-$u$ translate, we take a
+rational integer $b$ prime to $p$ for which $buy$ belongs to the
+period lattice, and pull back the translated section by $b\bar u$.
+The commutator with a period $\lambda$ is then integral, by adjunction
+against $buy$. The translation is represented by a point of the
+theta group of the pullback line. An integral lift at the valuation
+ring differs from the normalized lift by a unit, since raising to
+the order of the point gives units for both lifts. The pullback is
+thus an integral formal factor times the pulled-back frame. The
+formal multiplication by $b$ is invertible over the valuation ring.
+Leibniz's rule gives the asserted estimate for the original
+level-scaled jet, and hence for integral linear combinations.
+Finally, $|\operatorname{disc}F|=D_k^2d$ and $d\nmid D_k$, which gives
+the claimed divisibility.
+\end{proof}
+
+For the estimates that use a chain, let $x$ be its length parameter,
+$m$ its number of edges, $k_D$ its source rank and $f=|\Phi|$.
+Section~\ref{sec:reduction} gives the selection of these integers.
+The long rows, indexed by $\Phi_a$, have $a=xb$ height-one
+columns. The rectangular weights $\kappa_i$ are $b$ on
+$\Phi_b$ and $o=xb/x_1$ elsewhere. Both $\Phi_a$ and $\Phi_b$
+lie over one real embedding, with cyclotomic coordinates $+1$
+and $-1$ modulo $q_0$, respectively.
+
+The sharper estimates act on the Schur components of these jets.
+At a prime $p\mid q_1$, we fix a bottom mark and a reading $w$
+on the normal closure of $F$. Let $\beta_w(r)$ be the fraction of
+elements of the $r$th Frobenius coset of inertia at $w$ which take
+this mark out of the CM type. The local gain per box is
+$G_w=\sum_{r\ge1}\beta_w(r)p^{-r}$. This gain is the same for the stage
+marks above the given bottom mark, since the type is induced.
+Write $v\mid p$ for the induced prime of $k$, with local degrees
+$e_v,f_v$. Averaging $G_w$ over the conjugate readings inducing $v$
+gives
+\begin{equation}\label{eq:fixed-mean}
+ \sum_{r\ge1}\frac{1-e_v^{-1}{\bf1}_{f_v\mid r}}{2p^r}
+ =\frac12\left(\frac1{p-1}-\frac1{e_v(p^{f_v}-1)}\right).
+\end{equation}
+Indeed, the fraction of returns to the bottom real embedding is
+$e_v^{-1}{\bf1}_{f_v\mid r}$. At a return the sign is preserved
+because $v$ splits in $F$. On the other images, sign changes at the
+destination pair the two signs in the average, as in the proof of
+Proposition~\ref{prop:lower-coefficient}.
+
+In fact the distinguished mark has $G_w=0$ on a fraction
+$2^{1-e_vf_v}$ of the readings over $v$, counted with local degrees.
+To see this, we fix a prime of the normal closure of $k$ above $v$
+using the distinguished embedding. Its completion contains both
+roots of every conjugate of $X^2+\delta$, since every place above
+$p\mid q_1$ splits in $F/k$. By the independent sign changes of
+Lemma~\ref{lem:individual-height}, its extensions to $F^{\rm nor}$
+therefore run through all sign choices with equal weight. Passing
+to $(F^{\rm nor})^+$ identifies simultaneous reversal. In the
+orbit of the distinguished embedding there are $e_v f_v$ embeddings
+of $k$. We label their two lifts by the two primes of $F$ above $v$.
+Every element of the decomposition group preserves these labels,
+and each embedding in the orbit is reached by a positive Frobenius
+power followed by inertia. The gain vanishes exactly when all the
+marks in the orbit have the same label. Thus \eqref{eq:fixed-mean}
+can be the gain at every reading over $v$ precisely when $e_v f_v=1$.
+
+Away from $q_1d$, one instead follows the CM embeddings under
+Frobenius. A power
+$p^r$ for which a marked embedding passes to the complementary type
+pairs that embedding with the conjugate of its image. On each row of
+a Schur diagram the gain is summed over its own such powers. The loss
+in replacing a factorial by its linear valuation is determined by
+$v_p(n!)=(n-s_p(n))/(p-1)$, where $s_p(n)$ is the sum of the base-$p$
+digits of $n$.
+
+We begin with the unramified exits. At a good odd prime we first compute the length of the formal
+$p$-kernel, then describe the local frame in scaled variables and the
+clipping of the gains that results, and finally treat the returns
+joining two long rows, at which a term is lost.
+
+Write $g$ for Frobenius on embeddings at a good odd prime. For
+each mark $i$ write $S_i=\{r\ge1:g^ri\notin\Phi\}$ and
+$j_r(i)=c g^ri$ for $r\in S_i$, where $c$ is CM conjugation.
+The sum $\gamma_i=\sum_{r\in S_i}p^{-r}$ is the gain on that
+axis and its Cartier radius has valuation $\rho_i=1/(p-1)-\gamma_i$.
+
+One can compute the length of the formal $p$-kernel before
+choosing Cartier coordinates. On a good maximal-order CM model
+write $G_v$ for the factor of $A[p^\infty]$ at $v\mid p$,
+$f_v=[E_v:\mathbf Q_p]$ at this unramified prime, and $d_v$ for
+the number of marks above $v$. The rank-one Betti lattice gives
+$G_v$ height $f_v$, and its Lie module has rank $d_v$. On the
+geometric special fiber a nonzero étale quotient of $G_v$ has
+rational Tate module a nonzero $E_v$-vector space. Its height is
+therefore at least $f_v$. If $d_v>0$ this leaves no height for the
+positive-dimensional connected part, so $G_v$ is connected. If
+$d_v=0$, then $G_v$ is étale. Let $a_i$ be the strictly positive distance
+from the preceding mark to $i$ in its Frobenius orbit. Each occupied
+orbit has length $f_v$, and its consecutive marked intervals partition
+the orbit, including when there is just one mark. Thus in any smooth
+parameters $T$ at zero, over the geometric residue field $\kappa$,
+\[
+ \dim_\kappa\kappa[[T]]/([p]^*T)
+       =p^{\sum_{v:d_v>0} f_v}=p^{\sum_{i\in\Phi} a_i}.
+\]
+Indeed, the quotient is the local algebra at the identity of $A[p]$,
+whose length is the rank of its connected part.
+
+In variables scaled to those radii, the local frame of a principal
+line has, up to an integral unit, the form
+\[
+ \exp\!\left(\varkappa
+      \sum_i\sum_{r\in S_i} b_{ir} Z_i^{p^r}Z_{j_r(i)}\right),
+ \qquad v_p(\varkappa)=1/(p-1)-1,\quad b_{ir}\in O .
+\]
+In several matrix cells each monomial is summed over the cells.
+After clearing a translation locally by $u$, the translated
+section in that frame is its level power times an integral series
+in the smooth parameters. This follows from the pullback and
+integral theta-group action in Lemma~\ref{lem:marked-clearer}.
+In particular, the same exponential factors can be used for
+every linear combination of allowed translates.
+
+To see the resulting clipping, write $L_i=a{\bf1}_{i\in\Phi_a}$
+for the number of long height-one columns at $i$, $C_i$ for the
+number of remaining columns and $B_i$ for the number of their boxes.
+In the Schur determinant expansion a contraction from $i$ to
+$j=j_r(i)$ consumes $p^r$ source occurrences and one target
+occurrence. Alternation allows at most one contraction of identical
+entries in a target column. The resulting deduction from the
+uncoupled factorial estimate is bounded, for this exit, by
+\[
+ \min(L_i/p^r,L_j+C_j)+C_i/p^r+\min(B_i/p^r,B_j).
+\]
+Indeed, the first term bounds the pairings from long columns, the
+last bounds pairings between the remaining boxes, and the middle
+term allows one further source occurrence per remaining column
+after division by $p^r$. Subtracting this bound from
+$(L_i+B_i)/p^r$ leaves
+\[
+ (L_i/p^r-L_j-C_j)_+ +(B_i/p^r-B_j)_+-C_i/p^r .
+\]
+On a chain edge $C_i=\kappa_i+O(x^{O(1)})$ and
+$B_i=k_D\kappa_i+O(x^{O(1)})$, with nonnegative offsets.
+Only the powers $p^r<x_1$ enter the two desired positive parts. This
+gives the long-row and rectangular gains except at a return joining two
+long rows, where the missing term is $(a/p^r-o)_+$. We call such a
+return a collision.
+
+For such a collision the prime $v$ of $k$ must be inert in $F$,
+$r/f_v$ must be odd, and $p^r\equiv-1\bmod q_0$.
+Writing $h=f_v\operatorname{ord}_{q_0}(-p^{f_v})$, a collision
+occurs exactly when that order is odd, and then its exponents are
+the odd multiples of $h$. Equivalently, $h$ is the least common
+multiple of $f_v$ and $\operatorname{ord}_{q_0}(-p)$ on a collision.
+Indeed, $4\mid q_0$ forces $r$ odd, and then both divisibilities
+are necessary and sufficient for an odd $r$ at this inert place.
+
+There are two ranges in which the lost long-row terms can be summed
+directly. Put $r_p=\lceil\log_p m\rceil$. If $h>r_p$, the geometric
+series for the missing terms over all $m$ edges is at most
+$2mfa/p^{r_p+1}\le 2fa/p$. If $p\equiv\pm1\bmod m$, we use the crude
+bound $2mfa/p$. Writing $p=mc\pm1$, one bounds the sum of this latter
+quantity against $\log p$ over $p<x_1$ by $O(fa(1+\log x_1)^2)$.
+Both sums fit in $fa(\log b)^3$ on the scales of
+Section~\ref{sec:reduction}.
+
+For a remaining collision one has $h\le r_p$ and
+$p\not\equiv\pm1\bmod m$. This case is treated on two summands of a
+lattice, which are defined below and estimated in turn. Let $w$ be a
+prime of $E_j$ meeting
+a long row and let $d_w$ be its residue degree. This degree is the least
+common multiple of $2f_v$ and $\operatorname{ord}_{q_1}(p)$,
+since an embedding of $E_j$ is determined by its restrictions
+to $F$ and to the cyclotomic field. As $m^{22}\mid q_1$ and $m$
+is a power of two, $p\not\equiv\pm1\bmod m$ implies $m\mid d_w$.
+Also $w\ne\bar w$, since $p^u\equiv-1\bmod m^{22}$ would require
+$u$ odd and $p\equiv-1\bmod m^{22}$. The $N_0=d_w/h$ long
+rows meeting the pair $w,\bar w$ alternate between its two sides
+in steps of length $h$. There are $N_0/2$ of them on each side.
+
+Choose one $w$ from each pair and write $\mathscr W$ for the set
+of chosen primes. Let
+$T_w$ be the unnormalized split Hecke sum of index $r_p$ and put
+\[
+ e_w'=a d_w/(2h),\qquad
+ Y=\prod_{w\in\mathscr W}p^{e_w'}T_w,\qquad
+ z_p=\lceil 2mfa/p\rceil .
+\]
+Each long row on the chosen side contributes $a$ to $e_w'$.
+Let $M_0$ be the lattice of integral forms on the definite source.
+On the summand $p^{z_p}M_0$ the scalar covers the losses over the
+whole chain, since on each edge their sum is at most
+$|\Phi_a|a/(p^h(1-p^{-2h}))\le 2fa/p$.
+
+On $Y^m M_0$ we move one copy of $Y$ through the prefix ending at
+each edge and apply its output Hecke sums to the datum of that edge.
+At $w$ the spherical Hecke polynomial
+for a lift $L$ at $w$ satisfies, on spherical input,
+\[
+ {\cal H}_{j+1}(T)L=R_j(T)\,L{\cal H}_j(q_w^{(t+1)/2}T),
+ \qquad R_j(0)=1,\quad R_j\in O[T],\qquad q_w=p^{d_w}.
+\]
+This applies to every translate in the support of the chain datum,
+since the level and the twist are unramified at $w$. The even residue
+degree makes $q_w^{1/2}$ an integer.
+
+Write $O$ for the valuation ring at the chosen reading, $q=q_w$,
+$z=\sqrt q$ and $r=r_p$. Let $n_e$ be the rank after $e$ lifts.
+At edge $e$ the extra factor is
+\[
+ R_e(T)=\prod_{\ell=0}^{t}(1-q^\ell z^{n_e}u_e T),
+\]
+where $u_e$ is the value at a uniformizer of the base change of the
+lifting character. At the chosen reading $u_e$ is a unit. For a
+prefix $C_j$ of $j\ge1$ lifts, the factor $R_e$ is evaluated at
+$z^{n_j-n_{e+1}}T$. Since $n_{e+1}-n_e=t+1$, each resulting
+linear factor has its coefficient of $T$ in $q^{n_{j-1}/2}O$.
+Write $b_s$ for the coefficient of $T^s$ in the reciprocal of their
+product. Then $b_0=1$ and $b_s\in q^{sn_{j-1}/2}O$.
+
+Let $T_{e,i}$ be the unnormalized split Hecke sum of index $i$ at
+rank $n_e$. Comparing degree $r$ in the polynomial identity gives
+\[
+ z^{(n_j-n_0)r}C_jT_{0,r}
+ =\sum_{i=0}^r(-1)^{r-i} b_{r-i}
+      q^{\binom i2-\binom r2}\,T_{j,i}C_j .
+\]
+The coefficient of $T_{j,r}C_j$ is one. For $i<r$ we use
+$\binom r2-\binom i2\le(r-i)(r-1)$ and
+$n_{j-1}\ge n_0=k_D\ge2r$. Each lower coefficient belongs to $qO$.
+Thus $p^{d_w(n_j-n_0)r/2}$ clears the triangular expression on
+every supported column. Summing over the $m$ prefixes and all
+chosen $w$ costs at most
+$rf(t+1)m(m+1)/4$ powers of $p$, since $\sum_w d_w\le f$.
+
+In such a Hecke summand we write the neighbour matrix as $k_1 d k_2$
+with integral $k_1,k_2$ at $p$ and $d$ diagonal. Each supported
+datum belongs to the $O$-span of vacuum translates whose translation
+vectors are integral above $p$. The two integral Weil actions
+preserve this local module, and their character factors are units
+at $p$. Rational equivariance of the
+lift moves the diagonal matrix to the output lattice. The Schur
+estimate can therefore be applied in the original marked
+coordinates, with the diagonal powers counted in the output tableau.
+On the chosen side each height-one column of a long row costs at most
+one power of $p$. In a taller column at most $r_p$ distinct entries
+use a changed coordinate. The supplementary one-power charge for a
+changed entry on the opposite side cancels its negative diagonal
+exponent. The determinant character has valuation zero, since each
+side has the same number of marks, all of light weight on this pair.
+The total long-row cost on one edge is $\sum_{w\in\mathscr W}e_w'$.
+The prefactor in $Y$ supplies exactly this power of $p$.
+
+There remains the contribution of the taller columns. Write
+$o=a/x_1$. Each such column count on the chosen side is at most
+$o+H_1$, with $H_1$ polynomial in $x$. If $p<m$, even summing the
+$o$-term over all such primes and all edges costs
+$O(m^2 f o(\log m)^2)=o(fa)$ in logarithmic units. If $p\ge m$,
+then $r_p=h=1$. In this case every mark on the chosen side is a long
+row, because
+in its Frobenius orbit the fixed bottom mark and the label $1\bmod q_0$
+return together every two steps, and the intervening steps have
+complementary CM type. On erasing a long source its full contribution
+$a/p$ at the first exit exceeds its clipped contribution by $o$,
+since $p<x_1$. This pays the $o$-term on that row.
+
+All diagram
+offsets and prefix exponents are polynomial in $x$, uniformly in
+$p$, so their sum against $\log p$ over $p<x_1$ and all edges is
+$O(x^{O(1)}x_1\log x_1)=o(fa)$. This last comparison uses
+$\log b\asymp(\log x_1)^6$. Both summands have now been estimated
+with the same marked differential. Lemma~\ref{lem:source-index}
+calculates the colength of their sum on the terminal trace kernel.
+
+At the auxiliary prime we first describe the formal multiplication on
+the ramified block in explicit coordinates. We then show that the two
+marks in a coupling are never both long rows and never both in
+$\Phi_b$, and we bound the total pair and factorial error over the
+chain.
+
+At $p=d$ the different of $F/k$ is tame of degree two at
+$(\delta)$. The completions in the tower have absolute
+ramification index $e=1$ or $2$, since $d\nmid q_1D_k$.
+We describe the formal multiplication on the ramified block.
+Write $R=\mathcal O_{\mathbb C_p}$, let $q$ be the image of $\delta$
+at $(\delta)$, and choose the marked uniformizer $\pi=\sqrt{-q}$.
+Since this prime has degree one and $p\nmid D_k$, the bottom
+completion is $L=\mathbb Q_p(\pi)$ and $q/p\in\mathbb Z_p^\times$.
+The stage algebra above it is a product of unramified extensions
+of $L$. Write it as $L\otimes_{\mathbb Q_p}U$, with $U$ a product
+of unramified fields. Its type consists of all lifts of the chosen
+embedding of $L$. In a Lubin--Tate coordinate for $L$ one may take
+$[\pi](T)=\pi T+T^p$. We tensor this group with the integral stage
+lattice over $\mathcal O_L$. The tensor and the physical
+$p$-divisible group have the same rank-one stage Tate lattice and
+the same marked Hodge--Tate subspace. The integral classification
+therefore identifies them over $R$ \cite[Theorem~5.2.1]{ScholzeWeinstein}.
+
+Choose a generator of the stage lattice over the product of local
+integer rings and a $\mathbb Z_p$-basis $(b_j)$ of $\mathcal O_U$.
+This presents the group as a product of Lubin--Tate groups with
+coordinates $T_j$. The matrix $V=(i(b_j))_{i,j}$ of unramified
+embeddings has unit determinant by étaleness. For the given
+primitive tangent $D_i$, the coordinate $(VT)_i$ has differential
+$c_i\in R^\times$ on $D_i$ and zero on the other axes. This follows
+by diagonalizing the regular action of $\mathcal O_U$ with $V$.
+Choose $\lambda^{p-1}=-\pi$ and radii $r_i$ in the image of the
+chosen reading with $c_i r_i/\lambda\equiv1\bmod\pi$.
+Such choices exist by the density of the algebraic numbers in
+$\mathbb C_p$. In particular, $v_p(r_i)=1/(2(p-1))$.
+Put $W=\operatorname{diag}(\lambda/(c_i r_i))V$ and use scaled
+coordinates $Y=W(T/\lambda)$. If $Z^{[p]}$ denotes componentwise
+$p$th power, multiplication by $\pi$ is exactly
+\[
+       [\pi](Y)=\pi\bigl(Y+N(Y)\bigr),\qquad
+       N(Y)=-W\bigl((W^{-1}Y)^{[p]}\bigr).
+\]
+Here $N$ is integral and homogeneous of degree $p$. Let $g$ act on
+the residue embeddings by $p$-power Frobenius. Modulo $\pi$ the
+entries of row $i$ of $W$ are the $p$th powers of those of row
+$g^{-1}i$. Hence $N_i(Y)\equiv-Y_{g^{-1}i}^{p}\bmod\pi$.
+For every $(p-1)$st root of unity $a$, one also has $N(aY)=aN(Y)$.
+On the Lie disc of radii $r_i$, the series $Y(Z)$ has identity
+linear term. Its functional equation gives each coefficient of
+degree $h>1$ from earlier coefficients of $N(Y(Z))$, by division by
+the unit $\pi^{h-1}-1$. In particular, $Y(Z)=Z+O(Z^p)$,
+where the remainder has total degree at least $p$.
+
+The congruences $d^2\equiv1\bmod q_0$ and
+$d\not\equiv-1\bmod q_0$ imply $d^u\not\equiv-1\bmod q_0$
+for every $u$. For the first congruence, multiplication by
+$\delta$ modulo $(q_0/2)\mathcal O_k$ is multiplication by $-1$,
+so $d\equiv(-1)^n\bmod(q_0/2)$ and $4\mid q_0$.
+The two marks in a coupling have cyclotomic labels related by
+$z'\equiv-d^u z\bmod q_1$, now including $u=0$. Consequently
+they cannot both be long rows or both belong to $\Phi_b$.
+
+In the local pair expansion the coefficient scaling has valuation
+$1/(d-1)-1/e$ and the error in its exponent has precision $1/e$.
+Using the common exponent scale of valuation $1/(d-1)-1$ gives
+the error valuation at least one inside the parentheses, hence
+at least $1/(d-1)$ after multiplication by that scale. Its
+exponential is integral. The same three minima as in the
+unramified estimate now cost, per pair, at most
+$2(b+H_1)+k_D o+H_1$, where $H_1=x^{O(1)}$ bounds the diagram
+offsets. For a fixed mark and exponent there are at most two
+possible partners, since the cyclotomic label is specified and
+there are at most two lifts of the residue embedding in its local
+factor. With $n_m$ the last upper rank and
+$T=1+\lfloor\log_d(2fn_ma)\rfloor$, the total pair and factorial
+error over the chain is at most
+\[
+ mfT(4b+2k_D o+6H_1+n_m^3).
+\]
+This is $o(fa)$, because $T=O_P(\log b)$, $m=O(\sqrt x)$,
+$\log b=x^{o(1)}$, and $o=xb/x_1$. The remaining bound is the
+Cartier gain per box, which dominates the clipped gain. It
+retains the contribution from the ramified prime over $d$.
+
+It remains to treat the fixed primes and the auxiliary denominator.
+We first explain how the denominator in Lemma~\ref{lem:marked-clearer}
+enters this estimate. At $p\nmid D_k$, replacing $d$ by $C_F$ is
+multiplication by a local unit on each variable. At the split level
+primes $p_0,p_1$ and the terminal prime $N$, the integer $C_F$ itself
+is a unit.
+
+The rest of this subsection treats the primes $p\mid q_1$. We fix the
+radii, and prove that the local frame is integral on the resulting
+polydisc, first on the pure blocks and then on the mixed pairs. We
+then extend the integrality to the jets of the translated sections
+and collect the errors.
+
+At $p\mid q_1$ the distinguished row must be estimated before
+taking the mean in \eqref{eq:fixed-mean}. At a reading $w$ its
+Cartier radius has valuation $1/(p-1)-G_w$. The exits are counted
+on the bottom field even when $p$ ramifies in $k$. Write $o=xb/x_1$
+for the small weight. All large weights lie over one bottom mark.
+Its prime and the prime of its conjugate are distinct in the split
+local CM algebra. We keep
+the Cartier radii on the distinguished row and increase the
+valuations of the radii on the other rows by a fixed $C_p$.
+
+Corollary~\ref{cor:cm-character-disk} gives the initial polydisc
+in every smooth integral chart of the good CM scheme. Regular
+functions and changes of smooth basis therefore pull back
+integrally on it and on each smaller polydisc.
+
+To identify these radii with the ones in the
+column estimate, let $E_{\mathfrak P}$ have ramification index $e$,
+and let $d_s$ count the marked embeddings above residue embedding
+$s$, numbered in Frobenius order. Inertia is transitive on the
+$e$ lifts of each residue embedding. Restricting to the bottom
+local field preserves the marked fraction, since each compatible
+bottom embedding has $e(E_{\mathfrak P}/F_{\mathfrak p})$ lifts
+with the specified residue embedding, and the type is induced.
+Thus at this very reading
+\[
+      \rho_s=\sum_{j\ge1}\frac{d_{s+j}}{e p^j}
+            =\frac1{p-1}-G_w(\tau).
+\]
+For integral smooth parameters $x$ vanishing at zero, we take the
+formal point $x(\exp(\sum_\tau t_\tau D_\tau Z_\tau))$, where
+$v_p(t_\tau)=\rho_s$ for $\tau$ above $s$. Its coefficients are
+integral by the corollary. They give a homomorphism from the
+completed smooth local coordinates into
+$\mathcal O_{\mathbf C_p}[[Z]]$. In particular, every rigidified
+comparison unit regular at the integral origin evaluates to an
+integral unit there. This assertion uses formal coefficients on
+the indicated radii and requires convergence only on smaller discs.
+
+Group the marked variables by restriction to $F$. Let $U$ be the
+Hermitian representative of an integral local basis of $\mathscr L$
+rigidified to be one at zero, pulled back to these Lie variables. Write
+\[
+ B(X,Y)=\frac{U(X+Y)}{U(X)U(Y)},\qquad
+ C(X,Y,Z)=\frac{B(X+Y,Z)}{B(X,Z)B(Y,Z)}.
+\]
+The rigidified theorem of the cube identifies its cube defect $C$
+with an integral unit in smooth parameters. For $a\in\mathcal O_F$,
+the equality $a^\vee\lambda_{\mathscr L}=\lambda_{\mathscr L}\bar a$
+identifies the pullbacks of the Poincaré biextension by $(a,1)$ and
+$(1,\bar a)$. In the specified Appell--Humbert frame the cross
+Hermitian terms and the polar semicharacters agree, so the
+identification has constant-one lift. Consequently the ratio
+$B(aX,Y)/B(X,\bar aY)$ of the two integral bases is an integral
+unit in smooth parameters. We pull both unit identities back along
+the integral formal point just constructed, before shrinking any
+coordinate.
+
+Each pure block is integral on its full initial polydisc. To prove
+this, for its
+prime in $F$ we choose a half of the primes above $p$ containing that
+prime and one from each other conjugate pair. There exists
+$a\in\mathcal O_F$ with $a\bar a=M=h^2p^2$, $p\nmid h$, and
+$a\equiv1\bmod p$ at the chosen half. Indeed, by weak approximation
+choose $b\in F^\times$ within $p^2\mathcal O_{F_v}$ of $p^{-1}$
+on the half and of $1$ on its conjugate. Then $p b/\bar b$ has
+the prescribed residues on the half and is integral above $p$.
+We clear its other denominators by an integer $h\equiv1\bmod p$.
+The multiplier identity for $\mathscr L$ at the beginning of this
+section identifies $[a]^*\mathscr L$ with $\mathscr L^M$ by the
+identity in the Hermitian frame. Over the good DVR any vertical
+divisor of this map is a multiple of the special fiber. Its
+restriction to zero has order zero by rigidification, so the map
+and its inverse are integral. Thus $Q(Z)=U(aZ)/U(Z)^M$ is an
+integral unit on the initial polydisc. On the given block we compare
+the terms of degree $\nu\ne0$ in $U(aZ)=Q(Z)U(Z)^M$. The multiplier of
+the new coefficient is $\prod_i i(a)^{\nu_i}-M$, where $i$ ranges over
+the marks. This multiplier is a unit, and all other terms involve coefficients of
+smaller total degree. Induction proves the assertion, also at two.
+This step uses the norm-form characteristic in the integral line
+identity.
+
+Here is the formal implication. Repeated use of the definition of
+$C$ expresses $U(\sum X_i)$, up to an integral unit, as the product of
+the pure restrictions $U(X_i)$ and the pair restrictions $B(X_i,X_j)$.
+On a pair, write $B$ uniquely as the locally finite product of series
+$H_\rho(X^IY^J)$ on primitive mixed multi-indices
+$\rho=(I,J)$. Removing the first unmatched monomial by total degree
+constructs the factors without division. Uniqueness shows that
+extraction commutes with products and scalar substitutions on the two
+blocks. Put $R=|I|$ and $S=|J|$.
+
+For $R\ne S$ we iterate the cube identity in the first argument of $B$
+and then in its second. Both $B(pX,Y)$ and $B(X,pY)$ equal
+$B(X,Y)^p$ times an integral unit. Their quotient shows that
+$H_\rho(p^R T)/H_\rho(p^S T)$ is integral with constant term one.
+For $R>S$ put $K(T)=H_\rho(p^S T)$.
+In degree $n>0$ the equation for $K(p^{R-S}T)/K(T)$ determines
+the coefficient of $K$ from earlier ones by division by
+$p^{(R-S)n}-1$, a unit. The case $S>R$ is treated by inverting the
+quotient.
+Thus the loss per ray degree is at most $\min(R,S)$.
+
+For $R=S$, the two distinct bottom marks restrict to distinct
+embeddings of $k$, since the stage type is induced from the fixed
+bottom type. We subtract the corresponding rows of the embedding
+matrix of an integral basis of $k$. Its determinant has valuation
+$v_p(D_k)/2$, so expansion along the difference row gives a basis
+element with images $\alpha,\beta$ such that
+$v_p(\Delta)\le v_p(D_k)/2$, where $\Delta=\alpha-\beta$ and
+$v_p(p)=1$. This element is self-adjoint. Adjunction gives the
+integrality of $H_\rho(\alpha^R T)/H_\rho(\beta^R T)$.
+The cube at $(\beta X,\Delta X,Y)$ gives the same quotient
+divided by $H_\rho(\Delta^R T)$, again an integral unit.
+Consequently $H_\rho(\Delta^R T)$ is integral for every $R=S$.
+Every mixed pair has a light block, since all distinguished marks
+restrict to one place of $k$. A monomial on the ray with exponent
+$n$ has light degree at least $n\min(R,S)$. Thus the choice
+\[
+ C_p=\max\{1,\tfrac12 v_p(D_k)\}
+\]
+pays both losses, including at $p=2$. Interactions within the
+distinguished block were treated by the pure restriction.
+
+We now pass to the translated sections.
+Write $r_i$ for the resulting coordinate scales. For any permitted
+displacement we choose a rational representative $\gamma$ with
+$m\gamma$ in the period lattice and $p\nmid m$. Such a representative
+exists by approximation modulo the open stabilizer of the finite
+vector, with the representative integral in the period lattice at
+all places over $p$. Denote the jet of the translated section by
+$J_\gamma$. The cubical isomorphism for multiplication by $m$,
+pulled back along the integral disk and translated by $\gamma$,
+gives
+\[
+ J_\gamma(mrZ)= U(rZ)^{m^2} H_\gamma(Z),\qquad
+ H_\gamma\in\mathcal O_{\mathbb C_p}[[Z]] .
+\]
+Indeed, multiplication by $m$ takes the translated point $mrZ+\gamma$
+to the same point as multiplication by $m^2$ on the origin disk.
+Comparing the two local bases there gives the displayed identity
+first to the $m^2$th power, up to an integral unit; the section in
+the translated basis is an integral series. The translating torsion
+point and the root of the unit constant can be taken over an
+extension depending on $\gamma$. The normalized unit series has an
+integral $m^2$th root by coefficient induction, since $p\nmid m$.
+Equality of the two powers leaves a constant root of unity, also
+integral, by factorization in the power series domain.
+
+If the vacuum is a scalar multiple of this section,
+its integral reading at a unit reading of the section puts the
+scalar in $R$. Substitution of $Z/m$ therefore gives integrality
+of $J_\gamma(rZ)$, even when the section vanishes at the centre
+of the translate. The finite Heisenberg phase is a unit, and the
+higher-rank jet is a product over independent matrix coordinates.
+These comparisons use the signed uniformization of this section
+and the primitive differential fixed in Lemma~\ref{lem:individual-height}.
+In passing to the integral lattice of standard data of level one,
+the primitive global vacuum has the same span of translates,
+because the ratio of two integral normalizations and its inverse are
+integral, as one sees by evaluating each at a unit reading of the other.
+The level factor on each marked differential is a unit, since
+$p\nmid M$ and both $\pi,\bar\pi$ are integral with product $M$.
+
+If the frame after rescaling by $c_i$ is integral with
+$v_p(c_i)=1/(p-1)-\gamma_i+C_i$, then Legendre's formula gives
+\[
+ v_p\bigl(\partial^\nu U(0)\bigr)\ge
+ \sum_i\nu_i(\gamma_i-C_i)-\sum_i s_p(\nu_i)/(p-1),
+\]
+where $s_p$ is the base-$p$ digit sum. This follows by multiplying
+the coefficient of $Z^\nu$ by $\prod_i\nu_i!$. The light-degree
+debit therefore persists under products and integral sums with the
+same degree bounds. We apply it after the separate projection
+denominators to each term of the translated Schur column.
+
+At mark $i$ of edge $j<m$ the diagram has
+$a{\bf1}_{i\in\Phi_a}+B_{ji}$ boxes, with
+$k_D\kappa_i\le B_{ji}\le k_D\kappa_i+x^{60}$.
+Every mark off the distinguished row has $\kappa_i=o$.
+The added radius therefore costs at most $C_pmf(k_Do+x^{60})$
+along a column of the composite. Let $H$ be the largest total
+number of boxes on one edge, and $n_m$ the last rank. In the
+factorial estimate each base-$p$ digit sum divided by $p-1$ is
+at most $1+\log_p\max(1,H)$, and at most $fn_m^3$ such sums
+occur per edge. Thus one may take the following error, uniformly
+in the reading and in every permitted translate and twist:
+\begin{equation}\label{eq:fixed-column-error}
+ E_p=mf\bigl[C_p(k_Do+x^{60})+
+                  n_m^3(1+\log_p\max(1,H))\bigr].
+\end{equation}
+Here $H\le f(a+k_Db+x^{60})$. After division by $fmb/k_D$,
+the term from $o=xb/x_1$ is $C_p k_D^2 x/x_1$.
+It tends to zero since $k_D=O(x^5)$ and $x_1\ge x^{10^6}$.
+The other terms tend to zero on the same scale since $n_m$ and
+$f$ are polynomial in $x$ and $b$ dominates every power of $x$.
+Consequently $\sum_{p\mid q_1}E_p\log p=o(fmb/k_D)$ on the
+selected family, whose prime support is fixed.
+
+The distinguished row supplies at least $m(aA+k_D bB)G_w$,
+where $A=|\Phi_a|$ and $B=|\Phi_b|$. Each clipped summand is
+bounded by $y/p^r$ on its exit, and only the long columns and
+the rectangular columns on $\Phi_b$ can contribute. Their exit
+fractions at $w$ are those of the distinguished mark. The
+valuation of each column thus covers the predicted gain at $w$
+less $E_p$. This estimate also applies at a base-ramified prime
+of bounded ramification index in the tower.
+
+Finally, every occurrence of the crude denominator in the auxiliary
+periods for the regular twists has allowance $d q_1 D_k$ per
+marked derivative. Lemma~\ref{lem:marked-clearer} fits that
+integer by divisibility.
+
+\subsection{An integer controlling the odd classes}
+
+In this subsection we define certain modules of odd cocycles of the
+stage field and bound their lengths, for all primes $\ell$ and all twists
+in a given range at once, by the valuations of a single integer of
+controlled size.
+
+Write $E^+$ for the maximal totally real subfield of $E$. For $e>0$
+let $\mathcal S^-_{\ell,e,\nu}(E,O)$ consist of the continuous
+cocycles $z$ of $G_E$ with coefficients in $O/\ell^\nu O(-e)$ which are
+unramified outside $\ell$, are zero on the cyclotomic kernels in the
+decomposition groups over $\ell$, and satisfy $z(cgc)=-z(g)$
+for complex conjugation $c$. For $e=0$
+we use instead all everywhere unramified homomorphisms. At two it matters
+that we use cocycles, before passing to cohomology.
+
+\begin{proposition}\label{prop:odd-length}
+There is $C=C(k)$ such that for each parameter $P$, stage $j$ and
+integer $t'\ge0$ there is an integer $X\ge1$ satisfying
+\begin{equation}\label{eq:odd-input}
+ \log X\le(q_1(j)d+t'+3)^C,\qquad
+ \operatorname{length}_O\mathcal S^-_{\ell,e,\nu}(E,O)\le v_O(X)
+       \quad(0\le e<t',\ \nu\ge0).
+\end{equation}
+The second inequality holds for each $\ell$ and all sufficiently
+large rings of integers $O$ in the directed system of finite
+$\ell$-adic coefficient fields, uniformly in $e$ and $\nu$ once
+$O$ is chosen. Here $v_O$ is the valuation of $O$ for which a
+uniformizer has valuation one.
+\end{proposition}
+
+\begin{proof}
+The case $e=0$ is class field theory. For $e>0$ the proof has the
+following stages. We restrict the cocycles to a layer of the cyclotomic
+tower over $E$, where they become class-group characters on which Galois
+acts through an odd character. The theorem of Dasgupta and Kakde at odd
+$\ell$, and that of Dasgupta, Kakde, Silliman and Wang at $\ell=2$, show
+that a smoothed Stickelberger element controls these characters. A
+congruence of Deligne and Ribet then replaces the evaluation of this
+element by a special value at $-e$, whose valuation is bounded by that
+of an explicit integer $Y_e$. Finally we pass from annihilation to a bound for the length, and
+we estimate the size of the resulting integer.
+
+\emph{Step 1: restriction to a cyclotomic layer.}
+For $e=0$, class field theory bounds the length by $v_O(h_E)$,
+where $h_E$ is the class number. For $e>0$ put $H_b=E(\mu_{\ell^b})$
+and let $G_{H_b}$ be its absolute Galois group inside $G_E$.
+For $b\ge\nu$ the cyclotomic action on the coefficients is trivial
+on $G_{H_b}$, so the restriction of a cocycle $z$ is a homomorphism.
+At $w\mid\ell$ the compact groups $D_w\cap G_{H_b}$ decrease to
+$D_w\cap\ker\chi_{\rm cyc}$, on which $z$ vanishes. Since the zero set of
+$z$ is open and closed, compactness makes $z$ zero on
+$D_w\cap G_{H_b}$ for all sufficiently large $b$. One can choose
+this depth simultaneously for all $w\mid\ell$ and any finite list
+of cocycles. The restriction is thus a character of
+$\operatorname{Cl}(\mathcal O_{H_b}[1/\ell])$.
+If $\epsilon$ is the quadratic
+character of $E/E^+$ and $\chi_{\rm cyc}$ the cyclotomic character,
+write $\psi_e=\chi_{\rm cyc}^{-e}\epsilon^{e+1}$ at coefficient precision.
+For the restricted character $\phi$, equivariance means
+$\phi(gxg^{-1})=\psi_e(g)\phi(x)$. Indeed, on $G_E$ this is
+the coefficient action on a restricted cocycle, and on complex
+conjugation it is the prescribed oddness, since $\psi_e(c)=-1$.
+Thus the pullback action $T_g\phi(x)=\phi(g^{-1}xg)$ has
+eigencharacter $\psi_e^{-1}=\chi_{\rm cyc}^{e}\epsilon^{e+1}$.
+
+We shall use that $E/E^+$ is unramified at every finite prime.
+Indeed $15\mid q_1$, and for a primitive fifteenth root $z$ the
+difference $z-\bar z$ is a unit since $\Phi_{15}(1)=1$. A nontrivial
+inertia element in $E/E^+$ would act by conjugation, and would make that
+difference zero in the residue field. Taking the compositum with
+$E^+(\mu_{\ell^b})$ gives an abelian extension of $E^+$ unramified
+at finite places away from $\ell$.
+
+\emph{Step 2: the class-group theorem at odd $\ell$.}
+At odd $\ell$, take $S$ to be the infinite places and the places
+above $\ell$ in $E^+$, and $T=\{\mathfrak q\}$, with the smoothing
+prime chosen below. Thus $S$ contains every ramified place, and the
+roots of unity congruent to $1$ at $T$ are trivial by the residue
+characteristic bound below. We apply the strong Brumer--Stark theorem of
+Dasgupta and Kakde,
+Theorem~\ref{thm:lit-dk}, with totally real field $E^+$ and abelian
+CM extension $H_b$, on the Pontryagin dual of the
+smoothed ray class group in the minus part. The smoothed
+Stickelberger element, with the involution for the dual, lies in
+the zeroth Fitting ideal.
+
+We now pass from this ideal to
+twisted characters. The group $\operatorname{Gal}(H_b/E)$ is cyclic,
+as it is a subgroup of $(\mathbb Z/\ell^b)^\times$ for odd $\ell$.
+Let $g$ lift a generator of order $m$, let $T_g$ act on characters by
+$T_g\phi(x)=\phi(g^{-1}xg)$, and put $a=\chi_{\rm cyc}(g)^e$.
+After fixing $b$ and $\mathfrak q$, choose $B\ge\nu$ so that
+$\ell^B$ kills the $\ell$-primary smoothed class group. Via
+$x\mapsto x/\ell^B\bmod\mathbb Z_\ell$, the characters of this group with values
+in $\mathbb Z/\ell^B$ realize its full $\ell$-primary Pontryagin
+dual. Let $V$ be the minus part of this dual tensored with $O$.
+Then $T_g^m=1$. Coefficients at depth $\nu$ embed at depth $B$ by
+multiplication by $\ell^{B-\nu}$. Pullback
+along the map from the smoothed class group to the localized class
+group embeds the twisted layer characters in $\ker(T_g-a\mid V)$.
+
+On the finite-length module $V$ the kernel and cokernel of $T_g-a$
+have equal length. The cokernel is presented by evaluating the
+$O[X]$-relations for $V$ at $X=a$. In particular any polynomial
+in the zeroth Fitting ideal of this presentation before evaluation
+gives an upper bound $v_O(\Theta(a))$ for this length after evaluation.
+The finite group ring specifies the smoothed polynomial only modulo
+$X^m-1$. Fitting ideals commute with base change, so one can use a
+lift $\Theta$ in the polynomial Fitting ideal. Since
+$a^m\equiv1\bmod\ell^b$, all such lifts give the same value modulo
+$\ell^b$. We choose $b$ larger than the valuation of the integer
+below, so that this precision determines the bound.
+
+\emph{Step 3: the class-group theorem at $\ell=2$.}
+At $\ell=2$ some layers require no class-group estimate. Suppose that
+one completion $E_w$ at $w\mid2$ contains $\mu_{2^b}$. Every
+dyadic prime of $E^+$ splits in $E$. Indeed, $E$ contains
+$\mu_7$, inertia acts trivially on it, and a dyadic Frobenius
+acts by a power of $2$ modulo $7$, whereas conjugation acts by
+$-1$. Thus the prime below $w$ splits completely in $H_b/E^+$.
+Every odd character of this layer has Euler factor $1-1$ upon
+depletion at that prime. All odd readings of the smoothed element
+therefore vanish. The minus group ring is free over $\mathbb Z_2$,
+with a basis indexed by the pairs $\{g,cg\}$ for conjugation $c$.
+Its odd characters separate points after extending scalars, so the
+smoothed element itself is zero in this ring. In particular it
+annihilates the required minus characters, including at every depth
+for which $2^b\mid q_1$.
+
+For the remaining dyadic layers we verify the hypotheses of the Fitting
+ideal theorem at two. Take $\Sigma$ to consist of the infinite and dyadic
+places of $E^+$, and $\Sigma'=\{\mathfrak q\}$ for an admissible
+smoothing prime. Its sign label is a unit and the depleted quadratic
+symbol vanishes at primes over $2$, so the sets are disjoint even
+at depth zero. Their union contains the infinite and ramified places
+(A1), and $\Sigma$ is nonempty (A3). All finite ramification is
+dyadic, so $\Sigma$ contains every ramified place above $2$ (A4)
+and there are no other finite ramified places to put in $\Sigma'$
+(A5). For (A2) choose the residue characteristic
+$r>[E^+:\mathbb Q]+1$ away from $2$. A nontrivial torsion unit
+congruent to $1$ above $\mathfrak q$ would give a primitive $r$th
+root locally, forcing absolute ramification index at least $r-1$.
+The extension of $E^+$ is unramified there, so this index is at
+most $[E^+:\mathbb Q]$. This argument allows every residue
+degree, with smoothing factor $1-N\mathfrak q\,[\mathfrak q]^{-1}$.
+At odd $\ell$ the same sign-label test gives
+$\mathfrak q\nmid\ell$ at every depth. These sets therefore satisfy
+conditions (A1)--(A5)
+of Theorem~\ref{thm:lit-dksw-fitting} with $p=2$. Since $\Sigma'$ contains
+no infinite place, its factor $2^t$ is $1$. The theorem identifies the
+zeroth Fitting
+ideal of the minus Ritter--Weiss module with the ideal generated by
+the smoothed element.
+
+Here the localized minus class group is a quotient of a submodule of
+this minus Ritter--Weiss module. To check the injection before forgetting the ray
+condition, we write the augmentation sequence for the permutation module
+$Y$ on the places of $H_b$ over $\Sigma$ as
+$0\to X_\Sigma\to Y\to\mathbb Z\to0$. On restriction to the group
+generated by conjugation, $Y$ is a sum of free and trivial
+permutation modules. The two-periodic resolution of the sign module
+gives vanishing of $\operatorname{Tor}_1$ for both summands. On
+$\operatorname{Tor}_2$, the augmentation is surjective, using a
+conjugation-fixed place over an infinite place. Hence
+$\operatorname{Tor}_1(X_\Sigma,\mathbb Z_-)=0$ over this group.
+Taking minus coinvariants preserves the required injection in the
+class sequence. After the flat base change to $\mathbb Z_2$ and
+forgetting the ray condition, the Stickelberger element annihilates
+the minus class group of $\mathcal O_{H_b}[1/2]$.
+
+\emph{Step 4: the Stickelberger element as a polynomial.}
+In both applications the Artin label of an unramified ideal away
+from $\ell$ is its norm modulo $\ell^b$ together with its split
+or inert sign. If $\theta(h)$ denotes the corresponding smoothed
+partial zeta value, the word on ideal classes is
+$\sum_h\theta(h)h^{-1}$. Precomposing a character with this action
+gives the dyadic inverse-label test. On the odd Pontryagin dual the
+involution in the Fitting theorem gives $\sum_h\theta(h)h$.
+Writing each label as $g^i$ or $cg^i$, its image in the minus ring
+has coefficient $\theta(g^i)-\theta(cg^i)$ at $g^i$, exactly the
+polynomial used above. Thus the class-group input follows from the
+cited theorems at every admissible prime, independently of a
+comparison of two integral presentations of a Ritter--Weiss module.
+
+\emph{Step 5: from weight one to weight $e+1$.}
+For clarity, let $\Delta_{\mathfrak q}(1-a,h)$ denote the special
+value with smoothing factor $1-(N\mathfrak q)^a[\mathfrak q]^{-1}$
+and strict ray-class test function $h$. If $u$ represents the
+cyclotomic norm modulo $\ell^b$, the two-weight congruence is
+\[
+ \Delta_{\mathfrak q}(-e,h)
+     \equiv\Delta_{\mathfrak q}(0,hu^e)\pmod{\ell^r},
+                    \qquad r\le b .
+\]
+Indeed, the two test functions $\ell^{-r}h$ at weight $e+1$ and
+$-\ell^{-r}hu^e$ at weight $1$ satisfy the integral moment condition
+of Deligne--Ribet \cite[Theorem~(0.4)]{DeligneRibet}, since
+$u(\mathfrak a)\equiv N\mathfrak a\bmod\ell^b$. This replacement
+works at two without applying an idempotent with denominator two.
+The value at $-e$ uses the parity-compatible character
+$\epsilon^{e+1}$, and is nonzero by the functional equation.
+
+We choose two primes $\mathfrak a_i$ of $E^+$ of distinct residue
+characteristics away from the absolute discriminant, and put
+\[
+ Y_e=\left|L_{E^+}(-e,\epsilon^{e+1})
+             \prod_{i=1}^2\bigl((N\mathfrak a_i)^{2(e+1)}-1\bigr)
+      \right|.
+\]
+This is a positive integer. Indeed, the special value is rational, and at
+each $\ell$ one may use Deligne--Ribet integrality with a prime
+$\mathfrak a_i\nmid\ell$. The smoothing factor of this prime,
+$1-\epsilon^{e+1}(\mathfrak a_i)(N\mathfrak a_i)^{e+1}$, divides the
+corresponding rational factor above. The Euler factors omitted at
+$\ell$ are $\ell$-adic units because $e>0$. The relative
+discriminant contributes no further factors on this tower.
+
+\emph{Step 6: the smoothing prime.}
+The smoothing prime for the class theorem may be required to have
+large residue characteristic. For the same $i$, take a prime of $E$
+over $\mathfrak a_i$, of norm $u$. Its relative residue degree is at
+most two. Thus $\mu=v_\ell(1-u^{e+1})$ is at most
+$v_\ell((N\mathfrak a_i)^{2(e+1)}-1)$. By Chebotarev's theorem there is a
+degree-one prime $\mathfrak q$ of $E^+$ splitting in $E$, of
+arbitrarily large residue characteristic, with
+$N\mathfrak q\equiv u\bmod\ell^{\mu+1}$; for this prescription we use
+the Frobenius of the
+prime of $E$ in $E(\mu_{\ell^{\mu+1}})/E$.
+The smoothing factor of $\mathfrak q$ at $-e$ has valuation exactly $\mu$. In the
+Stickelberger sum the inverse Artin symbol acts on the argument
+of the class character. Equivalently, the involuted element on the
+dual has direct Artin symbols, acting by pullback. Both evaluations
+therefore use the pullback eigencharacter $\psi_e^{-1}$,
+the weight on the right of the two-weight congruence. The evaluated
+sum at zero therefore has valuation at most $v_\ell(Y_e)$ as soon
+as $b>v_\ell(Y_e)$. For the dyadic annihilation assertion take also
+$b\ge\nu$ and apply the congruence at the coefficient precision.
+
+\emph{Step 7: from annihilation to length.}
+A cocycle in the kernel of restriction to the infinite cyclotomic
+kernel factors through an abelian cyclotomic group. Conjugation fixes
+its argument and negates its value, so this restriction kernel is
+killed by two. Thus $2Y_e$ annihilates the dyadic cocycles. To obtain
+a length bound, we take generators of the maximal pro-$2$ Galois group
+unramified outside $2$. Kummer theory and the $2$-unit sequence give
+a generating set of size
+\[
+ g_2=[E:\mathbb Q]/2+\#\{v\mid2\}
+          +\dim_{\mathbb F_2}\operatorname{Cl}(\mathcal O_E[1/2])[2].
+\]
+Evaluation at these generators injects the module into $g_2$ copies
+of $(O/2^\nu O)[2Y_e]$. Indeed, a cocycle and its cyclotomic action
+give a homomorphism to a finite semidirect $2$-group. This bounds the
+length by $g_2v_O(2Y_e)$. At odd primes the restriction kernel is
+zero. Any finite list of cocycles restricts at a common depth as
+above, where its span has length at most $v_O(Y_e)$. This bounds
+the length of the whole module.
+
+\emph{Step 8: the size of the integer.}
+The functional equation bounds the logarithm of the absolute value of
+each nonzero special value
+by $O(([E:\mathbb Q]+t'+\log|\operatorname{disc}E|+2)^3)$, using
+the factorials at $1+e$. For $\mathfrak a_1,\mathfrak a_2$ take
+primes above distinct rational primes of size
+$O(|\operatorname{disc}E|+2)$ larger than $|\operatorname{disc}E|$,
+using Bertrand's postulate twice. Only these two norms enter $Y_e$.
+The class number bound and the tower
+discriminant formula bound $g_2$, $\log h_E$ and
+$\log|\operatorname{disc}E|$ polynomially in $q_1(j)d$. Hence the integer
+$h_E\prod_{0<e<t'}(2Y_e)^{\max(1,g_2)}$ has the required
+logarithmic size, and works simultaneously at all coefficient depths.
+\end{proof}
+
+\subsection{A coefficient realizing the finite bound}
+
+Let $D$ be one of the data at a sufficiently large integer $x$
+selected in Section~\ref{sec:reduction}. The chain has $m$ edges
+and source rank $k_D$. At each marked place $\tau$ the weight
+$\kappa_\tau$ is either $b$ or $o=xb/x_1$. We abbreviate the two level
+primes to $p_0,p_1$ and put $M=p_0p_1$. We denote by $\pi\in\mathcal O_F$ the lower level
+element with $\pi\bar\pi=M$; its ideal $(\pi)$ is the half-level modulus. We write
+\[
+ D_\pi=\det(d[\pi]\mid\operatorname{Lie} A)=\prod_{\tau\in\Phi}\tau(\pi).
+\]
+In this notation the upper level is $\bar\pi$, the lower pullback is
+$[\pi]$, and the scaled axes in both kernels are $\tau(\pi)s_\tau$.
+We write $f=|\Phi|$, $a_D=xb$, $U_D=f a_D(\log b)^3$. For
+$\kappa_\tau\le l_\tau\le\kappa_\tau+x^{42}$ we form the coefficients
+\[
+ C_{\alpha,y}=c_j^{12}\,
+       \frac{\prod_\tau l_\tau!}{\prod_{\tau,i}\alpha_{\tau i}!}
+       \prod_{\tau}(\tau(\pi)s_\tau)^{l_\tau} K_\alpha(y),
+       \qquad \sum_{i=1}^{12}\alpha_{\tau i}=l_\tau .
+\]
+Here $K_\alpha(y)$ is the modular theta kernel on the indicator of
+the class $y$ for the half-level and the monomial of index $\alpha$,
+evaluated at the identity. Equivalently, the row functional on the
+ordinary Taylor series of the corresponding section is
+$\prod_\tau l_\tau!\,[Z^\alpha]$. Keeping the row factorial outside
+the coefficient lets the allocation among the twelve copies vary.
+
+The following proposition divides these coefficients by a suitable
+scalar and shows that, at every reading, at least one of the quotients
+is no smaller than a prescribed bound. The archimedean and finite
+tables of bounds together stay within the finite prime sum, up to an
+explicit error term.
+
+\begin{proposition}\label{prop:lower-coefficient}
+For each such marginal $l$ there exist a number field
+$K\subset\mathbb C$, a scalar $t\in K^\times$, and real tables
+$A_\sigma,h_w$ on the complex embeddings and finite places of $K$,
+such that $|\sigma(t)|\le e^{A_\sigma}$ and, for every finite set
+$T$ of rational primes,
+\begin{equation}\label{eq:lower-budget}
+ 2\langle A\rangle_\infty+2\sum_{p\in T}\langle h\rangle_p\log p
+ \le \sum_{\tau\in\Phi}s_{\rm fin}(\kappa_\tau,\tau)
+                  +\frac{2U_D}{mk_D\log b}.
+\end{equation}
+Moreover, for every modulus with ideal $(\pi)$ and every reading above $w\mid p$
+there are $y,\alpha$ with $|C_{\alpha,y}/t|_w\ge p^{-h_w}$.
+Here $s_{\rm fin}$ is the prime sum in Section~\ref{sec:reduction}.
+\end{proposition}
+
+\begin{proof}
+The proof is long and proceeds in six
+steps. We first identify the joint image of the row functionals on the
+indicator sections, which accounts for the denominator. We then state
+a bound for the least valuation in this image at each reading, together
+with a bound for the total error, and prove both by two local tests, a
+character test and a cross-term test of the Poincaré line, followed by
+a comparison prime by prime. Finally, we choose the scalar and the
+tables, and verify the budget inequality of the proposition.
+
+At a finite reading, let $\mathcal P_l$ be the joint image of the
+row functionals on the twelvefold power-one formal section module.
+In smooth parameters this module consists of the product of twelve
+local theta frames times the integral formal functions, truncated in
+the degrees under consideration. The joint image on the indicator
+sections is $D_\pi^{-12}\mathcal P_l$. We explain first the denominator
+and then the valuation of this module.
+
+\emph{Step 1: the image on the indicator sections.}
+We write $K=A[\pi]$, $Y=A[\bar\pi]$ and $w=[\pi]^* S_j$. We verify
+the normalization of the original indicators on one copy. On the
+generic fiber they sum to $w$: the residue indicators partition the
+integral box, whose Schrödinger operator fixes the vacuum. A period
+shift by $\pi\lambda$, $\lambda\in I$, preserves every residue
+class and has the prescribed signed multiplier. Thus their
+pullbacks are sections of $\mathscr L^M$. Each original indicator
+$I_t$ is an eigenvector for the deck action of $Y$. In detail, for
+$h\in Y$ we put $z=-\alpha^{-1}\pi h$ in the finite coordinates,
+and we let $S$ be the set of places of $(\pi)$ and $z_0$ the part of $z$
+away from $S\cup\bar S$. If $x_t$ is an integral lift of $t$, then the
+eigenvalue is
+\[
+ \chi(\bar\pi h)^{-1}\operatorname{semichar}(z_0)^{-1}
+ \psi_0\!\left(\tfrac12\bar z(2x_t+z)_S\right).
+\]
+Here $\chi$ is the lattice semicharacter and $\psi_0$ the finite
+additive character in the Schrödinger action. The first factor
+is the deck correction in $[\bar\pi]^*\mathscr L$ and the second
+is the action of the integral complementary shift on the vacuum.
+On $S$ the translation preserves $t$, and changing $x_t$ by
+$\pi u$ changes the argument by an integral element, since
+$\bar\pi h\in I$. The same identities, applied with a period in place
+of $h$, also give the asserted signed periodicity.
+
+Both deck actions extend over the good valuation ring. Indeed,
+$[a]^*\mathscr L\simeq\mathscr L^M$ for
+$a=\pi,\bar\pi$ by the signed multiplier identity. On a discrete
+valuation ring of definition, any divisor of the rigidified comparison
+is vertical, hence a multiple of the integral special fiber, and
+rigidification at zero makes that multiple zero. The two pullbacks
+carry their tautological kernel linearizations. Any other generic
+splitting for the prescribed signed deck action differs from this
+splitting by a character of the kernel. The Cartier dual of the kernel
+is finite over the discrete valuation ring, so the character extends
+uniquely once its field of definition has been adjoined. This also
+accounts for the multiplicative factors at $p\mid M$. The commutator
+equals the Weil pairing on the integral kernels, by schematic density
+of the generic fiber of their product.
+Finally, $w=[\pi]^*S_j$ is primitive whenever $S_j$ is primitive,
+since the special-fiber isogeny is faithfully flat.
+
+The perfect commutator pairing with $K$ translates the $Y$-weights
+transitively. The $K$-invariant section $w$ consequently has a
+nonzero projection on every weight. There are $M^g$ weights and
+$M^g$ original indicators, whose sum is $w$. Each weight therefore
+receives precisely its own projection of $w$, with coefficient one.
+
+At $p\nmid M$ the two halves of the level are étale and their order
+is a unit. In a primitive theta basis this character table and its
+inverse are integral: the deck translates permute the weight lines
+and the reduction of $w$ is nonzero. The indicators therefore span
+the section module of $\mathscr L^M$. By the argument below, this
+power separates the required jets. Pullback by
+$[\pi]$ is a formal automorphism. On the fixed marginal its action
+in Lie variables is the single unit $\prod_\tau\tau(\pi)^{l_\tau}$.
+
+At $p\mid M$ the CM algebra is completely split. The group schemes
+$A[\pi]$ and $A[\bar\pi]$ are in perfect commutator duality, and
+their finite étale and multiplicative factors exchange roles under
+this duality. The diagonalizable factors give an integral character
+grading on the space of sections. More explicitly, we write
+$Y=C\times B^D$, $K=C^D\times B$, with $C,B$ constant and
+$B^D$ the multiplicative $p$-part. The complementary constant
+translations transport one primitive basis vector to each weight of
+$C^D\times B^D$. In this basis $w=\sum_{d\in B} e_{0,d}$:
+the $K$-invariance of $w$ makes the coefficients equal, and its nonzero
+reduction makes their common value a unit. There is also a direct
+construction of this basis from $w$. In the coaction of $B^D$, we write
+$\operatorname{pr}_d$ for the coefficient of the basis character
+$d$ in the group algebra $R[B]$. These are integral projections.
+The $C^D$-invariance of $w$ places it in the zero $C^D$-weight.
+The constant translations by $B$ permute its $B^D$-components
+transitively and fix $w$. Since $w$ is primitive, each
+$\operatorname{pr}_d(w)$ generates its weight line. Translating
+these generators by $x\in C$ gives
+$e_{x,d}=T_x\operatorname{pr}_d(w)$. Their reductions therefore
+form a permutation basis. Over the fraction field the same
+projection is the character average of the signed translates, so
+the coordinates of the generic and reduced bases use the same
+labels even when $p\mid |B|$. For a character with restrictions
+$(\xi,d)$, generic-fiber orthogonality on $B^D$ gives exactly
+\[
+ I_{\xi,d}=|C|^{-1}\sum_{x\in C}\xi(x)^{-1}e_{x,d}.
+\]
+The denominator therefore has the valuation of the order of the
+constant $p$-part. If this part has order $p^h$, then precisely $h$
+of the tangent factors of $[\pi]$ have valuation one. Thus that
+denominator generates $D_\pi\mathcal O_{K,w}$ on one copy.
+
+All ranks of this constant part can occur, subject to the stage
+multiplicity. Indeed, let $r_j=[E_j:F]$. At a fixed reading the
+valuations of $\tau(\pi)$ on the $n$ bottom marks are zero or one.
+The independent sign changes in the normal closure of $F$ used in
+Lemma~\ref{lem:individual-height} interchange $\pi$ and $\bar\pi$ on
+any chosen subset of these rows. Composing the reading with these sign
+changes gives
+$h=r_j t$ at $\binom nt$ of the $2^n$ sign choices, $0\le t\le n$.
+The projection formula above therefore treats the intermediate ranks
+as well as the two extremes.
+
+Clearing the denominator and reducing
+gives the orbit sums of the remaining constant
+$p$-group $C_p$ of translations. Indeed, all $p$-power roots of
+unity reduce to one, and the prime-to-$p$ character table remains
+invertible. The orbit sums span the invariants of this permutation
+action. Over the geometric special fiber the line $\mathscr L^p$
+descends to an ample line $\mathscr N$ on $A/C_p$. Each point of
+$C_p$ has a unique theta-group lift of order dividing $p$, because
+the $p$th-power map on residue scalars is bijective. Their
+commutators have order dividing $p$, so the lifts commute. This
+splitting gives the descent, and on $\mathscr L^M$ the induced
+action agrees with the level action since $C_p$ has no nontrivial
+residue-scalar characters. Thus the orbit sums give the pullback
+of the full section space of $\mathscr N^{M/p}$.
+
+These sections give all the truncated jets required here. In fact,
+if $N$ is any ample line on an abelian variety and one needs degree
+at most $b_0$,
+we choose a section $s_0$ of $N^3$ nonzero at zero and sections $s_i$
+such that the $s_i/s_0$ are regular parameters. This is possible because
+$N^3$ is very ample. In $N^a$, $a\ge3b_0+2$, we use the products of
+$s_0^{b_0-|\nu|}\prod_i s_i^{\nu_i}$ with a section of
+$N^{a-3b_0}$ nonzero at zero. These products give all monomials of degree
+$\le b_0$ times a common unit. On the étale quotient the available
+exponent is at least $M/p$, which is larger than $3\sum_\tau l_\tau+2$
+by the choice of the level primes. The quotient map is étale at
+zero. Lifting the spanning matrix by Nakayama's lemma gives the integral
+image assertion.
+
+In passing to the power-one Hermitian frame here,
+the split ordinary frame is an integral unit in smooth coordinates.
+We use the norm similitude constructed above, now choosing the half
+containing all marked primes at this completely split level prime.
+We write $N=a\bar a$ and let $L$ be the linear part of $[a]$ on the
+smooth formal parameters. This linear part is invertible over $R$,
+and $p\mid N$.
+In homogeneous degree $j>0$ the equation
+$U([a]X)=Q(X)U(X)^N$ for the normalized frame has coefficient
+operator $H\mapsto H(LX)-NH(X)$. Modulo the maximal ideal this operator
+is the invertible substitution by $L$. Induction on $j$ gives an
+integral unit in every degree. External products and the
+same row functionals on both sides give the exponent twelve.
+
+\emph{Step 2: the valuation bound.}
+For the valuation bound, we fix a reading $w$ and write $S_w(\kappa)$
+for the local sum over exits from the CM type. For an unramified
+Frobenius power $p^r$ an exit from $i$ to the conjugate of $i'$
+contributes $(\kappa_i/p^r-\kappa_{i'})_+$. At a ramified prime
+we average this expression on the Frobenius coset of inertia.
+Put $H=x^{42}$ and $o=a_D/x_1$. We use the source rank $k_D$ as the cutoff. The formal group
+calculation gives
+\begin{align}
+ \min v_w(\mathcal P_l)&\le S_w(\kappa)+E_p,
+ \label{eq:min-formal}\\
+ \sum_p E_p\log p
+ &\ll_P f(b/k_D)\log(2b)+f k_D(H+o)\log(2b).
+ \label{eq:lower-error}
+\end{align}
+Here the minimum means the least valuation of a coordinate in the joint
+image. The errors are nonnegative, independent of $w$, and supported at
+$p\le2b$ and at the fixed primes dividing $q_0d$.
+
+\emph{Step 3: the character test.}
+We recall how the local estimates in \eqref{eq:min-formal} are
+obtained. If the local CM algebra has ramification index $e$ and
+$d_s$ marks over the residue embedding $s$, we put
+$\rho_s=\sum_{r\ge1}(d_{s+r}/e)p^{-r}$.
+Let $\varpi_L$ be a uniformizer of the local CM field and $R$ a
+coefficient valuation ring. The generic $\varpi_L$-torsion is a
+one-dimensional vector space over its residue field, since the
+Tate lattice is free of rank one over the local CM ring.
+The character summands of its augmentation algebra are therefore
+invertible over $R$. Raynaud's description of the finite flat
+group gives equations $X_s^p=\delta_s X_{s+1}$
+\cite[Theorem~1.4.1 and Corollary~1.5.1]{Raynaud}. In particular,
+the cotangent row modulo $\varpi_L$ is cyclic with relation
+$\delta_{s-1}dX_s=0$. Nakayama's lemma then gives a cyclic cotangent row
+over $R[\varpi_L]$. Its generic eigenvalues and its $R$-rank identify it with
+$R[T]/\prod_{\tau\ {\rm in}\ s}(T-\tau(\varpi_L))$. Setting $T=0$
+gives $v_p(\delta_{s-1})=d_s/e$. On the dual of this cyclic module,
+evaluation at $T=\tau(\varpi_L)$ is a primitive tangent eigenvector.
+
+Lemma~\ref{lem:ramified-cm-character} computes the differential
+on the primitive integral axes, including partially occupied rows at
+ramified primes. On each occupied local factor we choose one generator
+of the dual Tate lattice. The product of the resulting characters
+has differential of valuation $1/(p-1)-\rho_s$ on each axis in row $s$.
+
+In Lie coordinates a multiplicative character is an exponential of
+its differential. Five copies suffice
+to remove the theta frame for this test. We choose $a_1,\ldots,a_4\in
+\mathbb Z_p$ with $\sum a_i^2=-1$, which is possible by four squares
+modulo $p^m$ and compactness. We normalize the frame $U$ to be one at
+zero. In smooth
+coordinates $X$, the cubical quotient $U(nz)/U(z)^{n^2}$ is an
+integral unit for integral $n$. In each finite degree its coefficient
+depends continuously on $n\in\mathbb Z_p$: in Lie coordinates this
+follows from the polynomials $n^j$ and $\binom{-n^2}{j}$, and
+substitution of the fixed inverse coordinate change is finite in each
+degree. It follows that $A=\prod_{r=1}^5 U(a_rz)$, with $a_5=1$, is
+an integral smooth unit, since $\sum_r a_r^2=0$. We multiply the
+product of the five separate frames by the integral smooth function
+$(\chi/A)(X(z_5))$. On $z_r=a_r z$ its value is exactly $\chi$.
+The character test thus
+has marginal valuation at most $\sum_i(1/(p-1)-\rho_i)l_i$.
+
+At every unramified local CM factor there is also a direct
+finite-level calculation of this differential. Let $q=p^h$ be its
+residue cardinality and write $s\in\mathbb Z/h\mathbb Z$ for a residue
+embedding in Frobenius order. Here $d_s\in\{0,1\}$.
+We choose a nonzero geometric point $P_1$ of the $p$-kernel and write
+$P_u=[u]P_1$ for its $\mathbb F_q$-labelling. Over a splitting valuation
+ring the Raynaud monomial basis is $\prod_s X_s^{n_s}$,
+$0\le n_s<p$. Its positive-degree monomials run through the
+$q-1$ characters of $\mathbb F_q^\times$, each once
+\cite[Proposition~1.2.2, Theorem~1.4.1 and Corollary~1.5.1]{Raynaud}.
+Writing $t_s=X_s(P_1)$, we have $X_s(P_u)=t_s[u]^{p^s}$ for $u\ne0$,
+where $[u]$ is the Teichm\"uller lift. The $t_s$ are all nonzero by the
+cyclic kernel equations. Those equations give
+$p v_p(t_s)-v_p(t_{s+1})=d_{s+1}$, hence $v_p(t_s)=\rho_s$.
+
+A generator of the dual Tate lattice restricts to a nontrivial
+character of this kernel. Its value at $P_u$ is
+$\zeta_p^{\operatorname{Tr}(cu)}$ for some $c\in\mathbb F_q^\times$,
+with trace to $\mathbb F_p$. If $y_s$ is the coefficient of $X_s$ in
+$\chi-1$ on the kernel, multiplicative character orthogonality gives
+\[
+ y_st_s=\frac1{q-1}\sum_{u\in\mathbb F_q^\times}
+      [u]^{-p^s}\bigl(\zeta_p^{\operatorname{Tr}(cu)}-1\bigr).
+\]
+We divide by $\zeta_p-1$ and reduce in the residue field. Expanding
+$\operatorname{Tr}(cu)=\sum_{j=0}^{h-1} c^{p^j}u^{p^j}$ and using
+orthogonality once more gives $c^{p^s}\ne0$. Consequently
+$v_p(y_s)=1/(p-1)-\rho_s$.
+
+On the kernel the differential of the
+character is $\sum_s y_s\,dX_s$, since all the other positive-degree
+monomials lie in the square of the augmentation ideal. The conormal
+module of the $p$-kernel is $\omega/p\omega$. On an occupied row,
+$dX_s$ generates that summand and pairs to a unit with the primitive
+marked tangent. The computed valuation is strictly less than one,
+even for $p=2$, because $d_s=1$ recurs in the periodic sum for $\rho_s$.
+It is therefore the valuation of the differential itself. One
+primitive character works at every occupied row of the factor.
+
+The finite calculation also applies to some wildly ramified factors.
+Let $L$ be the local CM field and $L_0$ its maximal unramified
+subfield. Suppose that over each residue embedding all the embeddings
+of $L$ are marked, or all are unmarked. Let $G$ be the given local
+$p$-divisible group over $R=\mathcal O_{\mathbb C_p}$. In the
+integral classification of Scholze and Weinstein, $G$ corresponds
+to its Tate lattice $T$ and its marked subspace of
+$T\otimes\mathbb C_p(-1)$ \cite[Theorem~5.2.1]{ScholzeWeinstein}.
+The hypothesis says that this subspace is induced from the selected
+embeddings of $L_0$. We apply the classification over $R$ to the pair
+with lattice $\mathcal O_{L_0}$ and these marked lines, and call the
+result $G_0$. Tensoring $G_0$ with the $\mathcal O_{L_0}$-lattice $T$
+gives the pair of $G$: after choosing a basis of $T$ over
+$\mathcal O_{L_0}$, tensoring is a finite product, with the action on
+its factors given by matrices. Full faithfulness therefore identifies
+$G$ with this tensor as an integral $\mathcal O_L$-group.
+
+Put $J^*=\operatorname{Hom}_{\mathcal O_{L_0}}(T,\mathcal O_{L_0})$.
+This is an invertible fractional $\mathcal O_L$-ideal by trace
+duality. The module of characters and the cotangent module of $G$
+are the corresponding modules of $G_0$ tensored with $J^*$, and
+differentiation commutes with this identification on products.
+A local generator of $J^*$ gives a basis on each marked quotient
+at $\tau:L\hookrightarrow\mathbb C_p$. Thus a primitive character
+of $G_0$ gives a primitive character of $G$ with the same
+differential valuation on a primitive tangent at $\tau|_{L_0}$
+and at $\tau$. The fraction of marked lifts at each residue
+embedding is unchanged, so both valuations are $1/(p-1)-\rho_s$.
+There is no bound on the ramification index of $L/L_0$ in this
+argument. Lemma~\ref{lem:ramified-cm-character} computes
+the differential also when a residue row is only partially marked.
+
+The same argument also covers a partially marked ramified row
+when the type on $L$ consists of all lifts of a single embedding
+$\sigma$ of a subfield $K\subseteq L$. We use the Lubin--Tate group
+of $K$ for $\sigma$. Its Tate lattice is free of rank one over
+$\mathcal O_K$, and its Lie algebra has just that embedding, so
+its Serre tensor has the integral classification pair of the given
+group. For a generator of the dual Tate module, the character of
+the Lubin--Tate group on a primitive tangent has logarithmic
+differential of valuation
+\[
+       \frac1{p-1}-\frac1{e_K(p^{f_K}-1)}
+\]
+by \cite[Appendix, Theorem~(a),(c)]{SchneiderTeitelbaum}.
+Here $e_K$ and $f_K$ are the absolute ramification index and
+residue degree. The relative dual generator used above takes a
+primitive vector on each lifted axis to a primitive vector for
+$\sigma$. Indeed, in a relative uniformizer power basis the
+primitive eigenvector is the monic quotient of the defining
+polynomial by its marked linear factor. Its leading coefficient
+is one. Multiplying the dual generator by a unit changes this
+value by the marked embedding of that unit. At a marked embedding
+the fraction of lifts still marked after $r$ Frobenius steps is
+$1/e_K$ for $f_K\mid r$ and zero otherwise. Summing with weights
+$p^{-r}$ gives exactly $\rho_s=1/(e_K(p^{f_K}-1))$.
+
+In particular, when $p$ splits completely in $F$ and is prime to
+$q_1dM$, every occupied local factor of $E$ is wholly marked.
+Then $\rho_s=1/(p-1)$ and the differential is a unit on every
+marked axis. More generally, at an unramified reading we write $u_i$
+for its differential on the $i$th primitive vector, taking the product
+of the characters over the local factors. On the five-copy diagonal the
+coefficient is $\prod_i u_i^{l_i}/\prod_i l_i!$. The diagonal
+substitution is an integral sum on the same marginal. Restoring the
+factorials gives a coordinate of valuation at most
+$\sum_i l_i(1/(p-1)-\rho_i)$, including when $p\le\max_i l_i$.
+
+\emph{Step 4: the cross-term test.}
+At an odd prime unramified in $E$ the cross term of the Poincaré
+line gives a second test. We describe the unit coefficient on
+which this test depends. We write $F_0$ for the normalized Hermitian
+frame, put $P_0(x,y)=F_0(x+y)/(F_0(x)F_0(y))$ in Lie
+coordinates, and, for a mark $j$, put
+\[
+ h_j(x)=\partial_j\log F_0(x)-\partial_j\log F_0(0),\qquad
+ B_j(x)=p h_j(x)-h_j([p]x).
+\]
+The two-variable cubical comparison
+$P_0([p]x,y)/P_0(x,y)^p$ is an integral unit in smooth parameters.
+Its logarithmic derivative in $y$ proves that $B_j$ is integral.
+The corresponding Rosati comparison shows that on the formal
+$p$-kernel modulo $p$ it transforms by the character $\bar j$.
+
+Let $g$ be arithmetic Frobenius on embeddings and let $a(i)$ be
+the distance from a mark $i$ to the next mark in its orbit. The
+Raynaud equations, with the unmarked variables eliminated, give
+the kernel algebra on an orbit containing marks, modulo $p$, as
+\[
+ (O/pO)[X_i:i\text{ marked}]/(X_i^{p^{a(i)}}:i\text{ marked}).
+\]
+In the monomial basis every nontrivial fundamental character
+occurs once. Indeed, the $a(i)$ base-$p$ digits at $i$ occupy
+successive disjoint intervals in the cyclic residue word. For
+$\bar j=g^d i$, with $i$ the immediately preceding mark, the
+monomial is $X_i^{p^d}$. Its coefficient in $B_j$ is a unit.
+To identify this coefficient on the given frame, we compare the two
+biextension maps from the $p$th power of the Poincaré line at
+$(x,y)$ to its fibers at $([p]x,y)$ and $(x,[p]y)$. On the two
+$p$-kernels both target fibers are rigidified. The quotient of the
+two maps is the Weil pairing, up to inversion. In our frame their
+factors are $P_0([p]x,y)/P_0(x,y)^p$ and
+$P_0(x,[p]y)/P_0(x,y)^p$. The logarithmic derivative in the second
+variable at zero is $-B_j(x)$ for the first and zero for the
+second. These equalities can be read in smooth parameters on the
+integral comparison units and reduced to the special fiber.
+
+In fact, this differentiation works over $O/pO$, even when the
+coefficient ring $O$ is ramified. There $d[p]=0$, so the primitive
+$D_j$ is tangent to the $p$-kernel. The principal polarization
+carries it to a tangent of the Cartier dual kernel whose reduction
+is nonzero, even after multiplication by $M$ prime to $p$. For a
+finite flat
+kernel with coordinate algebra $H$, the universal character is
+$\sum_b b\otimes b^*$ for any basis and its dual. Differentiating
+it at the dual identity in a nonzero tangent gives a nonzero
+element on the residue fiber. The CM idempotents select the conjugate
+local factor, and Rosati equivariance puts the function in its
+$\bar j$-character over $O/pO$. Its fundamental character line is
+free on the indicated monomial: the nonunit Raynaud constants for an
+unramified CM factor have valuation one, so they vanish already
+modulo $p$. The kernel of an orbit containing a mark is connected by
+the displayed equations. We obtain $B_j=uX_i^{p^d}$ on that formal
+kernel over $O/pO$, with $u$ a unit since the residue coefficient is
+nonzero. If the conjugate factor is étale, its formal kernel is the
+identity and the restriction is zero.
+
+We choose $t_i$ with $v_p(t_i)=\rho_i$ and $t_*$ with
+$v_p(t_*)=1/(p-1)$, and write $K(X,Y)=P_0(tX,tY)$ and
+$\lambda_0=t_*/p$. After the change from smooth to Lie parameters,
+successive Frobenius powers in the scaled exponential give
+\[
+ \lambda_0^{-1}\partial_{Y_j}\log K(X,0)
+   \equiv\sum_{i,r:\,g^ri=\bar j}u_{irj} X_i^{p^r}
+                 \pmod{\mathfrak m},\qquad u_{irj}\in O^\times.
+\]
+Here $O$ denotes a valuation ring large enough for this computation
+and $\mathfrak m$ its maximal ideal. For the preceding mark,
+$p^d\rho_i+\rho_j=1/(p-1)$. Indeed the inverse of the reduced logarithm in
+Lemma~\ref{lem:unramified-cyclic-log} expresses each scaled smooth
+parameter as a sum of Frobenius powers along its predecessors,
+with unit coefficients. For a fixed source the exponents in one
+orbit traversal are distinct and increase at each return.
+To check integrality, we multiply $B_j$ by $t_j/t_*$, which has
+valuation $-G_j$. In smooth coordinates its errors belong to the ideal
+generated by $p$ and the pure powers $X_i^{p^{a(i)}}$. After
+substitution of the scaled exponential their valuations are at
+least $1-G_j$ and $1+\rho_{g^{a(i)}i}-G_j$, respectively. Both
+are positive at odd $p$. In Lie degree $h\ge2$ the passage from
+$B_j$ to $h_j$ divides by $p(1-p^{h-1})$. The linear Hessian is
+integral: for a CM integer $a$ the mixed derivative of the rigidified
+Rosati comparison is $(i(a)-\bar j(a))H_{ij}$, and the two distinct
+residue embeddings can be separated by such an $a$. Its contribution
+after scaling has positive valuation. Thus
+$W_j(Z)=(p t_j/t_*)h_j(tZ)$ is integral. The frame identity gives,
+at arbitrary $Y$,
+\[
+ \lambda_0^{-1}\partial_{Y_j}\log K(X,Y)
+       =W_j(X+Y)-W_j(Y).
+\]
+The reduced $W_j$ is a sum of Frobenius powers, so this expression
+has the displayed reduction in $X$ for every $Y$.
+
+This reduction also applies in the integral frame chosen for the
+global model. Write $x$ for smooth parameters and $x(tZ)$ for their
+integral series on the scaled disk. If the local frame is multiplied
+by $v(x)\in O[[x]]^\times$, we put $b_j=v^{-1}D_jv$.
+The primitive invariant vector $D_j$ differentiates the smooth
+completed local ring into itself, so $b_j\in O[[x]]$. The change in
+$W_j$ is exactly
+\[
+   \lambda_0^{-1}t_j\bigl(b_j(x(tZ))-b_j(0)\bigr).
+\]
+The prefactor has valuation $1-1/(p-1)+\rho_j>0$ at odd $p$.
+Thus every coefficient of this change vanishes in the residue field.
+In particular, when $g i=\bar j$, the first nonzero homogeneous
+term there is a unit times $Z_i^p$ in the full set of Lie variables.
+Only $r=1$ can contribute in degree $p$, and $g^{-1}\bar j=i$ is
+unique. This gives the first-exit coefficient on the original axes
+before any coordinates are set to zero.
+
+For each selected target $j$ we take its shortest exit from the
+chosen starts, of length $r$ and source $i$. We set $X_k=0$ off those
+starts. This substitution commutes with the derivatives in $Y$ and preserves
+the coefficient at the source degree $U$ below, supported on those starts.
+For the small-prime allocation the starts are the heavy marks
+which begin near pairs. If $(i,r)$ is the selected pair ending at
+$j=cg^ri$, then $2r<\ell_0$ and $i,j$ are heavy. A surviving
+monomial $X_{i'}^{p^a}$ of degree at most $p^r$ has $0<a\le r$
+and $g^ai'=\bar j$. Thus $(i',a)$ is itself a near pair ending at
+$j$. The signed-power sparseness condition forces two near pairs
+with the same end to have the same source and exponent. This proves
+uniqueness in the restricted series. We give the pair
+multiplicity $n_j$ and set $U_i=\sum_{j\text{ from }i}p^r n_j$,
+$V_j=n_j$. Successive differentiations of $K$ in the target
+variables and division by $\lambda_0^{\sum_j n_j}$ reduce to the
+product of the displayed residue polynomials to powers $n_j$.
+Indeed, differentiation of an integral factor from an earlier
+step carries the extra factor $\lambda_0^{-1}\in\mathfrak m$.
+On setting $Y=0$ the undifferentiated $K$ is one. The product of
+the unique least-degree terms has coefficient a unit at $X^U$,
+even when $p\mid n_j$. Removing the scales and dividing by
+$\prod_j n_j!$ therefore gives
+\[
+ v_p([x^U y^V]P_0)=
+   \bigl(1/(p-1)-1\bigr)\sum_j n_j-\sum_j v_p(n_j!)
+                     -\sum_i\rho_i(U_i+V_i).
+\]
+
+For the mixed test at odd $p$ only three of the five copies
+need vary. We choose $a,b\in\mathbb Z_p$ with $a^2+b^2=-1$.
+The squares in $\mathbb F_p$ and their translates by $u\mapsto-1-u$
+each have $(p+1)/2$ elements, so they meet. At least one
+coordinate of the resulting solution is nonzero, and Hensel's lemma
+lifts it. We evaluate the five normalized frames at
+\[
+  z_1=ax-by,\quad z_2=bx+ay,\quad z_3=x+y,\quad z_4=z_5=0 .
+\]
+For integers $c,e$ the rigidified cube compares $F_0(cx+ey)$ with
+$F_0(x)^{c^2}F_0(y)^{e^2}P_0(x,y)^{ce}$ by a unit in smooth
+parameters. The comparison extends to $c,e\in\mathbb Z_p$ by
+coefficientwise continuity in every finite degree, as in the
+character test. In the five-frame product the two pure exponents
+are zero and the cross exponent is one. Its quotient by $P_0(x,y)$
+is therefore a smooth unit. The first two evaluations have
+determinant $-1$, so their inverse recovers $x,y$ by integral
+formal group operations. We pull back the reciprocal of that unit
+through this inverse in the first two copies. The corrected element
+of the five-copy formal section module restricts exactly to $P_0$.
+Another five copies give the character test for the unused
+marginal. Combining their row factorials introduces precisely
+the binomial factors for merging the degrees.
+
+\emph{Step 5: comparison with the local sum.}
+It remains to combine the two tests at each prime and to compare the
+resulting valuation with the local sum over exits. We treat in turn the
+large primes, the primes of intermediate size, the small primes, and the
+fixed primes, and then sum the errors.
+
+We write $\mathcal B=\{i:\kappa_i=b\}$, $\theta=1/(p-1)$ and
+$\gamma_i=\theta-\rho_i$. The fixed set consists of the rational prime divisors of
+$q_0d$. It contains $2$, the primes ramified in $k$ and all prime
+divisors of $q_1d$, since $q_1/q_0$ has only the prime factors
+$2,3$, already dividing $q_0$. The stage $F(\zeta_{q_1})$ is
+unramified outside this set. Handle its primes by the fixed-prime
+character estimate below. The level primes $p\mid M$ split
+completely in the stage and satisfy $p\ge b^{10}>2b$. At either
+one, the indicator calculation above identifies the image after
+multiplication by $D_\pi^{12}$ with the integral formal image.
+The split Lie lines give an integral tangent basis there, so the
+smooth monomial used below has unit coefficient and all the row
+factorials are units. This gives zero additional loss at the level.
+The other primes are odd, unramified and prime to $M$. They fall
+into the three ranges $p>2b$, $k_D<p\le2b$ and $p\le k_D$.
+
+At an odd unramified $p\nmid M$,
+$\gamma_i$ is the sum of $p^{-r}$ over exits from $i$. To construct
+the monomial in the chosen smooth coordinates $X$, let
+$J_{ij}=\partial_j X_i(0)$ in the primitive marked directions.
+At an unramified prime the integral CM idempotents split the Lie
+lattice into its marked lines. Their primitive generators form a
+basis, so $J$ is invertible over the valuation ring. For any
+residual multi-index $\beta$ use the integral polynomial
+\[
+       g_\beta(T)=\prod_i\left(\sum_j(J^{-1})_{ij}T_j\right)^{\beta_i}
+\]
+on the first copy of the chart. Since $J^{-1}X(z)=z+O(z^2)$,
+the homogeneous part of degree $|\beta|$ of $g_\beta(X(z))$ is
+exactly $z^\beta$, and all lower parts vanish. After restricting
+the five copies of the frame $U$ to the diagonal the coefficient
+is $U(0)^5$, a unit.
+This works in the original marked variables at each reading. In
+particular, for $p>2b$ all the $l_i!$ are units and it gives the
+normalized marginal bound with zero loss.
+
+Suppose next that $k_D<p\le2b$. The type is induced and the indices in
+$\mathcal B$ lie above one embedding of the primitive CM field.
+Thus either all have an exit at the first step or none does.
+In the latter case $\gamma_i\le 1/(p(p-1))$ on $\mathcal B$.
+The character then costs at most
+$f(b+H)/(p(p-1))+f(o+H)/(p-1)$.
+
+In the first case, let $\sigma i=cgi$ be the target of the exit
+from $i$, with $c$ denoting complex conjugation. We put
+\[
+ N=\lceil6b/k_D\rceil,\qquad d_i=(l_i-N)_+,\qquad
+ I_i=\lfloor d_i/p\rfloor,\qquad n_i=\min(I_i,l_{\sigma i}).
+\]
+We allocate $pn_i$ at each source $i\in\mathcal B$ and $n_i$ at its
+target. The targets are distinct. An incoming degree is at most
+both $l_{\sigma i}$ and $2b/p<N$. A positive outgoing degree
+leaves degree at least $N$ for the incoming term. Hence the allocation
+fits even when $\sigma i=i$. Each exit has length one and is the
+shortest to its target. For a given target the inverse Frobenius
+of its conjugate is the unique possible source of degree $p$.
+Degree one cannot occur, since the conjugate of a mark is
+unmarked; every later exit has degree at least $p^2$. Thus the
+first-exit derivative has the required unique least unit monomial
+even before restricting the variables to the heavy starts.
+Since $p\rho_i+\rho_{\sigma i}=\theta$,
+the coefficient formula above gives ordinary valuation
+$-\sum_i(n_i+v_p(n_i!))$ on the coupled rows. A smooth monomial
+handles the residual degree with ordinary valuation at most zero.
+Multiplying the coefficients on disjoint copies and then restoring
+the row factorials costs at most $\sum_i v_p(l_i!)-\sum_{i\in\mathcal B} n_i$.
+
+To compare this with $S_w(\kappa)$, we set
+$P_i=\prod_{a=1}^{N}(d_i+a)$. For $i\in\mathcal B$, Legendre's
+formula gives
+\[
+ v_p(l_i!)\le I_i+v_p(I_i!)+v_p(P_i)\le I_i+2v_p(P_i).
+\]
+Indeed, $I_i\le N$ and $N!\mid P_i$. Since $H\le N$, we have
+$d_i\le b$ and
+$I_i-n_i\le(b/p-\kappa_{\sigma i})_+$, the summand for this exit.
+The light factorials cost at most $f(o+H)/(p-1)$. For the fixed
+profile $l$ the integers $P_i$ are independent of the prime and
+the reading, so $\sum_p v_p(P_i)\log p=\log P_i\le N\log(2b)$.
+
+Now suppose $3\le p\le k_D$ is unramified and prime to $M$. Let
+$\ell_0=q_1/(3q_0 2^j)$ as in Lemma~\ref{lem:admissible-choice}.
+We take every exit $i\to i'$ of length $r$ between two indices in
+$\mathcal B$ with $2r<\ell_0$. These edges form a matching.
+At each fixed length $r$ the map $i\mapsto cg^ri$ is injective.
+Two edges from one source would give two distinct signed powers
+of $p$ relative to its label. Two edges to the same target give
+such powers relative to the more distant source. Two consecutive
+edges give exponents $r,r+r'<\ell_0$. Traversing a loop twice
+gives the same obstruction with a repeated label. Each case
+contradicts sparseness, and each selected edge is the shortest
+to its target from the selected sources.
+
+On such an edge $i\to i'$ we take $n=\lfloor l_i/p^r\rfloor$, using degrees
+$U_i=p^rn$ and $V_{i'}=n$. These fit since $n\le(b+H)/3\le b$.
+We take the character in the residual degree $d=l-U-V$. With
+$J=\sum_{i'} V_{i'}$, the coefficient formula and its row
+factorials give
+\[
+ \min v_w(\mathcal P_l)\le
+       \sum_i\gamma_i l_i-J+\sum_i v_p\binom{l_i}{d_i}.
+\]
+Indeed, the character contributes $\sum_i\gamma_i d_i-\sum_i v_p(d_i!)$
+in ordinary valuation. After multiplication by $\prod_i l_i!$,
+the target factorials $V_{i'}!$ cancel, and the source factorials
+satisfy $v_p(U_i!)\le\theta U_i$. At a source $d_i<p^r$, so the
+binomial has no base-$p$ carry. At a target it costs at most
+$1+\log_p(2b)$, and elsewhere it is one.
+
+To bound the excess, subtract $S_w(\kappa)$ from
+$\sum_i\gamma_i\kappa_i$. This gives the sum of
+$\min(\kappa_i/p^r,\kappa_{i'})$ over exits. On a matched edge this
+is less than $n+1$. The tails with $2r\ge\ell_0$ between heavy
+indices cost at most $2b/(k_Dp)$ per source, since
+$2^{\lceil\ell_0/2\rceil-1}\ge k_D$ for large $x$.
+Exits from a light source cost at most $o/(p-1)$ per source.
+Exits from a heavy source to light targets cost at most
+$\sum_{r\ge1}\min(b/p^r,o)\le o(2+\log_p(b/o))$ per source.
+Increasing $\kappa$ to $l$ in the character bound costs at most
+$fH/(p-1)$.
+
+At $p\mid q_0d$ we write $\epsilon_r(w)$ for the fraction of the
+$r$th Frobenius coset at the given reading which exits the
+distinguished bottom mark. All heavy marks restrict to this mark.
+Lemma~\ref{lem:ramified-cm-character} and restriction of the induced
+type give $\gamma_i=\sum_{r\geq1}\epsilon_r(w)p^{-r}$ on these
+marks, with $0\leq\gamma_i\leq1/(p-1)$ on every other mark.
+For $p\mid q_0$ each place of $k$ above $p$ splits in $F$.
+The heavy bottom embedding and its conjugate therefore induce
+distinct primes of $F$. A lift in the local Frobenius coset
+preserves the prime, so an exiting heavy mark has a light target.
+The arithmetic partner-weight test gives the same result:
+the proposed heavy coordinate $-p^r$ times the source coordinate
+is a nonunit modulo $p$, whereas every mark has a unit coordinate.
+For $p=d$ the cyclotomic modulus is prime to $p$, the heavy
+coordinates have the same unit class modulo $q_0$, and
+$d^r\not\equiv-1\bmod q_0$. Thus the partner weight in every
+heavy summand is $o$. The light summands vanish. Terms with
+$p^r>a_D$ also vanish since $a_D\geq b$ and $o\geq1$. Consequently
+\[
+ S_w(\kappa)=|\mathcal B|\sum_{r\geq1}
+                    \epsilon_r(w)(b/p^r-o)_+ .
+\]
+The character coefficient, after multiplication by the row
+factorials, has valuation $\sum_i\gamma_i l_i$. Subtract the last
+display and use $0\leq l_i-\kappa_i\leq H$. On each heavy row the
+remaining sum at weight $b$ is at most
+$\sum_{r\geq1}\min(b/p^r,o)$, which is bounded by
+$o(\log_p(b/o)+2)$ by splitting at $\lfloor\log_p(b/o)\rfloor$.
+This gives, at this reading,
+\[
+ \sum_i\gamma_i l_i-S_w(\kappa)
+ \ \leq\ \frac{f(H+o)}{p-1}
+              +f o\bigl(\log_p(2b)+2\bigr).
+\]
+The estimate includes dyadic and partially marked ramified rows.
+
+Finally,
+$\sum_{p\le y}\log p/(p-1)\ll\log(2y)$ and
+$\sum_{p>y}\log p/(p(p-1))\ll\log(2y)/y$. The interval products
+and the long exits thus cost $O(f(b/k_D)\log(2b))$. The light
+weights, the width $H$ and the carries at $p\le k_D$ contribute
+$O_P(fk_D(H+o)\log(2b))$. This proves \eqref{eq:lower-error}.
+
+\emph{Step 6: the scalar, the tables and the budget.}
+We choose
+\[
+ T_l=\prod_{E_p>0}p^{\lceil E_p\rceil},\qquad
+ t=T_lD_\pi^{-12},\qquad h_w=S_w(\kappa).
+\]
+The price of rounding is $O_P(b)$, once per rational prime. By the
+size bounds of Section~\ref{sec:reduction}, the right side of
+\eqref{eq:lower-error} and the rounding cost are $o(fmb/k_D)$.
+In fact, $\log b=x^{o(1)}$, $m\asymp\sqrt x$, $k_D=O(x^5)$,
+$f\gg_P x^{11}$ and $o/b=x/x_1$. This error is at most
+$U_D/(mk_D\log b)$ for all large $x$. The image assertion now gives
+a coefficient with $v_w(C_{\alpha,y}/t)\le h_w$: integral linear
+combinations cannot lower the least valuation of the original
+coordinates. The finite coefficient field can be enlarged to contain
+the finite jets and all Galois data in these exit counts.
+
+Every conjugate of $t$ has log absolute value
+$A_\sigma=\log T_l-6f\log M$. To compute the mean of $h_w$, we first
+fix $p^r$ and the prime $v$ of $k$ below a reading on the
+distinguished row. In the decomposition orbit over $v$, inertia
+has orbits of size $e_v$, cyclically permuted by Frobenius in a cycle
+of length $f_v$. The fraction of the $r$th Frobenius coset carrying a
+chosen embedding of $k$ back to itself is therefore
+\[
+ b_v(r)={\bf1}_{f_v\mid r}/e_v .
+\]
+On a different destination embedding the two signs occur equally
+often over the conjugate readings. Conjugating by the sign change
+at the destination fixes the source and interchanges those two
+possibilities, by Lemma~\ref{lem:individual-height}. This pairing
+preserves the cyclotomic action since the cyclotomic Galois group
+is abelian. On a return the difference between the proportions of
+the two signs is $\eta(v)^{r/f_v}$ if $F/k$ is unramified at $v$.
+At the ramified prime $(\delta)$ inertia interchanges the two
+roots, so the difference is zero. Thus the mean exit
+fraction conditional on $v$ is
+\[
+ \tfrac12\bigl(1-b_v(r)\Re(\eta(v)^{r/f_v})\bigr),
+\]
+with the subtracted term interpreted as zero unless $f_v\mid r$.
+
+Only large source weights contribute to the clipped difference.
+Away from $q_1d$, a return to the large set requires the partner
+label to be $-p^r$ times the source label and the real row to
+return. At $p\mid q_1$ the extension $F/k$ is split over every
+$v\mid p$, so an element of the local Frobenius coset fixing the
+bottom embedding also fixes its chosen CM sign. An exit cannot end
+on that same real row. At $p=d$ a return to the large set would force
+$d^r\equiv-1\bmod q_0$. Thus at the fixed
+primes the clipped difference is independent of the destination.
+Multiplication by the corresponding clipped difference and
+summation with local degrees give
+\[
+ 2\sum_p\langle h\rangle_p\log p
+      =\sum_\tau s_{\rm fin}(\kappa_\tau,\tau).
+\]
+All terms are nonnegative and vanish for $p^r>b/o$. Restriction
+to any finite set of primes and the bound on $\log T_l$ prove
+\eqref{eq:lower-budget}.
+\end{proof}
+
+At an odd unramified prime the coordinates of
+Lemma~\ref{lem:unramified-cyclic-log} also give the product
+over Frobenius orbits for a residual marginal. For a single orbit
+let $r_i$ be the nonnegative exponents of its carry remainder
+and take $H_b=\prod_{i\in b}T_i^{r_i}$, using $1$ on an unused
+orbit. The product $H=\prod_b H_b$ is integral in any smooth
+parameters of the given formal group. Its Lie expansion on each
+orbit is the corresponding monomial in the inverse of the displayed
+scaled logarithm, with the $t_i$ restored. For a term of degree
+$m=p^e$ in $\Delta_i$ the identity $v_p(m!)=(m-1)/(p-1)$ shows
+that its weighted divided derivative with weight $p^{1/(p-1)}$
+is bounded by $p^{-(p-1)}p^{1/(p-1)}$. This bound is uniform in
+$e$ and in the orbit.
+
+Here $p$ is odd. The square residues in $\mathbf F_p$ and
+their translates by $t\mapsto-1-t$ each have $(p+1)/2$ elements,
+so some pair of squares sums to $-1$. At least one root is nonzero,
+and lifting in that coordinate gives $u,v\in\mathbb Z_p$ with
+$1+u^2+v^2=0$. In the five-copy construction take the scalars
+$(1,u,v,0,0)$. After normalizing $U(0)=1$, the last two factors
+are one. In smooth parameters the unit $A_U=U(z)U(uz)U(vz)$
+is integral by the rigidified square comparison
+and its coefficientwise extension to $\mathbb Z_p$. We multiply the
+first frame by the single integral series $H/A_U$ and take the multiplier
+on every other copy to be $1$. On the diagonal
+$(z,uz,vz)$ the product is exactly $H$. This construction uses
+one triple for all the orbits, including those on which the
+residual degree vanishes.
